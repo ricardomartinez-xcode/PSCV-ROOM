@@ -36,7 +36,10 @@ test("new task controls respect the same edit permission", () => {
 
 test("calendar retains the agenda, month view and date-picker interaction", () => {
   assert.match(shell, /const monthActivityCount = new Set/);
-  assert.match(shell, /setExpandedDay\(null\); setCursor\(new Date\(\)\)/);
+  assert.match(shell, /setExpandedDay\(null\);/);
+  assert.match(shell, /setSelectedMobileDate\(dateKeyInTimeZone\(\)\)/);
+  assert.match(shell, /setMobileView\("month"\)/);
+  assert.match(shell, /setCursor\(new Date\(\)\)/);
   assert.match(shell, /className="calendarMobileMode"/);
   assert.match(shell, /onClick=\{\(\) => setMobileView\("agenda"\)\}/);
   assert.match(shell, /onClick=\{\(\) => setMobileView\("month"\)\}/);

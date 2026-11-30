@@ -12,7 +12,7 @@ test("all principal workspaces use a shared identity without replacing Materials
   assert.match(layout, /import "\.\/pscv-unified\.css";/);
   assert.match(shell, /pscvUnifiedWorkspace density-/);
   for (const title of [
-    "Calendario y agenda", "Tareas y actividades", "Registro de asistencia",
+    "Calendario mensual", "Tareas y actividades", "Registro de asistencia",
     "Actividades entregadas", "Lista de grupo", "Preferencias",
   ]) assert.ok(shell.includes(title), title);
   assert.match(shell, /className="pscvSectionIntro"/);

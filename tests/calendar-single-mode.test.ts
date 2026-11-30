@@ -7,6 +7,8 @@ const calendar = shell.slice(shell.indexOf("function Calendar({"), shell.indexOf
 const css = readFileSync(new URL("../app/calendar-mobile-first.css", import.meta.url), "utf8");
 
 test("calendar has exactly one mobile mode, with no duplicated agenda", () => {
+  assert.match(shell, /title: "Calendario mensual"/);
+  assert.doesNotMatch(shell, /title: "Calendario y agenda"/);
   assert.match(calendar, /className="calendarWorkspace adaptiveCalendar showMobileMonth"/);
   assert.match(calendar, /className="calendarMobileMonthBoard"/);
   assert.match(calendar, /className="calendarMobileSelectedDay"/);

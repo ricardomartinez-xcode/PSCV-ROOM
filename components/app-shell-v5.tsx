@@ -719,7 +719,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
     : null;
   const activeNavTab = tab === "taskDetail" ? detailOrigin : tab;
   const workspaceIntro = activeNavTab === "calendar"
-    ? { eyebrow: "Organización académica", title: "Calendario y agenda", description: "Revisa tus actividades, eventos y fechas importantes en un solo lugar.", icon: CalendarDays }
+    ? { eyebrow: "Organización académica", title: "Calendario mensual", description: "Consulta fechas importantes y selecciona un día para ver sus actividades.", icon: CalendarDays }
     : activeNavTab === "tasks"
     ? { eyebrow: "Seguimiento académico", title: "Tareas y actividades", description: "Encuentra pendientes, filtra por materia y consulta los detalles de cada entrega.", icon: ListTodo }
     : activeNavTab === "attendance"

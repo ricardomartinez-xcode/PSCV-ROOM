@@ -1,0 +1,406 @@
+/*
+ * Mobile-first calendar: replaces miniature seven-column event tiles with
+ * accessible date buttons and a readable selected-day agenda on touch phones.
+ * This sheet is imported last; desktop calendar controls remain unchanged.
+ */
+.pscvUnifiedWorkspace .calendarMobileMonthBoard,
+.pscvUnifiedWorkspace .calendarMobileViewLabel { display: none; }
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px) {
+  .pscvUnifiedWorkspace .adaptiveCalendar {
+    width: auto;
+    max-width: 100%;
+    margin: 12px 11px 0;
+    padding: 0 0 22px;
+    min-width: 0;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarPane {
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+  .pscvUnifiedWorkspace .calendarDesktopViewLabel { display: none; }
+  .pscvUnifiedWorkspace .calendarMobileViewLabel { display: inline; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .viewTabs {
+    min-height: 75px;
+    height: auto;
+    gap: 10px;
+    padding: 13px 14px;
+    align-items: center;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .pscvCalendarContext {
+    min-width: 0;
+    gap: 5px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .pscvCalendarContext strong {
+    display: block;
+    font-size: 17px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .pscvCalendarContext > span {
+    font-size: 13px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .viewTabs > button {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    min-height: 44px;
+    height: auto;
+    padding: 10px 13px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .monthHead {
+    height: auto;
+    min-height: 71px;
+    padding: 10px 12px;
+    grid-template-columns: 45px minmax(0,1fr) 45px;
+    gap: 8px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .monthHead h2 {
+    font-size: clamp(19px, 5.1vw, 23px);
+    line-height: 1.25;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .monthHead button {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    min-height: 45px;
+    padding: 0;
+    font-size: 31px;
+    border-radius: 11px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarMobileMode {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin: 2px 12px 14px;
+    padding: 5px;
+    border-radius: 13px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarMobileMode button {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 49px;
+    padding: 10px 9px;
+    font-size: 16px;
+    line-height: 1.25;
+    border-radius: 10px;
+  }
+
+  /* Hide the old minuscule desktop event tiles in BOTH mobile modes. */
+  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMonthSurface,
+  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileAgenda .calendarMonthSurface {
+    display: none;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileAgenda .calendarMobileMonthBoard {
+    display: none;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMobileMonthBoard {
+    display: grid;
+    gap: 14px;
+    padding: 0 11px 16px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMobileAgenda {
+    display: none;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileAgenda .calendarMobileAgenda {
+    display: grid;
+    gap: 12px;
+    padding: 0 11px 17px;
+  }
+
+  .pscvUnifiedWorkspace .calendarMobileMonthScroll {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 3px 1px 8px;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #b5ccdc transparent;
+  }
+  .pscvUnifiedWorkspace .calendarMobileMonthScroll:focus-visible {
+    outline: 3px solid #167aa6;
+    outline-offset: -2px;
+    border-radius: 9px;
+  }
+  .pscvUnifiedWorkspace .calendarMobileWeekdays,
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(44px, 1fr));
+    gap: 3px;
+    min-width: 326px;
+    width: 100%;
+  }
+  .pscvUnifiedWorkspace .calendarMobileWeekdays {
+    padding: 0 0 7px;
+    text-align: center;
+  }
+  .pscvUnifiedWorkspace .calendarMobileWeekdays span {
+    align-content: center;
+    min-height: 25px;
+    color: #546e84;
+    font-size: 13px;
+    font-weight: 850;
+  }
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid {
+    grid-auto-flow: row;
+    grid-auto-rows: minmax(62px, auto);
+    align-items: stretch;
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayButton {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 44px;
+    min-height: 62px;
+    padding: 7px 2px;
+    border: 1px solid #d9e5ee;
+    border-radius: 10px;
+    background: #fbfdff;
+    color: #2b4862;
+    cursor: pointer;
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayButton:hover {
+    background: #eef7fd;
+    border-color: #91bad4;
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayButton.isToday {
+    border-color: #2985ae;
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayButton.isSelected,
+  .pscvUnifiedWorkspace .calendarMobileDayButton[aria-pressed="true"] {
+    border: 2px solid #176b96;
+    background: #e7f4fc;
+    color: #145781;
+    box-shadow: 0 0 0 1px rgba(23,107,150,.07);
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayButton.hasEvents {
+    border-left: 3px solid #8853bf;
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayNumber {
+    display: block;
+    font-size: 19px;
+    font-weight: 850;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayCount {
+    display: block;
+    font-size: 10px;
+    font-weight: 820;
+    line-height: 1.25;
+    white-space: nowrap;
+    color: #507e99;
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayButton:not(.hasActivities) .calendarMobileDayCount {
+    color: #b1bfcb;
+  }
+  .pscvUnifiedWorkspace .calendarMobileEmptyDay {
+    min-width: 0;
+    pointer-events: none;
+  }
+
+  /* Dates are selected in the grid; the content is read in a full-width card. */
+  .pscvUnifiedWorkspace .calendarMobileSelectedDay {
+    min-width: 0;
+    border: 1px solid #d7e5ef;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDayHead {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 15px;
+    border-bottom: 1px solid #e1eaf2;
+    background: #f4f9fc;
+  }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDayHead > div { min-width: 0; flex: 1 1 200px; }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDayHead span {
+    display: block;
+    margin-bottom: 6px;
+    color: #447391;
+    font-size: 12px;
+    font-weight: 820;
+  }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDayHead h3 {
+    margin: 0;
+    color: #1b3e5d;
+    font-size: 19px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    text-transform: capitalize;
+  }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDayHead p {
+    margin: 5px 0 0;
+    color: #657c8e;
+    font-size: 14px;
+  }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDayHead > button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex: 1 1 165px;
+    min-height: 46px;
+    width: auto;
+    padding: 10px 13px;
+    border: 1px solid #1c719b;
+    border-radius: 10px;
+    background: #196e98;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 850;
+    cursor: pointer;
+  }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDay .calendarAgendaItems {
+    padding: 13px;
+    gap: 10px;
+  }
+  .pscvUnifiedWorkspace .calendarMobileNoActivities {
+    margin: 0;
+    padding: 22px 15px;
+    color: #5e7185;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  /* Agenda: readable entire titles, dates, times, category and action areas. */
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaDay {
+    border-radius: 14px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaDayHead {
+    min-height: 60px;
+    padding: 13px;
+    gap: 9px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaDayHead time {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaDayHead span {
+    font-size: 14px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaDayHead > button {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItems {
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 58px minmax(0,1fr);
+    align-items: center;
+    gap: 7px 12px;
+    min-width: 0;
+    width: 100%;
+    min-height: 75px;
+    padding: 13px;
+    border-radius: 12px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem > span:first-child {
+    align-self: start;
+    color: #456681;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem strong {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaKind {
+    box-sizing: border-box;
+    grid-column: 2;
+    justify-self: start;
+    padding: 4px 8px;
+    border: 1px solid #d7e5f0;
+    border-radius: 999px;
+    background: #f5f9fd;
+    color: #546f84;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaEmpty {
+    padding: 26px 17px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* The day dialog is also readable when invoked from other layouts. */
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarDayDialog {
+    width: min(100%, 550px);
+    max-height: calc(100dvh - 42px - env(safe-area-inset-bottom));
+    border-radius: 17px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarDayDialog > header h3 { font-size: 20px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarDayDialog > header span { font-size: 12px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarDayDialog > header button {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarDayDialog .calendarAgendaItem {
+    min-height: 72px;
+    grid-template-columns: 58px minmax(0,1fr);
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarDayDialog .calendarAgendaItem strong { font-size: 16px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarDayDialog .calendarAgendaItem span { font-size: 13px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarDayDialog .calendarAgendaKind { font-size: 12px; }
+}
+
+@media (max-width: 360px) {
+  .pscvUnifiedWorkspace .adaptiveCalendar { margin-inline: 8px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMobileMonthBoard,
+  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileAgenda .calendarMobileAgenda { padding-inline: 9px; }
+}
+
+@media (forced-colors: active) {
+  .pscvUnifiedWorkspace .calendarMobileDayButton.isSelected { outline: 3px solid Highlight; }
+  .pscvUnifiedWorkspace .calendarMobileDayButton.hasEvents { border-left-color: LinkText; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pscvUnifiedWorkspace .calendarMobileDayButton { transition: none; }
+}

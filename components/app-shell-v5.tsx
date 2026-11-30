@@ -8,6 +8,7 @@ import {
   Bell,
   CalendarDays,
   CalendarClock,
+  ChevronDown,
   Check,
   CheckCircle2,
   ClipboardCheck,
@@ -1708,6 +1709,7 @@ function TaskList({
   const [taskCourse, setTaskCourse] = useState("all");
   const [taskType, setTaskType] = useState("all");
   const [taskTime, setTaskTime] = useState("all");
+  const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState(false);
   const [taskPriority, setTaskPriority] = useState("all");
   const [taskSort, setTaskSort] = useState("due");
   const courseNames = Array.from(new Set(tasks.map((task) => task.course))).sort((a,b) => a.localeCompare(b,"es"));
@@ -1727,6 +1729,9 @@ function TaskList({
     ? priorityRank(a.priority) - priorityRank(b.priority) || a.dueDate.localeCompare(b.dueDate)
     : a.dueDate.localeCompare(b.dueDate) || a.dueTime.localeCompare(b.dueTime));
   const grouped = groupTasks(filteredTasks);
+  const activeAdvancedFilters = [
+    taskCourse !== "all", taskType !== "all", taskPriority !== "all", taskSort !== "due",
+  ].filter(Boolean).length;
   const resetTaskFilters = () => {
     setTaskQuery(""); setTaskCourse("all"); setTaskType("all");
     setTaskTime("all"); setTaskPriority("all"); setTaskSort("due");
@@ -1736,16 +1741,36 @@ function TaskList({
       <div className="listScreen">
         <div className="pscvTaskToolbar" aria-label="Filtros de tareas y actividades">
           <div className="pscvTaskToolbarHeading">
-            <div><strong>Explorar actividades</strong><span role="status">{filteredTasks.length} de {tasks.length} actividades</span></div>
+            <div>
+              <strong>Explorar actividades</strong>
+              <span role="status" aria-live="polite">{filteredTasks.length} de {tasks.length} actividades</span>
+            </div>
             <button type="button" className="pscvFilterReset" onClick={resetTaskFilters}
               disabled={!taskQuery && taskCourse === "all" && taskType === "all" &&
                 taskTime === "all" && taskPriority === "all" && taskSort === "due"}>
               Limpiar filtros
             </button>
           </div>
-          <div className="adminListFilters taskListFilters">
-            <label>Buscar actividad<input type="search" value={taskQuery} onChange={(event) => setTaskQuery(event.target.value)}
-              placeholder="Nombre, materia o tipo" /></label>
+          <label className="pscvTaskMainSearch">Buscar actividad
+            <input type="search" value={taskQuery} onChange={(event) => setTaskQuery(event.target.value)}
+              placeholder="Nombre, materia o tipo" />
+          </label>
+          <div className="pscvTaskQuickFilters" role="group" aria-label="Filtrar por fecha">
+            {([["all", "Todas"], ["today", "Para hoy"], ["week", "Próximos 7 días"], ["overdue", "Vencidas"]] as const)
+              .map(([value, label]) => <button type="button" key={value}
+                className={taskTime === value ? "active" : ""} aria-pressed={taskTime === value}
+                onClick={() => setTaskTime(value)}>{label}</button>)}
+          </div>
+          <button type="button" className="pscvTaskAdvancedToggle"
+            aria-controls="pscv-task-advanced-filters"
+            aria-expanded={advancedFiltersOpen}
+            onClick={() => setAdvancedFiltersOpen((current) => !current)}>
+            <SlidersHorizontal size={18} aria-hidden="true" />
+            Filtros avanzados{activeAdvancedFilters ? ` (${activeAdvancedFilters})` : ""}
+            <ChevronDown size={17} aria-hidden="true" className={advancedFiltersOpen ? "expanded" : ""} />
+          </button>
+          <div id="pscv-task-advanced-filters"
+            className={`adminListFilters taskListFilters pscvTaskAdvancedFields ${advancedFiltersOpen ? "isExpanded" : ""}`}>
             <label>Materia<select value={taskCourse} onChange={(event) => setTaskCourse(event.target.value)}>
               <option value="all">Todas</option>{courseNames.map((course) => <option value={course} key={course}>{course}</option>)}
             </select></label>
@@ -1763,12 +1788,6 @@ function TaskList({
               <option value="priority">Prioridad</option>
             </select></label>
           </div>
-          <div className="pscvTaskQuickFilters" role="group" aria-label="Filtrar por fecha">
-            {([["all", "Todas"], ["today", "Para hoy"], ["week", "Próximos 7 días"], ["overdue", "Vencidas"]] as const)
-              .map(([value, label]) => <button type="button" key={value}
-                className={taskTime === value ? "active" : ""} aria-pressed={taskTime === value}
-                onClick={() => setTaskTime(value)}>{label}</button>)}
-          </div>
         </div>
         {deliveryTypes.map((type) => {
           const rows = grouped.get(type) ?? [];
@@ -1785,7 +1804,7 @@ function TaskList({
                   <div className="rowSide">
                     <span className={`days ${taskDayTone(task)}`}>{taskDayLabel(task)}</span>
                     {safeExternalHref(task.materialUrl) ? <a className="openIcon" aria-label="Abrir material" title="Abrir material" href={safeExternalHref(task.materialUrl)} target="_blank" rel="noreferrer"><ExternalLink size={20} /></a> : null}
-                    {role === "admin" ? <button className="miniAction" aria-label="Marcar entregada" title="Marcar entregada" onClick={() => onDone(task.id)} type="button"><Check size={16} /></button> : null}
+                    {role === "admin" ? <button className="miniAction" aria-label={`Marcar entregada: ${task.title}`} title="Marcar entregada" onClick={() => onDone(task.id)} type="button"><Check size={17} /><span className="taskMarkLabel">Entregada</span></button> : null}
                   </div>
                 </article>
               ))}

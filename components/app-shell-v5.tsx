@@ -1320,7 +1320,6 @@ function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDa
   const cells = monthCells(year, month);
   const label = new Intl.DateTimeFormat("es-MX", { month: "long", year: "numeric" }).format(cursor);
   const today = dateKeyInTimeZone();
-  const [mobileView, setMobileView] = useState<"agenda" | "month">("agenda");
   const [selectedMobileDate, setSelectedMobileDate] = useState<string | null>(null);
   const [expandedDay, setExpandedDay] = useState<string | null>(null);
   const dayDialogRef = useRef<HTMLDivElement>(null);
@@ -1350,17 +1349,16 @@ function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDa
   }
 
   return (
-    <div className={["calendarWorkspace", "adaptiveCalendar", mobileView === "month" ? "showMobileMonth" : "showMobileAgenda"].join(" ")}>
+    <div className="calendarWorkspace adaptiveCalendar showMobileMonth">
       <section className="calendarPane">
         <div className="viewTabs">
           <div className="pscvCalendarContext">
             <strong><span className="calendarDesktopViewLabel">Vista mensual</span>
-              <span className="calendarMobileViewLabel">{mobileView === "agenda" ? "Agenda del mes" : "Calendario del mes"}</span></strong>
+              <span className="calendarMobileViewLabel">Calendario del mes</span></strong>
             <span>{monthActivityCount} {monthActivityCount === 1 ? "actividad" : "actividades"} en este mes</span></div>
           <button type="button" onClick={() => {
             setExpandedDay(null);
             setSelectedMobileDate(dateKeyInTimeZone());
-            setMobileView("month");
             setCursor(new Date());
           }}>Ir a hoy</button>
         </div>
@@ -1368,12 +1366,6 @@ function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDa
           <button aria-label="Mes anterior" onClick={() => { setExpandedDay(null); setCursor(new Date(year, month - 1, 15)); }} type="button">‹</button>
           <h2>{label}</h2>
           <button aria-label="Mes siguiente" onClick={() => { setExpandedDay(null); setCursor(new Date(year, month + 1, 15)); }} type="button">›</button>
-        </div>
-        <div className="calendarMobileMode" role="group" aria-label="Presentación del calendario en móvil">
-          <button type="button" className={mobileView === "agenda" ? "active" : ""}
-            aria-pressed={mobileView === "agenda"} onClick={() => setMobileView("agenda")}>Agenda</button>
-          <button type="button" className={mobileView === "month" ? "active" : ""}
-            aria-pressed={mobileView === "month"} onClick={() => setMobileView("month")}>Mes</button>
         </div>
         {/* Mobile month view: readable date targets with all selected-day
             activities below. The desktop's dense month grid remains intact. */}
@@ -1470,30 +1462,6 @@ function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDa
               </div>
             ))}
           </div>
-        </div>
-        <div className="calendarMobileAgenda" aria-label={"Agenda de " + label}>
-          {agendaDays.length ? agendaDays.map(({ day, key, dayTasks }) => (
-            <section className="calendarAgendaDay" key={key} aria-label={dayHeading(day!)}>
-              <header className="calendarAgendaDayHead">
-                <time dateTime={key}>{dayHeading(day!)}</time>
-                <span>{dayTasks.length} {dayTasks.length === 1 ? "actividad" : "actividades"}</span>
-                {onCreateDate ? (
-                  <button type="button" onClick={() => onCreateDate(key)} aria-label={"Crear tarea el " + key}>
-                    <Plus size={17} aria-hidden="true" />
-                  </button>
-                ) : null}
-              </header>
-              <div className="calendarAgendaItems">
-                {dayTasks.map((task) => (
-                  <button key={task.id} type="button" onClick={() => selectCalendarTask(task.id)}
-                    className={["calendarAgendaItem", task.itemKind === "event" ? "isEvent" : ""].join(" ")}>
-                    <span>{task.dueTime}</span><strong>{task.title}</strong>
-                    <span className="calendarAgendaKind">{task.itemKind === "event" ? "Evento" : "Tarea"}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-          )) : <div className="calendarAgendaEmpty">No hay actividades registradas este mes.</div>}
         </div>
       </section>
       {expandedDay && openDay?.day ? (

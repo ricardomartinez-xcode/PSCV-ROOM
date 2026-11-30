@@ -37,16 +37,16 @@ test("month selector uses true interactive date buttons, no tiny event tiles", (
   assert.match(source, /selectCalendarTask\(task\.id\)/);
   assert.match(source, /calendarMonthSurface/);
   assert.match(source, /showMobileMonth/);
-  assert.match(source, /showMobileAgenda/);
+  assert.doesNotMatch(source, /showMobileAgenda/);
 });
 
 test("first-party mobile stylesheet loads last and preserves desktop calendar", () => {
   assert.match(layout, /import "\.\/pscv-mobile-usability\.css";\s*import "\.\/calendar-mobile-first\.css";/);
   assert.match(css, /\.calendarMobileMonthBoard,[\s\S]*?\.calendarMobileViewLabel \{ display: none; \}/);
   assert.match(css, /@media \(max-width: 760px\), \(hover: none\) and \(pointer: coarse\) and \(orientation: portrait\) and \(max-width: 1100px\)/);
-  assert.match(css, /\.adaptiveCalendar\.showMobileMonth \.calendarMonthSurface,[\s\S]*?\.adaptiveCalendar\.showMobileAgenda \.calendarMonthSurface \{\s*display: none;/);
+  assert.match(css, /\.adaptiveCalendar\.showMobileMonth \.calendarMonthSurface \{\s*display: none;/);
   assert.match(css, /\.adaptiveCalendar\.showMobileMonth \.calendarMobileMonthBoard \{\s*display: grid;/);
-  assert.match(css, /\.adaptiveCalendar\.showMobileAgenda \.calendarMobileAgenda \{\s*display: grid;/);
+  assert.doesNotMatch(css, /showMobileAgenda/);
 });
 
 test("date chooser and detail panel meet mobile legibility and touch requirements", () => {
@@ -57,7 +57,8 @@ test("date chooser and detail panel meet mobile legibility and touch requirement
   assert.match(css, /\.calendarMobileMonthScroll \{[\s\S]*?overflow-x: auto;/);
   assert.match(css, /\.calendarMobileSelectedDayHead h3 \{[\s\S]*?font-size: 19px;/);
   assert.match(css, /\.calendarAgendaItem strong \{[\s\S]*?font-size: 16px;/);
-  assert.match(css, /\.calendarMobileMode button \{[\s\S]*?min-height: 49px;/);
+  assert.match(css, /\.calendarMobileDayButton \{[\s\S]*?min-height: 62px;/);
+  assert.doesNotMatch(source, /className="calendarMobileMode"/);
   assert.match(css, /\.calendarDayDialog > header button \{[\s\S]*?min-height: 44px;/);
   assert.doesNotMatch(css, /user-select:\s*none|touch-action:\s*none|maximum-scale/);
 });

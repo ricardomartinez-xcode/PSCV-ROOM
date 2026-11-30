@@ -12,8 +12,9 @@ test("viewport meta remains device-based and iOS portrait touch devices receive 
   assert.match(layout, /initialScale:\s*1/);
   assert.match(calendar, /@media \(max-width: 760px\), \(hover: none\) and \(pointer: coarse\) and \(orientation: portrait\) and \(max-width: 1100px\)/);
   assert.match(ui, /@media \(max-width: 760px\), \(hover: none\) and \(pointer: coarse\) and \(orientation: portrait\) and \(max-width: 1100px\)/);
-  assert.match(calendar, /\.adaptiveCalendar\.showMobileAgenda \.calendarMonthSurface \{\s*display:\s*none/);
-  assert.match(shell, /showMobileAgenda/);
+  const updated = readFileSync(new URL("../app/calendar-mobile-first.css", import.meta.url), "utf8");
+  assert.match(updated, /\.adaptiveCalendar\.showMobileMonth \.calendarMonthSurface \{\s*display: none;/);
+  assert.doesNotMatch(shell, /showMobileAgenda/);
   assert.match(shell, /showMobileMonth/);
 });
 

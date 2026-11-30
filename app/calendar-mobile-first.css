@@ -80,31 +80,8 @@
     font-size: 31px;
     border-radius: 11px;
   }
-  .pscvUnifiedWorkspace .adaptiveCalendar .calendarMobileMode {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    margin: 2px 12px 14px;
-    padding: 5px;
-    border-radius: 13px;
-  }
-  .pscvUnifiedWorkspace .adaptiveCalendar .calendarMobileMode button {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    min-height: 49px;
-    padding: 10px 9px;
-    font-size: 16px;
-    line-height: 1.25;
-    border-radius: 10px;
-  }
-
-  /* Hide the old minuscule desktop event tiles in BOTH mobile modes. */
-  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMonthSurface,
-  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileAgenda .calendarMonthSurface {
-    display: none;
-  }
-  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileAgenda .calendarMobileMonthBoard {
+  /* Mobile uses only the month picker; desktop retains its event grid. */
+  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMonthSurface {
     display: none;
   }
   .pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMobileMonthBoard {
@@ -114,14 +91,6 @@
     min-width: 0;
     width: 100%;
     box-sizing: border-box;
-  }
-  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMobileAgenda {
-    display: none;
-  }
-  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileAgenda .calendarMobileAgenda {
-    display: grid;
-    gap: 12px;
-    padding: 0 11px 17px;
   }
 
   .pscvUnifiedWorkspace .calendarMobileMonthScroll {
@@ -294,9 +263,6 @@
   }
 
   /* Agenda: readable entire titles, dates, times, category and action areas. */
-  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaDay {
-    border-radius: 14px;
-  }
   .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaDayHead {
     min-height: 60px;
     padding: 13px;
@@ -392,8 +358,7 @@
 
 @media (max-width: 360px) {
   .pscvUnifiedWorkspace .adaptiveCalendar { margin-inline: 8px; }
-  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMobileMonthBoard,
-  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileAgenda .calendarMobileAgenda { padding-inline: 9px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMobileMonthBoard { padding-inline: 9px; }
 }
 
 @media (forced-colors: active) {

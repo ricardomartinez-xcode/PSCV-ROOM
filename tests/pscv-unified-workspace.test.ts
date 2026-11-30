@@ -12,7 +12,7 @@ test("all principal workspaces use a shared identity without replacing Materials
   assert.match(layout, /import "\.\/pscv-unified\.css";/);
   assert.match(shell, /pscvUnifiedWorkspace density-/);
   for (const title of [
-    "Calendario y agenda", "Tareas y actividades", "Registro de asistencia",
+    "Calendario mensual", "Tareas y actividades", "Registro de asistencia",
     "Actividades entregadas", "Lista de grupo", "Preferencias",
   ]) assert.ok(shell.includes(title), title);
   assert.match(shell, /className="pscvSectionIntro"/);
@@ -34,15 +34,14 @@ test("new task controls respect the same edit permission", () => {
   assert.match(shell, /const resetTaskFilters =/);
 });
 
-test("calendar retains the agenda, month view and date-picker interaction", () => {
+test("calendar uses one month view and retains date-picker interaction", () => {
   assert.match(shell, /const monthActivityCount = new Set/);
   assert.match(shell, /setExpandedDay\(null\);/);
   assert.match(shell, /setSelectedMobileDate\(dateKeyInTimeZone\(\)\)/);
-  assert.match(shell, /setMobileView\("month"\)/);
   assert.match(shell, /setCursor\(new Date\(\)\)/);
-  assert.match(shell, /className="calendarMobileMode"/);
-  assert.match(shell, /onClick=\{\(\) => setMobileView\("agenda"\)\}/);
-  assert.match(shell, /onClick=\{\(\) => setMobileView\("month"\)\}/);
+  assert.match(shell, /className="calendarWorkspace adaptiveCalendar showMobileMonth"/);
+  assert.doesNotMatch(shell, /className="calendarMobileMode"/);
+  assert.doesNotMatch(shell, /setMobileView/);
   assert.match(shell, /onCreateDate\(key\)/);
 });
 

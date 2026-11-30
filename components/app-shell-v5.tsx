@@ -771,7 +771,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
     <main className={`mobileApp pscvUnifiedWorkspace density-${prefs.taskDensity} ${shellRole === "admin" ? "adminShell" : ""}`}>
       <a className="skipLink" href="#main-content">Saltar al contenido</a>
       <header className="topAppBar" inert={drawerOpen || notificationOpen || notificationDetailOpen ? true : undefined}>
-        <button className="iconButton" aria-label="Abrir navegación" title="Navegación" onClick={() => setDrawerOpen(true)} type="button"><Menu size={23} /></button>
+        <button className="iconButton" aria-label="Abrir navegación" aria-expanded={drawerOpen} aria-controls="pscv-navigation-drawer" title="Navegación" onClick={() => setDrawerOpen(true)} type="button"><Menu size={23} /></button>
         <img src="/icon.svg" className="appLogo" alt="PSCV" />
         <div className="barTitle">
           <span className="barTitleContent">
@@ -809,7 +809,6 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         role={shellRole}
         roleLabel={roleLabel}
         active={activeNavTab}
-        sourceLabel="Cloudflare Access + D1"
         canViewCompleted={canViewCompleted}
         canManageGroup={capabilities.canManageGroup}
         canViewAttendance={capabilities.canViewAttendance}
@@ -839,7 +838,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         onClose={() => setNotificationDetail(null)}
       />
 
-      <section className="screen" id="main-content" tabIndex={-1} inert={drawerOpen || notificationOpen || notificationDetailOpen ? true : undefined}>
+      <section className="screen" data-section={tab} id="main-content" tabIndex={-1} inert={drawerOpen || notificationOpen || notificationDetailOpen ? true : undefined}>
         {workspaceIntro && IntroIcon && tab !== "taskDetail" ? (
           <header className="pscvSectionIntro">
             <span className="pscvSectionIcon" aria-hidden="true"><IntroIcon size={24} /></span>
@@ -862,8 +861,14 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         ) : null}
         {tab === "calendar" ? (
           <>
-            <WorkspaceOverview tasks={visibleTasks} completedCount={completedTasks.length} membersCount={members.length} canViewCompleted={canViewCompleted} canManageGroup={capabilities.canManageGroup} onGo={go} />
+            <div className="calendarDesktopOverview">
+              <WorkspaceOverview tasks={visibleTasks} completedCount={completedTasks.length} membersCount={members.length} canViewCompleted={canViewCompleted} canManageGroup={capabilities.canManageGroup} onGo={go} />
+            </div>
             <Calendar tasks={visibleTasks} cursor={cursor} setCursor={setCursor} selectedTask={calendarSelectedTask} onSelect={(id) => openTaskDetail(id, "calendar")} onCreateDate={capabilities.canEditTasks ? (date) => openTaskForm("calendar", date) : undefined} />
+            <details className="calendarSummaryDisclosure">
+              <summary><span>Resumen académico</span><ChevronDown size={20} aria-hidden="true" /></summary>
+              <WorkspaceOverview tasks={visibleTasks} completedCount={completedTasks.length} membersCount={members.length} canViewCompleted={canViewCompleted} canManageGroup={capabilities.canManageGroup} onGo={go} compact />
+            </details>
           </>
         ) : null}
         {tab === "tasks" ? (
@@ -1023,7 +1028,6 @@ function Drawer({
   role,
   roleLabel,
   active,
-  sourceLabel,
   canViewCompleted,
   canManageGroup,
   canViewAttendance,
@@ -1037,7 +1041,6 @@ function Drawer({
   role: ViewRole;
   roleLabel: string;
   active: Tab;
-  sourceLabel: string;
   canViewCompleted: boolean;
   canManageGroup: boolean;
   canViewAttendance: boolean;
@@ -1052,31 +1055,34 @@ function Drawer({
   return (
     <>
       <div className={`scrim ${open ? "show" : ""}`} aria-hidden="true" onClick={onClose} />
-      <aside ref={drawerRef} className={`drawer ${open ? "open" : ""}`} role="dialog" aria-modal={open ? "true" : undefined} aria-label="Navegación" aria-hidden={!open} inert={!open ? true : undefined}>
+      <aside id="pscv-navigation-drawer" ref={drawerRef} className={`drawer ${open ? "open" : ""}`} role="dialog" aria-modal={open ? "true" : undefined} aria-label="Navegación" aria-hidden={!open} inert={!open ? true : undefined}>
         <div className="drawerHead">
           <img src="/icon.svg" alt="PSCV" />
           <div>
             <strong>{role === "admin" ? "PSCV-ADMIN" : "PSCV-ROOM"}</strong>
-            <span className="drawerSource">{sourceLabel}</span>
             <span className="drawerSource">{roleLabel}</span>
           </div>
+          <button type="button" className="drawerCloseButton" aria-label="Cerrar navegación"
+            data-dialog-autofocus onClick={onClose}><X size={24} aria-hidden="true" /></button>
         </div>
-        <nav className="drawerNav">
+        <nav className="drawerNav" aria-label="Secciones">
+          <div className="drawerGroupLabel">Académico</div>
           <DrawerItem icon={<CalendarDays size={20} />} label="Calendario" active={active === "calendar"} onClick={() => onSelect("calendar")} />
           <DrawerItem icon={<ListTodo size={20} />} label="Tareas" active={active === "tasks"} onClick={() => onSelect("tasks")} />
           <DrawerItem icon={<FolderOpen size={20} />} label="Materiales" active={active === "materials"} onClick={() => onSelect("materials")} />
           <DrawerItem icon={<GraduationCap size={20} />} label="Horario" active={active === "schedule"} onClick={() => onSelect("schedule")} />
           {canViewAttendance ? <DrawerItem icon={<ClipboardCheck size={20} />} label="Asistencia" active={active === "attendance"} onClick={() => onSelect("attendance")} /> : null}
-          <DrawerItem icon={<Settings size={20} />} label="Preferencias" active={active === "prefs"} onClick={() => onSelect("prefs")} />
           {canViewCompleted ? <DrawerItem icon={<CheckCircle2 size={20} />} label="Entregadas" active={active === "completed"} onClick={() => onSelect("completed")} /> : null}
+          {canManageGroup || canAccessAdmin ? <div className="drawerGroupLabel">Administración</div> : null}
           {canManageGroup ? <DrawerItem icon={<Users size={20} />} label="Lista de grupo" active={active === "group"} onClick={() => onSelect("group")} /> : null}
           {canAccessAdmin ? <DrawerItem icon={<SlidersHorizontal size={20} />} label="Configuración" active={active === "admin"} onClick={() => onSelect("admin")} /> : null}
+          <div className="drawerGroupLabel">Mi cuenta</div>
+          <DrawerItem icon={<Settings size={20} />} label="Preferencias" active={active === "prefs"} onClick={() => onSelect("prefs")} />
         </nav>
         <div className="drawerFooter">
-          <div className="offline"><span>Online</span><u>{sourceLabel}</u></div>
           <div className="accountRow">
             <span className="avatar">{email[0]?.toUpperCase()}</span>
-            <span>{email}</span>
+            <span className="drawerAccountEmail">{email}</span>
             <button className="logoutButton" aria-label="Cerrar sesión" title="Cerrar sesión" onClick={onSignOut} type="button"><LogOut size={18} /><span>Cerrar sesión</span></button>
           </div>
         </div>
@@ -1247,7 +1253,7 @@ function notificationKindMeta(kind: string) {
 }
 
 function DrawerItem({ icon, label, active, onClick }: { icon: React.ReactNode; label: string; active: boolean; onClick: () => void }) {
-  return <button className={`drawerItem ${active ? "active" : ""}`} onClick={onClick} type="button"><span>{icon}</span>{label}</button>;
+  return <button className={`drawerItem ${active ? "active" : ""}`} onClick={onClick} type="button" aria-current={active ? "page" : undefined}><span aria-hidden="true">{icon}</span>{label}</button>;
 }
 
 function WorkspaceOverview({
@@ -1390,7 +1396,7 @@ function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDa
                   onClick={() => setSelectedMobileDate(key)}>
                   <span className="calendarMobileDayNumber">{day}</span>
                   <span className="calendarMobileDayCount" aria-hidden="true">
-                    {dayTasks.length ? `${dayTasks.length} ${dayTasks.length === 1 ? "act." : "acts."}` : "—"}
+                    {dayTasks.length ? dayTasks.length : ""}
                   </span>
                 </button>
               ) : <span key={"empty-" + index} className="calendarMobileEmptyDay" aria-hidden="true" />)}

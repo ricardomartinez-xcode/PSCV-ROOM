@@ -11,6 +11,7 @@ import "./admin-experience.css";
 import "./pscv-unified.css";
 import "./pscv-mobile-usability.css";
 import "./calendar-mobile-first.css";
+import "./mobile-shell.css";
 
 export const metadata: Metadata = {
   title: "PSCV Room 2.0",

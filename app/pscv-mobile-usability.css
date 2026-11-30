@@ -1,0 +1,727 @@
+/*
+ * Mobile-first usability layer. Loaded last on purpose.
+ * Goals: a real reading size on phones, 44px targets, and progressive disclosure
+ * of secondary controls. No desktop styles, APIs, permissions or data touched.
+ */
+.pscvUnifiedWorkspace .pscvTaskMainSearch {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #3e5e77;
+}
+.pscvUnifiedWorkspace .pscvTaskMainSearch input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 10px 13px;
+  border: 1px solid #c5d9e8;
+  border-radius: 11px;
+  background: #fbfdff;
+  color: #183b55;
+  font-size: 15px;
+}
+.pscvUnifiedWorkspace .pscvTaskAdvancedToggle { display: none; }
+.pscvUnifiedWorkspace .taskListWorkspace .taskMarkLabel { display: none; }
+.pscvUnifiedWorkspace .pscvTaskAdvancedFields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Applies both to narrow browsers and portrait iOS PWAs in desktop viewport mode. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px) {
+  .pscvUnifiedWorkspace {
+    --mobile-text: 16px;
+    --mobile-secondary: 14px;
+    --mobile-heading: 23px;
+    --mobile-touch: 44px;
+    width: 100%;
+    min-width: 0;
+    min-height: 100svh;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  .pscvUnifiedWorkspace .screen {
+    min-height: 0;
+    padding-bottom: 0;
+    overflow-x: clip;
+  }
+  .pscvUnifiedWorkspace :is(button, input, select, textarea, a) {
+    touch-action: manipulation;
+  }
+  .pscvUnifiedWorkspace :is(button, input, select, textarea, a):focus-visible {
+    outline: 3px solid #1479a8;
+    outline-offset: 3px;
+  }
+  .pscvUnifiedWorkspace .topAppBar {
+    box-sizing: border-box;
+    min-height: 62px;
+    height: 62px;
+    grid-template-columns: 42px 34px minmax(0, 1fr) 42px 42px 42px;
+    gap: 2px;
+    padding: 0 9px;
+  }
+  .pscvUnifiedWorkspace .topAppBar .barTitle { font-size: 16px; line-height: 1.3; }
+  .pscvUnifiedWorkspace .topAppBar .iconButton {
+    box-sizing: border-box;
+    width: 42px;
+    min-width: 42px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .pscvUnifiedWorkspace .bottomNav {
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(76px + env(safe-area-inset-bottom));
+    min-height: calc(76px + env(safe-area-inset-bottom));
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    gap: 2px;
+    border-radius: 15px 15px 0 0;
+  }
+  .pscvUnifiedWorkspace .bottomNav button,
+  .pscvUnifiedWorkspace .bottomNav.adminBottomNav button {
+    min-width: 0;
+    width: 100%;
+    min-height: 56px;
+    padding: 4px 1px;
+    gap: 5px;
+    border-radius: 11px;
+    font-size: clamp(11px, 3.2vw, 12px);
+    font-weight: 800;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .pscvUnifiedWorkspace .bottomNav button svg,
+  .pscvUnifiedWorkspace .bottomNav.adminBottomNav button svg {
+    width: 22px;
+    height: 22px;
+  }
+  .pscvUnifiedWorkspace .pscvSectionIntro {
+    display: grid;
+    grid-template-columns: 47px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 11px;
+    margin: 12px 11px 0;
+    padding: 16px 15px;
+    border-radius: 17px;
+  }
+  .pscvUnifiedWorkspace .pscvSectionIcon {
+    grid-column: 1;
+    flex-basis: auto;
+    width: 47px;
+    height: 47px;
+    border-radius: 13px;
+  }
+  .pscvUnifiedWorkspace .pscvSectionIntroText {
+    grid-column: 2;
+    min-width: 0;
+    width: 100%;
+    flex-basis: auto;
+    gap: 4px;
+  }
+  .pscvUnifiedWorkspace .pscvSectionIntro .pscvSectionEyebrow {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .pscvUnifiedWorkspace .pscvSectionIntro h1 {
+    font-size: var(--mobile-heading);
+    line-height: 1.17;
+    overflow-wrap: anywhere;
+  }
+  .pscvUnifiedWorkspace .pscvSectionIntroText > p:last-child {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .pscvUnifiedWorkspace .pscvSectionPrimary,
+  .pscvUnifiedWorkspace .pscvSectionSecondary {
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 47px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    font-size: 15px;
+  }
+
+  /* Key metrics: two readable cards, then one full-width upcoming activity. */
+  .pscvUnifiedWorkspace .workbenchOverview,
+  .pscvUnifiedWorkspace .workbenchOverview.compact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 11px 0;
+    padding: 0;
+    align-items: stretch;
+  }
+  .pscvUnifiedWorkspace .workbenchOverview .overviewMetric {
+    min-height: 91px;
+    grid-template-columns: 26px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 9px;
+    row-gap: 5px;
+    padding: 15px;
+    border-radius: 14px;
+  }
+  .pscvUnifiedWorkspace .overviewMetric svg { width: 23px; height: 23px; }
+  .pscvUnifiedWorkspace .overviewMetric span {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .pscvUnifiedWorkspace .overviewMetric strong {
+    font-size: 27px;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .pscvUnifiedWorkspace .overviewNext {
+    grid-column: 1 / -1;
+    min-height: 76px;
+    padding: 14px 16px;
+    gap: 5px;
+    border-radius: 14px;
+  }
+  .pscvUnifiedWorkspace .overviewNext span,
+  .pscvUnifiedWorkspace .overviewNext small {
+    overflow: visible;
+    white-space: normal;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .pscvUnifiedWorkspace .overviewNext strong {
+    font-size: 17px;
+    line-height: 1.35;
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+
+  /* Tareas: search and quick time filters stay visible, advanced filters collapse. */
+  .pscvUnifiedWorkspace .taskListWorkspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 12px 11px 0;
+    padding: 0 0 24px;
+    width: auto;
+    max-width: none;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .listScreen { gap: 12px; }
+  .pscvUnifiedWorkspace .pscvTaskToolbar {
+    min-width: 0;
+    padding: 16px;
+    gap: 13px;
+    border-radius: 16px;
+  }
+  .pscvUnifiedWorkspace .pscvTaskToolbarHeading {
+    gap: 9px;
+  }
+  .pscvUnifiedWorkspace .pscvTaskToolbarHeading strong { font-size: 19px; line-height: 1.25; }
+  .pscvUnifiedWorkspace .pscvTaskToolbarHeading span { font-size: 14px; line-height: 1.35; }
+  .pscvUnifiedWorkspace .pscvFilterReset {
+    min-height: 44px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  .pscvUnifiedWorkspace .pscvTaskMainSearch { gap: 7px; font-size: 14px; }
+  .pscvUnifiedWorkspace .pscvTaskMainSearch input {
+    min-height: 49px;
+    padding: 12px 14px;
+    font-size: 16px; /* Prevents Safari's input-focus zoom. */
+    line-height: 1.3;
+  }
+  .pscvUnifiedWorkspace .pscvTaskQuickFilters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+  }
+  .pscvUnifiedWorkspace .pscvTaskQuickFilters button {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 9px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .pscvUnifiedWorkspace .pscvTaskAdvancedToggle {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 13px;
+    border: 1px solid #bfd5e5;
+    border-radius: 11px;
+    background: #f4f9fc;
+    color: #165b84;
+    font-size: 15px;
+    font-weight: 850;
+    cursor: pointer;
+  }
+  .pscvUnifiedWorkspace .pscvTaskAdvancedToggle svg:first-child { flex-shrink: 0; }
+  .pscvUnifiedWorkspace .pscvTaskAdvancedToggle svg:last-child {
+    margin-left: auto;
+    transition: transform .2s ease;
+  }
+  .pscvUnifiedWorkspace .pscvTaskAdvancedToggle svg.expanded { transform: rotate(180deg); }
+  .pscvUnifiedWorkspace .taskListFilters.pscvTaskAdvancedFields {
+    display: none;
+    padding: 12px 0 0;
+    margin: 0;
+    gap: 13px;
+    border-top: 1px solid #e2edf4;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pscvUnifiedWorkspace .taskListFilters.pscvTaskAdvancedFields.isExpanded {
+    display: grid;
+  }
+  .pscvUnifiedWorkspace .taskListFilters.pscvTaskAdvancedFields > label {
+    box-sizing: border-box;
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 6px;
+    width: 100%;
+    font-size: 14px;
+  }
+  .pscvUnifiedWorkspace .taskListFilters.pscvTaskAdvancedFields :is(input, select) {
+    width: 100%;
+    min-height: 48px;
+    padding: 9px 12px;
+    font-size: 16px;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .typeGroup {
+    padding: 0 12px 12px;
+    border-radius: 16px;
+  }
+  .pscvUnifiedWorkspace .typeGroup .groupTitle {
+    min-height: 57px;
+    height: auto;
+    margin-bottom: 11px;
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .pscvUnifiedWorkspace .typeGroup .groupTitle svg { width: 21px; height: 21px; }
+  .pscvUnifiedWorkspace .taskListWorkspace .dataRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    min-height: 120px;
+    padding: 15px 14px;
+    margin-bottom: 10px;
+    border-radius: 13px;
+    align-items: start;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .taskRowButton {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 72px;
+    padding: 0;
+    gap: 8px;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .rowMain {
+    gap: 6px;
+    overflow: visible;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .rowMain strong {
+    display: block;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    font-size: 18px;
+    line-height: 1.32;
+    font-weight: 850;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .rowMain span {
+    display: block;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .rowDue {
+    display: block;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .rowSide {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .days {
+    margin-right: auto;
+    max-width: 100%;
+    min-height: 30px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .openIcon,
+  .pscvUnifiedWorkspace .taskListWorkspace .miniAction {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: auto;
+    min-width: 44px;
+    height: auto;
+    min-height: 44px;
+    padding: 9px 11px;
+    border-radius: 11px;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .miniAction .taskMarkLabel {
+    display: inline;
+    font-size: 13px;
+    font-weight: 850;
+  }
+  .pscvUnifiedWorkspace .pscvInlineCreate {
+    display: none; /* Primary action already appears in the section heading. */
+  }
+
+  /* Calendar agenda: actual reading-size dates, activities and touch controls. */
+  .pscvUnifiedWorkspace .adaptiveCalendar {
+    margin: 12px 11px 0;
+    padding: 0 0 20px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .viewTabs { padding: 12px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarMobileMode button {
+    min-height: 46px;
+    font-size: 15px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaDayHead {
+    padding: 12px;
+    gap: 10px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaDayHead time { font-size: 16px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaDayHead span { font-size: 13px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaDayHead > button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem {
+    min-height: 65px;
+    padding: 12px;
+    gap: 10px;
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem > span:first-child { font-size: 13px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem strong { font-size: 16px; line-height: 1.38; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem small { font-size: 13px; }
+
+  /* Materiales: mobile library must not be a scaled-down desktop grid. */
+  .pscvUnifiedWorkspace .libraryShell { padding: 12px 11px 26px; gap: 13px; }
+  .pscvUnifiedWorkspace .libraryHero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+    gap: 14px;
+    border-radius: 17px;
+  }
+  .pscvUnifiedWorkspace .libraryHero h2 { font-size: 24px; line-height: 1.25; overflow-wrap: anywhere; }
+  .pscvUnifiedWorkspace .libraryHero p { font-size: 15px; line-height: 1.5; }
+  .pscvUnifiedWorkspace .libraryToolbar { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .pscvUnifiedWorkspace .librarySearch,
+  .pscvUnifiedWorkspace .libraryFilterGroup { grid-column: 1; }
+  .pscvUnifiedWorkspace .libraryFilterGroup {
+    grid-template-columns: minmax(0,1fr);
+    gap: 11px;
+  }
+  .pscvUnifiedWorkspace .libraryToolbar label,
+  .pscvUnifiedWorkspace .libraryFilter span { font-size: 14px; }
+  .pscvUnifiedWorkspace .libraryToolbar :is(input, select) { min-height: 48px; font-size: 16px; }
+  .pscvUnifiedWorkspace .libraryViewToggle { min-height: 45px; height: auto; }
+  .pscvUnifiedWorkspace .libraryTypeFilters button,
+  .pscvUnifiedWorkspace .libraryResetButton { min-height: 44px; font-size: 14px; }
+  .pscvUnifiedWorkspace .materialGrid,
+  .pscvUnifiedWorkspace .materialGrid.compact {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+  }
+  .pscvUnifiedWorkspace .materialCardV2 {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 65px minmax(0,1fr);
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    border-radius: 15px;
+  }
+  .pscvUnifiedWorkspace .materialThumb { width: 65px; height: 78px; }
+  .pscvUnifiedWorkspace .materialContent strong {
+    font-size: 17px;
+    line-height: 1.35;
+    min-height: 0;
+  }
+  .pscvUnifiedWorkspace .materialContent small { font-size: 14px; line-height: 1.35; }
+  .pscvUnifiedWorkspace .materialMetaLine span { font-size: 12px; }
+  .pscvUnifiedWorkspace .materialCardV2 .materialActions { grid-column: 1 / -1; }
+  .pscvUnifiedWorkspace .materialCardV2 .materialActions a.materialOpenAction,
+  .pscvUnifiedWorkspace .materialCardV2 .materialActions a.materialDownloadAction {
+    min-height: 46px;
+    font-size: 15px;
+  }
+  .pscvUnifiedWorkspace .materialDetails summary { min-height: 42px; font-size: 14px; }
+
+  /* Attendance / analytics stay legible without altering calculations. */
+  .pscvUnifiedWorkspace .attendancePage { padding: 14px 11px 26px; gap: 13px; }
+  .pscvUnifiedWorkspace .attendanceHeading { padding: 16px; }
+  .pscvUnifiedWorkspace .attendanceHeading h2 { font-size: 22px; }
+  .pscvUnifiedWorkspace .attendanceDate,
+  .pscvUnifiedWorkspace .attendanceHint,
+  .pscvUnifiedWorkspace .attendanceSectionTitle p { font-size: 14px; line-height: 1.45; }
+  .pscvUnifiedWorkspace .attendanceSummary { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .pscvUnifiedWorkspace .attendanceSummary > div { padding: 15px 12px; }
+  .pscvUnifiedWorkspace .attendanceSummary strong { font-size: 26px; }
+  .pscvUnifiedWorkspace .attendanceSummary span { font-size: 14px; line-height: 1.35; }
+  .pscvUnifiedWorkspace .attendanceSection { padding: 15px; }
+  .pscvUnifiedWorkspace .attendanceSection h3 { font-size: 19px; }
+  .pscvUnifiedWorkspace .attendanceCourseCard { padding: 14px; }
+  .pscvUnifiedWorkspace .attendanceCourseHead h4 { font-size: 17px; }
+  .pscvUnifiedWorkspace .attendanceCourseHead span,
+  .pscvUnifiedWorkspace .attendanceHistoryGraphValue,
+  .pscvUnifiedWorkspace .attendanceHistoryGraphItem > strong { font-size: 13px; }
+  .pscvUnifiedWorkspace .attendanceTimeOverview { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .pscvUnifiedWorkspace .attendanceTimeOverview > div span { font-size: 13px; }
+  .pscvUnifiedWorkspace .attendanceTimeOverview > div strong { font-size: 20px; }
+  .pscvUnifiedWorkspace .attendancePeriodTabs button,
+  .pscvUnifiedWorkspace .attendanceSessionTabs button,
+  .pscvUnifiedWorkspace .attendanceHistorySessions button,
+  .pscvUnifiedWorkspace .attendanceStatusButtons button { min-height: 44px; font-size: 14px; }
+  .pscvUnifiedWorkspace .attendanceAnalysisFilters > label,
+  .pscvUnifiedWorkspace .attendanceRegisterFilters label { font-size: 14px; }
+  .pscvUnifiedWorkspace .attendanceAnalysisFilters :is(input,select),
+  .pscvUnifiedWorkspace .attendanceRegisterFilters :is(input,select) { min-height: 48px; font-size: 16px; }
+  .pscvUnifiedWorkspace .attendanceTableScroll { max-width: 100%; overflow-x: auto; }
+  .pscvUnifiedWorkspace .attendanceTable { font-size: 14px; }
+  .pscvUnifiedWorkspace .attendanceTable th { font-size: 13px; }
+  .pscvUnifiedWorkspace .attendanceTable td small { font-size: 12px; }
+
+  /* Group list and settings: labels wrap, controls are large enough to tap. */
+  .pscvUnifiedWorkspace .groupScreen,
+  .pscvUnifiedWorkspace .settingsScreen { padding: 14px 11px 26px; gap: 13px; }
+  .pscvUnifiedWorkspace .groupToolbar strong { font-size: 19px; }
+  .pscvUnifiedWorkspace .groupToolbarCount,
+  .pscvUnifiedWorkspace .groupViewHelp,
+  .pscvUnifiedWorkspace .groupColumnHint { font-size: 14px; line-height: 1.45; }
+  .pscvUnifiedWorkspace .groupFilterToolbar label,
+  .pscvUnifiedWorkspace .groupColumnCreateForm label { font-size: 14px; }
+  .pscvUnifiedWorkspace .groupFilterToolbar :is(input,select),
+  .pscvUnifiedWorkspace .groupColumnCreateForm input { min-height: 48px; font-size: 16px; }
+  .pscvUnifiedWorkspace .groupFilterToolbar > button,
+  .pscvUnifiedWorkspace .groupMobileViewToggle button,
+  .pscvUnifiedWorkspace .groupColumnManager summary { min-height: 46px; font-size: 14px; }
+  .pscvUnifiedWorkspace .groupViewCards .memberTable td::before { font-size: 14px; }
+  .pscvUnifiedWorkspace .groupViewCards .memberTable td { font-size: 15px; }
+  .pscvUnifiedWorkspace .groupColumnManagementRow strong { font-size: 14px; }
+  .pscvUnifiedWorkspace .groupColumnManagementRow button { font-size: 13px; min-height: 44px; }
+  .pscvUnifiedWorkspace .settingsCard { padding: 18px; }
+  .pscvUnifiedWorkspace .settingsCard h2 { font-size: 22px; }
+  .pscvUnifiedWorkspace .settingsGrid label { font-size: 15px; }
+  .pscvUnifiedWorkspace .settingsGrid :is(input,select) { min-height: 48px; font-size: 16px; }
+  .pscvUnifiedWorkspace .pscvSettingsDescription { font-size: 14px; }
+
+  /* Administration and schedules: avoid miniature labels and tap targets. */
+  .pscvUnifiedWorkspace .adminExperience,
+  .pscvUnifiedWorkspace .scheduleScreen { padding: 14px 11px 26px; }
+  .pscvUnifiedWorkspace .adminExperienceHero h1,
+  .pscvUnifiedWorkspace .adminHero h2,
+  .pscvUnifiedWorkspace .scheduleHero h2 { font-size: 23px; line-height: 1.25; }
+  .pscvUnifiedWorkspace .adminExperienceHero p,
+  .pscvUnifiedWorkspace .adminHero p,
+  .pscvUnifiedWorkspace .scheduleHero p { font-size: 15px; line-height: 1.45; }
+  .pscvUnifiedWorkspace .adminTabs button,
+  .pscvUnifiedWorkspace .adminExperienceTabs button { min-height: 44px; font-size: 14px; }
+  .pscvUnifiedWorkspace .adminCard h3 { font-size: 19px; }
+  .pscvUnifiedWorkspace .adminCard p,
+  .pscvUnifiedWorkspace .adminCard label,
+  .pscvUnifiedWorkspace .adminListFilters label { font-size: 14px; }
+  .pscvUnifiedWorkspace .adminCard :is(input:not([type="checkbox"]),select,textarea),
+  .pscvUnifiedWorkspace .adminListFilters :is(input,select) {
+    box-sizing: border-box;
+    min-height: 48px;
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .pscvUnifiedWorkspace .adminCard :is(button, a),
+  .pscvUnifiedWorkspace .adminExperience :is(button, a),
+  .pscvUnifiedWorkspace .scheduleScreen :is(button, a) { min-height: 44px; }
+  .pscvUnifiedWorkspace .adminModuleEyebrow { font-size: 12px; }
+  .pscvUnifiedWorkspace .adminModule .adminCardHead h3 { font-size: 20px; }
+  .pscvUnifiedWorkspace .adminUserRow strong,
+  .pscvUnifiedWorkspace .adminTaskRow strong { font-size: 15px; }
+  .pscvUnifiedWorkspace .adminUserRow small,
+  .pscvUnifiedWorkspace .adminTaskRow small { font-size: 13px; white-space: normal; }
+  .pscvUnifiedWorkspace .scheduleDay h3 { font-size: 18px; }
+  .pscvUnifiedWorkspace .professorCard { padding: 13px; }
+
+  /* Task details: headings, fields and actions behave like a mobile page. */
+  .pscvUnifiedWorkspace .taskDetailScreen {
+    min-height: 0;
+    padding: 13px 11px 26px;
+    gap: 12px;
+  }
+  .pscvUnifiedWorkspace .detailToolbar {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 11px;
+    padding: 15px;
+    border-radius: 14px;
+  }
+  .pscvUnifiedWorkspace .detailNavButton {
+    justify-self: start;
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .pscvUnifiedWorkspace .detailToolbarTitle {
+    min-width: 0;
+    gap: 6px;
+  }
+  .pscvUnifiedWorkspace .detailToolbarTitle span { font-size: 12px; }
+  .pscvUnifiedWorkspace .detailToolbarTitle strong {
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .pscvUnifiedWorkspace .detailToolbarActions {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    justify-content: stretch;
+  }
+  .pscvUnifiedWorkspace .detailToolbarActions :is(a,button) {
+    box-sizing: border-box;
+    min-height: 45px;
+    width: 100%;
+    padding: 10px 9px;
+    font-size: 14px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+  .pscvUnifiedWorkspace .detailSheet {
+    min-width: 0;
+    padding: 17px;
+    border-radius: 15px;
+  }
+  .pscvUnifiedWorkspace .detailHero h2 {
+    font-size: 23px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .pscvUnifiedWorkspace .detailGrid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+  }
+  .pscvUnifiedWorkspace .detailGrid dt { font-size: 13px; }
+  .pscvUnifiedWorkspace .detailGrid dd {
+    font-size: 16px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  /* New task / edit dialogs: full-width, scrollable, with iOS-safe inputs. */
+  .pscvUnifiedWorkspace .taskCreateModal {
+    box-sizing: border-box;
+    width: calc(100vw - 20px);
+    max-width: 540px;
+    max-height: calc(100dvh - 32px - env(safe-area-inset-bottom));
+    padding: 17px;
+    border-radius: 18px;
+    overscroll-behavior: contain;
+  }
+  .pscvUnifiedWorkspace .taskCreateHead h2 { font-size: 23px; }
+  .pscvUnifiedWorkspace .taskCreateModal .modalCloseButton {
+    box-sizing: border-box;
+    min-width: 44px;
+    width: 44px;
+    min-height: 44px;
+    height: 44px;
+  }
+  .pscvUnifiedWorkspace .taskCreateForm,
+  .pscvUnifiedWorkspace .detailEditForm {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 13px;
+  }
+  .pscvUnifiedWorkspace .taskCreateForm > *,
+  .pscvUnifiedWorkspace .detailEditForm > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .pscvUnifiedWorkspace .taskCreateForm label,
+  .pscvUnifiedWorkspace .detailEditForm label {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .pscvUnifiedWorkspace .taskCreateForm :is(input:not([type="checkbox"]),select,textarea),
+  .pscvUnifiedWorkspace .detailEditForm :is(input:not([type="checkbox"]),select,textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+  .pscvUnifiedWorkspace .taskCreateForm textarea,
+  .pscvUnifiedWorkspace .detailEditForm textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+  .pscvUnifiedWorkspace .taskCreateForm .primaryAction,
+  .pscvUnifiedWorkspace .detailEditActions button {
+    box-sizing: border-box;
+    min-height: 49px;
+    padding: 12px;
+    font-size: 16px;
+  }
+  .pscvUnifiedWorkspace .bucketMaterialPicker { grid-template-columns: minmax(0,1fr); }
+
+  /* Never silently shrink text for the compact / large view settings on phones. */
+  .pscvUnifiedWorkspace.density-compact .taskListWorkspace .dataRow { min-height: 120px; }
+  .pscvUnifiedWorkspace.density-large .taskListWorkspace .dataRow { min-height: 130px; }
+}
+
+@media (max-width: 360px) {
+  .pscvUnifiedWorkspace .pscvSectionIntro { margin-inline: 8px; padding: 13px; }
+  .pscvUnifiedWorkspace .pscvSectionIntro h1 { font-size: 21px; }
+  .pscvUnifiedWorkspace .workbenchOverview,
+  .pscvUnifiedWorkspace .taskListWorkspace,
+  .pscvUnifiedWorkspace .adaptiveCalendar { margin-inline: 8px; }
+  .pscvUnifiedWorkspace .taskListWorkspace .rowMain strong { font-size: 17px; }
+  .pscvUnifiedWorkspace .pscvTaskToolbar { padding: 13px; }
+  .pscvUnifiedWorkspace .bottomNav button { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pscvUnifiedWorkspace .pscvTaskAdvancedToggle svg:last-child { transition: none; }
+}

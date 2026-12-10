@@ -1,0 +1,173 @@
+/* Shared navigation and mobile reading scale. Imported after all legacy layers. */
+.pscvUnifiedWorkspace .drawerHead > div { flex: 1; min-width: 0; }
+.pscvUnifiedWorkspace .drawerCloseButton {
+  display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px;
+  border: 1px solid var(--pscv-border); border-radius: 12px;
+  background: var(--pscv-accent-wash); color: var(--pscv-accent-hover); cursor: pointer;
+}
+.pscvUnifiedWorkspace .drawerGroupLabel {
+  padding: 14px 18px 7px; font-size: 12px; font-weight: 800;
+  letter-spacing: .045em; text-transform: uppercase; color: var(--pscv-muted);
+}
+.pscvUnifiedWorkspace .drawerFooter .drawerAccountEmail {
+  white-space: normal; overflow-wrap: anywhere; color: var(--pscv-text);
+}
+.pscvUnifiedWorkspace .calendarSummaryDisclosure {
+  display: none;
+  min-width: 0; margin: 0 12px 18px; border: 1px solid var(--pscv-border);
+  background: var(--pscv-surface); border-radius: 15px;
+}
+.pscvUnifiedWorkspace .calendarSummaryDisclosure > summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; min-height: 48px; padding: 12px 16px; font-weight: 800;
+  color: var(--pscv-accent-hover); cursor: pointer;
+}
+.pscvUnifiedWorkspace .calendarSummaryDisclosure > summary::-webkit-details-marker { display: none; }
+.pscvUnifiedWorkspace .calendarSummaryDisclosure[open] > summary svg { transform: rotate(180deg); }
+.pscvUnifiedWorkspace .calendarSummaryDisclosure .workbenchOverview { margin: 0; padding: 12px; }
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px) {
+  .pscvUnifiedWorkspace {
+    --mobile-text: 1rem;
+    --mobile-secondary: .875rem;
+    --mobile-heading: 1.5rem;
+    --mobile-touch: 48px;
+    --mobile-nav-height: 80px;
+    --mobile-header-height: 64px;
+    font-size: var(--mobile-text);
+    padding-bottom: calc(var(--mobile-nav-height) + 12px + env(safe-area-inset-bottom));
+  }
+  .pscvUnifiedWorkspace .topAppBar {
+    height: calc(var(--mobile-header-height) + env(safe-area-inset-top));
+    min-height: calc(var(--mobile-header-height) + env(safe-area-inset-top));
+    grid-template-columns: 48px 32px minmax(0,1fr) repeat(3,48px);
+    gap: 2px; padding: env(safe-area-inset-top) max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));
+  }
+  .pscvUnifiedWorkspace .topAppBar .iconButton {
+    width: var(--mobile-touch); min-width: var(--mobile-touch);
+    height: var(--mobile-touch); min-height: var(--mobile-touch);
+  }
+  .pscvUnifiedWorkspace .topAppBar .iconButton > svg { width: 25px; height: 25px; }
+  .pscvUnifiedWorkspace .topAppBar .barTitle { font-size: 1.125rem; line-height: 1.25; }
+  .pscvUnifiedWorkspace .topAppBar .appLogo { width: 32px; height: 32px; }
+  .pscvUnifiedWorkspace .topAppBar .barSearch { min-height: 44px; font-size: 1rem; }
+  .pscvUnifiedWorkspace .topAppBar:has(.barSearch) {
+    grid-template-columns: 48px minmax(0,1fr) repeat(3,48px);
+  }
+  .pscvUnifiedWorkspace .topAppBar:has(.barSearch) .appLogo,
+  .pscvUnifiedWorkspace .topAppBar:has(.barSearch) .scrollTopHeaderButton { display: none; }
+  .pscvUnifiedWorkspace .topAppBar .notificationBadge { min-width: 20px; height: 20px; font-size: 11px; top: 2px; right: 1px; }
+  .pscvUnifiedWorkspace .topAppBar .scrollTopHeaderButton {
+    flex: 0 0 44px; width: 44px; height: 44px;
+  }
+  .pscvUnifiedWorkspace .bottomNav {
+    width: 100%; height: auto; min-height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+    padding: 6px max(4px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+    gap: 2px; grid-template-columns: none;
+    grid-auto-flow: column; grid-auto-columns: minmax(0,1fr);
+  }
+  .pscvUnifiedWorkspace .bottomNav.adminBottomNav { grid-template-columns: none; }
+  .pscvUnifiedWorkspace .bottomNav button,
+  .pscvUnifiedWorkspace .bottomNav.adminBottomNav button {
+    font-size: .75rem; min-height: 64px; line-height: 1.2;
+    gap: 6px; padding: 5px 1px; overflow-wrap: normal;
+  }
+  .pscvUnifiedWorkspace .bottomNav button svg,
+  .pscvUnifiedWorkspace .bottomNav.adminBottomNav button svg { width: 26px; height: 26px; }
+  .pscvUnifiedWorkspace .notificationTray {
+    top: calc(var(--mobile-header-height) + env(safe-area-inset-top) + 4px);
+    max-height: calc(100dvh - var(--mobile-header-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
+  }
+  .pscvUnifiedWorkspace .drawer {
+    width: 82vw !important; max-width: 82vw;
+    height: 100dvh; max-height: 100dvh;
+    grid-template-rows: auto minmax(0,1fr) auto;
+    border-radius: 0 20px 20px 0;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .pscvUnifiedWorkspace .drawerHead {
+    height: auto; min-height: 88px; padding: 16px 14px; gap: 12px;
+  }
+  .pscvUnifiedWorkspace .drawerHead img { width: 48px; height: 48px; }
+  .pscvUnifiedWorkspace .drawerHead strong { font-size: 1.125rem; overflow-wrap: anywhere; }
+  .pscvUnifiedWorkspace .drawerHead .drawerSource { font-size: .875rem; line-height: 1.4; }
+  .pscvUnifiedWorkspace .drawerCloseButton { width: 48px; height: 48px; flex-basis: 48px; }
+  .pscvUnifiedWorkspace .drawerNav {
+    min-height: 0; overflow-y: auto; overscroll-behavior-y: contain;
+    padding: 6px 9px 12px;
+  }
+  .pscvUnifiedWorkspace .drawerGroupLabel { padding: 17px 13px 8px; font-size: .8125rem; }
+  .pscvUnifiedWorkspace .drawerItem {
+    min-height: 54px; height: auto; gap: 14px; padding: 10px 12px;
+    font-size: 1.0625rem; line-height: 1.3; border-left: 4px solid transparent;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  .pscvUnifiedWorkspace .drawerItem span { width: 26px; flex: 0 0 26px; }
+  .pscvUnifiedWorkspace .drawerItem svg { width: 24px; height: 24px; }
+  .pscvUnifiedWorkspace .drawerItem.active { border-left-color: var(--pscv-accent); }
+  .pscvUnifiedWorkspace .drawerFooter { padding: 12px; gap: 8px; }
+  .pscvUnifiedWorkspace .drawerFooter .accountRow { grid-template-columns: 44px minmax(0,1fr); gap: 10px; font-size: .9375rem; }
+  .pscvUnifiedWorkspace .drawerFooter .avatar { width: 44px; height: 44px; font-size: 1rem; }
+  .pscvUnifiedWorkspace .drawerFooter .logoutButton {
+    min-height: 48px; font-size: 1rem; border: 1px solid var(--pscv-border);
+    border-radius: 12px; background: var(--pscv-accent-wash); margin-top: 4px;
+  }
+  .pscvUnifiedWorkspace .pscvSectionIntro h1 { font-size: var(--mobile-heading); }
+  .pscvUnifiedWorkspace .pscvSectionIntroText > p:last-child { font-size: var(--mobile-secondary); }
+  .pscvUnifiedWorkspace .pscvSectionPrimary,.pscvUnifiedWorkspace .pscvSectionSecondary { min-height: 48px; font-size: 1rem; }
+
+  /* Prioritize the month picker; the selected date owns the create action. */
+  .pscvUnifiedWorkspace .screen[data-section="calendar"] .pscvSectionIntro {
+    margin: 8px 10px 0; padding: 12px; gap: 10px;
+    grid-template-columns: 40px minmax(0,1fr);
+  }
+  .pscvUnifiedWorkspace .screen[data-section="calendar"] .pscvSectionIcon { width: 40px; height: 40px; }
+  .pscvUnifiedWorkspace .screen[data-section="calendar"] .pscvSectionIntro .pscvSectionEyebrow,
+  .pscvUnifiedWorkspace .screen[data-section="calendar"] .pscvSectionIntroText > p:last-child,
+  .pscvUnifiedWorkspace .screen[data-section="calendar"] .pscvSectionPrimary { display: none; }
+  .pscvUnifiedWorkspace .adaptiveCalendar { margin-top: 10px; padding-bottom: 12px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .viewTabs {
+    display: flex; justify-content: space-between; align-items: center; min-height: 48px;
+    padding: 6px 12px; gap: 8px;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .pscvCalendarContext > strong { display: none; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .pscvCalendarContext > span {
+    width: auto; height: auto; min-height: 0; font-size: .875rem; line-height: 1.4;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .viewTabs > button { min-height: 48px; font-size: .9375rem; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .monthHead { min-height: 60px; padding: 6px 10px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .monthHead h2 { font-size: 1.375rem; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .monthHead button { width: 48px; height: 48px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .monthHead { grid-template-columns: 48px minmax(0,1fr) 48px; }
+  .pscvUnifiedWorkspace .calendarMobileDayNumber { font-size: 1.25rem; }
+  .pscvUnifiedWorkspace .calendarMobileDayButton { min-height: 62px; }
+  .pscvUnifiedWorkspace .calendarMobileDayCount {
+    min-height: 18px; min-width: 20px; padding: 1px 4px; border-radius: 9px;
+    font-size: .8125rem; font-weight: 850; line-height: 16px;
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayButton.hasActivities .calendarMobileDayCount {
+    background: var(--pscv-accent-wash); color: var(--pscv-accent-hover);
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayButton.hasEvents .calendarMobileDayCount { background: #eee5fa; color: #6331a4; }
+  .pscvUnifiedWorkspace .calendarMobileDayButton.isSelected .calendarMobileDayCount { background: #176b96; color: white; }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDayHead h3 { font-size: 1.25rem; }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDayHead > button { min-height: 48px; font-size: 1rem; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem strong { font-size: 1.0625rem; }
+  .pscvUnifiedWorkspace .calendarDesktopOverview { display: none; }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure { display: block; }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure > summary { font-size: 1rem; }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure .overviewNext { display: none; }
+}
+@media (max-width: 380px) {
+  .pscvUnifiedWorkspace .topAppBar {
+    grid-template-columns: 48px minmax(0,1fr) repeat(3,48px);
+    gap: 1px;
+  }
+  .pscvUnifiedWorkspace .topAppBar .appLogo { display: none; }
+  .pscvUnifiedWorkspace .bottomNav button,.pscvUnifiedWorkspace .bottomNav.adminBottomNav button {
+    font-size: .6875rem; overflow-wrap: anywhere;
+  }
+  .pscvUnifiedWorkspace .drawer { width: 88vw !important; max-width: 88vw; }
+  .pscvUnifiedWorkspace .drawerHead { gap: 8px; padding-inline: 10px; }
+  .pscvUnifiedWorkspace .drawerHead img { width: 36px; height: 36px; }
+}

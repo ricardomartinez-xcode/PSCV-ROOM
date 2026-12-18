@@ -105,14 +105,6 @@ export async function getNativeR2Object(key: string) {
   return bucket.get(key);
 }
 
-export async function headNativeR2Object(key: string) {
-  return (await getMaterialsBucket()).head(key);
-}
-
-export async function getNativeR2ObjectVersion(key: string, etag: string, range?: { offset: number; length: number }) {
-  return (await getMaterialsBucket()).get(key, { onlyIf: { etagMatches: etag }, ...(range && { range }) });
-}
-
 export async function resolveNativeR2ObjectKey(input: { key: string; fileName?: string | null; title?: string | null }) {
   const decodedKey = safeDecode(input.key);
   const normalizedKey = normalizeMaterialR2Key(decodedKey);
@@ -121,7 +113,7 @@ export async function resolveNativeR2ObjectKey(input: { key: string; fileName?: 
   for (const candidate of exactCandidates) {
     // R2 object keys are opaque. Always try the persisted/raw key before any
     // decoded or canonical legacy fallback.
-    if (await headNativeR2Object(candidate)) return candidate;
+    if (await getNativeR2Object(candidate)) return candidate;
   }
 
   const targetNames = unique([

@@ -34,14 +34,14 @@ test("new task controls respect the same edit permission", () => {
   assert.match(shell, /const resetTaskFilters =/);
 });
 
-test("calendar offers an agenda on phones and retains date-picker interaction", () => {
+test("calendar uses one month view and retains date-picker interaction", () => {
   assert.match(shell, /const monthActivityCount = new Set/);
   assert.match(shell, /setExpandedDay\(null\);/);
   assert.match(shell, /setSelectedMobileDate\(dateKeyInTimeZone\(\)\)/);
   assert.match(shell, /setCursor\(new Date\(\)\)/);
   assert.match(shell, /className="calendarWorkspace adaptiveCalendar showMobileMonth"/);
   assert.doesNotMatch(shell, /className="calendarMobileMode"/);
-  assert.match(shell, /className="roomCalendarSwitcher"/);
+  assert.doesNotMatch(shell, /setMobileView/);
   assert.match(shell, /onCreateDate\(key\)/);
 });
 

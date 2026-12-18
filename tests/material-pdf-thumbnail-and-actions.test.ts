@@ -16,7 +16,7 @@ test("opening is inline, downloading is attachment, not two visually identical l
   assert.match(library, /className="materialOpenAction" href=\{openUrl\}/);
   assert.match(library, /<MaterialDownloadAction url=\{downloadUrl\}/);
   assert.match(mobileDownload, /className="materialDownloadAction" href=\{url\}/);
-  assert.match(library, /material.r2_key \? "Vista previa" : "Abrir"/);
+  assert.match(library, /<span>Abrir<\/span>/);
   assert.match(mobileDownload, /<span>Descargar<\/span>/);
   assert.doesNotMatch(library, /<span>Vista previa<\/span>/);
   assert.match(fileRoute, /mode === "download" \? "attachment" : "inline"/);
@@ -53,5 +53,5 @@ test("PDF fallback and source URL validation remain safe for private libraries",
   assert.match(thumbnail, /pdfThumbnailFallback/);
   assert.match(fileRoute, /const profile = await requireProfile\(request\)/);
   assert.match(fileRoute, /data\.visibility !== "visible"/);
-  assert.match(fileRoute, /"cache-control", "private, no-store, no-transform"/);
+  assert.match(fileRoute, /"cache-control", "private, no-store"/);
 });

@@ -202,7 +202,6 @@ export function MaterialLibrary({ previewSize, globalQuery = "", onManage }: Mat
     );
   }, [filteredMaterials]);
 
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const browsingRoot = categoryId === ALL_SECTIONS && sectionId === ALL_SECTIONS && !query.trim();
   const shouldGroup = !browsingRoot && sectionId === ALL_SECTIONS && !query.trim() && sectionGroups.length > 1;
 
@@ -211,7 +210,6 @@ export function MaterialLibrary({ previewSize, globalQuery = "", onManage }: Mat
     setCategoryId(ALL_SECTIONS);
     setSectionId(ALL_SECTIONS);
     setFileType("all");
-    setSort("name");
     setVisibleCount(24);
   }
 
@@ -224,9 +222,7 @@ export function MaterialLibrary({ previewSize, globalQuery = "", onManage }: Mat
   function openSection(id: string) {
     setSectionId(id);
     window.requestAnimationFrame(() => {
-      const results = document.getElementById("library-results");
-      results?.focus({ preventScroll: true });
-      results?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+      document.querySelector(".materialLibraryResults")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 
@@ -307,46 +303,39 @@ export function MaterialLibrary({ previewSize, globalQuery = "", onManage }: Mat
             ))}
           </nav>
 
-          <section className="libraryToolbar" aria-label="Buscar y organizar materiales" data-mobile-filters={mobileFiltersOpen ? "open" : "closed"}>
+          <section className="libraryToolbar" aria-label="Buscar y organizar materiales">
             <div className="librarySearchWrap">
               <label className="librarySearch">
                 <Search size={18} aria-hidden="true" />
                 <span className="srOnly">Buscar recursos</span>
                 <input type="search" value={query} onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Buscar en la biblioteca" />
+                  placeholder="Buscar documento, materia o palabra clave…" />
               </label>
               {query ? <button className="librarySearchClear" type="button" aria-label="Limpiar búsqueda" onClick={() => setQuery("")}><X size={16} /></button> : null}
             </div>
-            <button className="roomLibraryFilterToggle" type="button" aria-expanded={mobileFiltersOpen}
-              aria-controls="library-filter-fields library-type-filters" onClick={() => setMobileFiltersOpen((open) => !open)}>
-              <ArrowUpDown size={18} aria-hidden="true" /> Filtros y orden
-              {fileType !== "all" || categoryId !== ALL_SECTIONS || sectionId !== ALL_SECTIONS || sort !== "name" ? <span> · Activos</span> : null}
-            </button>
-            <div className="roomLibraryFilterFields" id="library-filter-fields">
-              <div className="libraryFilterGroup">
-                <label className="libraryFilter">
-                  <span>Colección</span>
-                  <select value={categoryId} onChange={(event) => selectCategory(event.target.value)}>
-                    <option value={ALL_SECTIONS}>Todas las colecciones</option>
-                    {categories.map((category) => <option key={category.id} value={category.id}>{category.name} ({category.material_count})</option>)}
-                  </select>
-                </label>
-                <label className="libraryFilter">
-                  <span>Área</span>
-                  <select value={sectionId} onChange={(event) => setSectionId(event.target.value)}>
-                    <option value={ALL_SECTIONS}>Todas las áreas</option>
-                    {categorySections.map((section) => <option key={section.id} value={section.id}>{section.name} ({section.material_count})</option>)}
-                  </select>
-                </label>
-                <label className="libraryFilter">
-                  <span><ArrowUpDown size={12} aria-hidden="true" /> Ordenar</span>
-                  <select value={sort} onChange={(event) => setSort(event.target.value as typeof sort)}>
-                    <option value="name">Nombre (A–Z)</option>
-                    <option value="name-desc">Nombre (Z–A)</option>
-                    <option value="size-desc">Mayor tamaño</option>
-                  </select>
-                </label>
-              </div>
+            <div className="libraryFilterGroup">
+              <label className="libraryFilter">
+                <span>Colección</span>
+                <select value={categoryId} onChange={(event) => selectCategory(event.target.value)}>
+                  <option value={ALL_SECTIONS}>Todas las colecciones</option>
+                  {categories.map((category) => <option key={category.id} value={category.id}>{category.name} ({category.material_count})</option>)}
+                </select>
+              </label>
+              <label className="libraryFilter">
+                <span>Área</span>
+                <select value={sectionId} onChange={(event) => setSectionId(event.target.value)}>
+                  <option value={ALL_SECTIONS}>Todas las áreas</option>
+                  {categorySections.map((section) => <option key={section.id} value={section.id}>{section.name} ({section.material_count})</option>)}
+                </select>
+              </label>
+              <label className="libraryFilter">
+                <span><ArrowUpDown size={12} aria-hidden="true" /> Ordenar</span>
+                <select value={sort} onChange={(event) => setSort(event.target.value as typeof sort)}>
+                  <option value="name">Nombre (A–Z)</option>
+                  <option value="name-desc">Nombre (Z–A)</option>
+                  <option value="size-desc">Mayor tamaño</option>
+                </select>
+              </label>
             </div>
             <div className="libraryViewToggle" role="group" aria-label="Vista de materiales">
               <button className={view === "grid" ? "active" : ""} aria-pressed={view === "grid"}
@@ -356,7 +345,7 @@ export function MaterialLibrary({ previewSize, globalQuery = "", onManage }: Mat
             </div>
           </section>
 
-          <div className="libraryTypeFilters" id="library-type-filters" role="group" aria-label="Filtrar por tipo de archivo">
+          <div className="libraryTypeFilters" role="group" aria-label="Filtrar por tipo de archivo">
             {([
               ["all", "Todos"],
               ["pdf", "PDF"],
@@ -401,13 +390,13 @@ export function MaterialLibrary({ previewSize, globalQuery = "", onManage }: Mat
             </section>
           ) : null}
 
-          <section className="materialLibraryResults" id="library-results" tabIndex={-1} aria-busy={loading}>
+          <section className="materialLibraryResults" aria-live="polite" aria-busy={loading}>
             <div className="libraryResultHeading">
               <div>
                 <h3>{browsingRoot ? "Recursos disponibles" : selectedSection?.name ?? (query.trim() ? "Resultados de búsqueda" : "Documentos de la colección")}</h3>
-                <p role="status">{loading ? "Actualizando biblioteca…" : `${filteredMaterials.length} archivo${filteredMaterials.length === 1 ? "" : "s"} en esta vista`}</p>
+                <p>{loading ? "Actualizando biblioteca…" : `${filteredMaterials.length} archivo${filteredMaterials.length === 1 ? "" : "s"} en esta vista`}</p>
               </div>
-              {(query || categoryId !== ALL_SECTIONS || sectionId !== ALL_SECTIONS || fileType !== "all" || sort !== "name") ? (
+              {(query || categoryId !== ALL_SECTIONS || sectionId !== ALL_SECTIONS || fileType !== "all") ? (
                 <button type="button" className="libraryResetButton" onClick={resetNavigation}>
                   <X size={14} aria-hidden="true" /> Limpiar filtros
                 </button>
@@ -516,9 +505,9 @@ function MaterialCard({ material, view }: { material: LibraryMaterial; view: "gr
       </div>
       <div className="materialActions">
         {openUrl ? (
-          <a className="materialOpenAction" href={openUrl} aria-label={`${material.r2_key ? "Vista previa de" : "Abrir"} ${displayName}`}
+          <a className="materialOpenAction" href={openUrl} aria-label={`Abrir ${displayName}`}
             target="_blank" rel="noopener noreferrer">
-            <ExternalLink size={15} aria-hidden="true" /><span>{material.r2_key ? "Vista previa" : "Abrir"}</span>
+            <ExternalLink size={15} aria-hidden="true" /><span>Abrir</span>
           </a>
         ) : null}
         {downloadUrl ? (

@@ -30,13 +30,13 @@ test("calendar limits visible day events by breakpoint and opens the complete da
   assert.match(css, /max-width:\s*760px/);
 });
 
-test("mobile calendar retains the month picker and selected-day interactions", () => {
+test("mobile calendar retains the month picker without redundant agenda mode", () => {
   const calendarOnly = source.slice(source.indexOf("function Calendar({"), source.indexOf("function TaskDetailScreen({"));
   assert.match(calendarOnly, /showMobileMonth/);
   assert.match(calendarOnly, /calendarMobileMonthBoard/);
   assert.match(calendarOnly, /calendarMobileSelectedDay/);
   assert.match(calendarOnly, /eventIncludesDate\(task, key\)/);
-  assert.match(calendarOnly, /setMobileView\("month"\)/);
+  assert.doesNotMatch(calendarOnly, /showMobileAgenda|calendarMobileMode|calendarMobileAgenda|setMobileView/);
 });
 
 test("back-to-top navigation stays in the header without covering month entries", () => {

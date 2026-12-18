@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Download, Share2, X } from "lucide-react";
 
-import { MAX_IOS_FILE_BYTES, isIOSDownloadPlatform, materialIOSDownloadAction, safeMaterialFileName } from "@/lib/material-mobile-download";
+import { MAX_IOS_FILE_BYTES, isIOSDownloadPlatform, safeMaterialFileName } from "@/lib/material-mobile-download";
 
 export function MaterialDownloadAction({ url, fileName, contentType, fileSize }: {
   url: string;
@@ -26,14 +26,6 @@ export function MaterialDownloadAction({ url, fileName, contentType, fileSize }:
 
   async function prepareIOSDownload(event: MouseEvent<HTMLAnchorElement>) {
     if (!isIOSDownloadPlatform(navigator.userAgent, navigator.platform, navigator.maxTouchPoints)) return; // Desktop / Android keeps native attachment response.
-    const standalone = window.matchMedia("(display-mode: standalone)").matches
-      || (navigator as Navigator & { standalone?: boolean }).standalone === true;
-    const action = materialIOSDownloadAction(
-      fileSize, standalone, typeof navigator.share === "function" && typeof navigator.canShare === "function",
-    );
-    // In Safari, preserve the native attachment click for known large files
-    // and browsers without File sharing. No extra tap or JS buffering.
-    if (action === "native") return;
     event.preventDefault();
     if (pending) return;
 
@@ -43,9 +35,14 @@ export function MaterialDownloadAction({ url, fileName, contentType, fileSize }:
     setShowFallback(false);
     setMessage(null);
 
-    if (action === "browser-fallback") {
+    if (fileSize !== null && fileSize > MAX_IOS_FILE_BYTES) {
       setShowFallback(true);
-      setMessage("Abre la descarga en Safari para guardar el archivo sin cargarlo en la memoria de la app.");
+      setMessage("Este archivo supera el límite de 30 MB para compartir desde la app. Usa la descarga alternativa en Safari.");
+      return;
+    }
+    if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") {
+      setShowFallback(true);
+      setMessage("Este navegador no permite compartir archivos. Puedes intentar la descarga desde Safari.");
       return;
     }
 
@@ -101,9 +98,6 @@ export function MaterialDownloadAction({ url, fileName, contentType, fileSize }:
       } else {
         blob = await response.blob();
         if (blob.size > MAX_IOS_FILE_BYTES) throw new Error("El archivo supera 30 MB.");
-      }
-      if (response.status === 206 || (fileSize !== null && fileSize > 0 && blob.size !== fileSize)) {
-        throw new Error("El archivo que llegó no coincide con el tamaño anunciado. Prueba la descarga directa.");
       }
       if (controller.signal.aborted) return;
       const file = new File([blob], name, {

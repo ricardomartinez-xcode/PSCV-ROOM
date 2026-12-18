@@ -4,21 +4,33 @@
   "account_id": "e8cee5957315e28c1b4e4b2410c5fbcc",
   "main": "custom-worker.ts",
   "compatibility_date": "2026-06-27",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
   "workers_dev": true,
   "preview_urls": false,
   "routes": [
-    { "pattern": "app.relnets.com", "custom_domain": true }
+    {
+      "pattern": "app.relnets.com",
+      "custom_domain": true
+    }
   ],
-  "observability": { "enabled": true },
-  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "observability": {
+    "enabled": true
+  },
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
     "run_worker_first": false
   },
   "triggers": {
-    "crons": ["*/5 * * * *"]
+    "crons": [
+      "*/5 * * * *"
+    ]
   },
   "vars": {
     "APP_NAME": "PSCV Room 2.0",
@@ -37,6 +49,23 @@
     }
   ],
   "r2_buckets": [
-    { "binding": "MATERIALS_BUCKET", "bucket_name": "psicologia" }
-  ]
+    {
+      "binding": "MATERIALS_BUCKET",
+      "bucket_name": "psicologia"
+    }
+  ],
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_id": "154575fd-29a1-486d-8e96-27386c041aae"
+      }
+    ],
+    "r2_buckets": [
+      {
+        "binding": "MATERIALS_BUCKET",
+        "bucket_name": "pscv-room-preview"
+      }
+    ]
+  }
 }

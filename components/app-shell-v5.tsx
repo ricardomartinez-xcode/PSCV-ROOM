@@ -23,7 +23,6 @@ import {
   ListTodo,
   MapPin,
   LogOut,
-  Menu,
   Plus,
   RefreshCw,
   Search,
@@ -259,6 +258,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
   const [tab, setTab] = useState<Tab>("calendar");
   const [initialAdminTab, setInitialAdminTab] = useState<AdminTab>("general");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [railCollapsed, setRailCollapsed] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -778,13 +778,13 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
   }
 
   return (
-    <main className={`mobileApp pscvUnifiedWorkspace density-${prefs.taskDensity} ${shellRole === "admin" ? "adminShell" : ""}`}>
+    <main className={`mobileApp pscvUnifiedWorkspace density-${prefs.taskDensity} ${railCollapsed ? "railCollapsed" : ""} ${shellRole === "admin" ? "adminShell" : ""}`}>
       <a className="skipLink" href="#main-content">Saltar al contenido</a>
       <nav className="roomRail" aria-label="Espacio académico"
         inert={drawerOpen || notificationOpen || notificationDetailOpen || taskFormOpen ? true : undefined}>
-        <div className="railBrand"><img src="/icon.svg" width="40" height="40" alt="" />
-          <div>PSCV Room<small>RelNets</small></div>
-        </div>
+        <button type="button" className="railBrand railToggle" aria-label={railCollapsed ? "Expandir navegación" : "Contraer navegación"} aria-expanded={!railCollapsed} onClick={() => setRailCollapsed(value => !value)}><img src="/icon.svg" width="40" height="40" alt="" />
+          <span>PSCV Room<small>RelNets</small></span>
+        </button>
         <RoomLinks active={activeNavTab} canViewCompleted={canViewCompleted}
           canManageGroup={capabilities.canManageGroup} canAccessAdmin={capabilities.canAccessAdmin}
           canViewAttendance={capabilities.canViewAttendance} onSelect={go} />
@@ -794,8 +794,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         </div>
       </nav>
       <header className="topAppBar" inert={drawerOpen || notificationOpen || notificationDetailOpen ? true : undefined}>
-        <button className="iconButton" aria-label="Abrir navegación" aria-expanded={drawerOpen} aria-controls="pscv-navigation-drawer" title="Navegación" onClick={() => setDrawerOpen(true)} type="button"><Menu size={23} /></button>
-        <img src="/icon.svg" className="appLogo" alt="PSCV" />
+        <button className="iconButton logoToggle" aria-label="Abrir navegación" aria-expanded={drawerOpen} aria-controls="pscv-navigation-drawer" title="Navegación" onClick={() => setDrawerOpen(true)} type="button"><img src="/icon.svg" width="38" height="38" alt="" /></button>
         <div className="barTitle">
           <span className="barTitleContent">
             {searchOpen ? (
@@ -1090,7 +1089,7 @@ function Drawer({
       <div className={`scrim ${open ? "show" : ""}`} aria-hidden="true" onClick={onClose} />
       <aside id="pscv-navigation-drawer" ref={drawerRef} className={`drawer ${open ? "open" : ""}`} role="dialog" aria-modal={open ? "true" : undefined} aria-label="Navegación" aria-hidden={!open} inert={!open ? true : undefined}>
         <div className="drawerHead">
-          <img src="/icon.svg" alt="PSCV" />
+          <button type="button" className="drawerLogoToggle" aria-label="Contraer navegación" onClick={onClose}><img src="/icon.svg" alt="" /></button>
           <div>
             <strong>{role === "admin" ? "PSCV-ADMIN" : "PSCV-ROOM"}</strong>
             <span className="drawerSource">{roleLabel}</span>
@@ -1301,7 +1300,7 @@ function notificationKindMeta(kind: string) {
 }
 
 function DrawerItem({ icon, label, active, onClick }: { icon: React.ReactNode; label: string; active: boolean; onClick: () => void }) {
-  return <button className={`drawerItem ${active ? "active" : ""}`} onClick={onClick} type="button" aria-current={active ? "page" : undefined}><span aria-hidden="true">{icon}</span>{label}</button>;
+  return <button className={`drawerItem ${active ? "active" : ""}`} aria-label={label} title={label} onClick={onClick} type="button" aria-current={active ? "page" : undefined}><span aria-hidden="true">{icon}</span>{label}</button>;
 }
 
 function WorkspaceOverview({

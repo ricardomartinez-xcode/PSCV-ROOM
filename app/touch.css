@@ -284,3 +284,63 @@
   .pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .touchResourceFilters { grid-area: 1/2; }
   .pscvUnifiedWorkspace .touchTimetable > div[aria-live] { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr)); gap: 12px; }
 }
+
+/* Responsive navigation: portrait touch devices retain the full content width. */
+.pscvUnifiedWorkspace .logoToggle img { display: block; width: 38px; height: 38px; }
+.pscvUnifiedWorkspace .drawerLogoToggle, .pscvUnifiedWorkspace .railToggle {
+  border: 0; background: transparent; color: inherit; cursor: pointer; text-align: left;
+}
+.pscvUnifiedWorkspace .drawerLogoToggle { display: grid; place-items: center; flex: 0 0 52px; min-height: 52px; padding: 0; }
+.pscvUnifiedWorkspace .drawerNav .drawerItem { min-height: 56px; height: auto; font-size: 16px; gap: 14px; padding: 12px 16px; }
+.pscvUnifiedWorkspace .drawerNav .drawerItem svg { width: 26px; height: 26px; }
+@media (max-width: 739px), (pointer: coarse) and (max-height: 500px) and (max-width: 1100px), (pointer: coarse) and (orientation: portrait) and (max-width: 1366px) {
+  .mobileApp.pscvUnifiedWorkspace {
+    --mobile-nav-height: 78px; --touch-gutter: 16px;
+    padding: 0 env(safe-area-inset-right) calc(90px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav {
+    inset: auto 0 0; transform: none; width: 100%; height: auto;
+    min-height: calc(78px + env(safe-area-inset-bottom)); grid-template-columns: none;
+    grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); grid-auto-rows: auto;
+    padding: 6px max(4px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+    background: var(--ink); gap: 2px; overflow: visible;
+  }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav.adminBottomNav { grid-template-columns: none; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button { min-height: 62px; color: white; background: transparent; font-size: clamp(10px,2.8vw,13px); }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button svg { width: 28px; height: 28px; padding: 0; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] { color: #a6ecda; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] svg { background: transparent; color: #a6ecda; }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth { padding: 16px 12px 0; }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .calendarPane { grid-template-columns: minmax(0,1fr) auto; gap: 12px 4px; padding: 12px; border-radius: 18px; border: 1px solid var(--pscv-border); }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMobileMonthBoard { display: grid; grid-column: 1/-1; grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .pscvUnifiedWorkspace .calendarMobileMonthScroll, .pscvUnifiedWorkspace .calendarMobileSelectedDay { grid-column: 1; grid-row: auto; margin: 0; min-width: 0; }
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid { grid-auto-rows: minmax(48px,auto); }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure { margin: 16px 12px; }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure .workbenchOverview { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 0; }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure .overviewMetric { min-height: 80px; min-width: 0; }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure .overviewMetric:nth-child(odd):nth-last-child(2),
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure .overviewNext { grid-column: 1/-1; min-height: 80px; }
+  .pscvUnifiedWorkspace .calendarMobileDayButton { scroll-margin-block: 72px 96px; }
+}
+@media (min-width: 1101px) and (pointer: fine), (min-width: 1367px) {
+  .mobileApp.pscvUnifiedWorkspace.railCollapsed { --rail: 72px; }
+  .pscvUnifiedWorkspace.railCollapsed .roomRail { padding-inline: 8px; }
+  .pscvUnifiedWorkspace.railCollapsed .railBrand > span, .pscvUnifiedWorkspace.railCollapsed .roomRail .drawerGroupLabel, .pscvUnifiedWorkspace.railCollapsed .railProfile { display: none; }
+  .pscvUnifiedWorkspace.railCollapsed .roomRail .drawerItem { font-size: 0; justify-content: center; gap: 0; padding-inline: 0; }
+  .pscvUnifiedWorkspace.railCollapsed .roomRail .drawerItem svg { width: 26px; height: 26px; }
+}
+
+.mobileApp.pscvUnifiedWorkspace .bottomNav::before { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mobileApp.pscvUnifiedWorkspace { transition: padding-left 200ms ease; }
+  .pscvUnifiedWorkspace .roomRail { transition: width 200ms ease, padding 200ms ease; }
+  .pscvUnifiedWorkspace :is(.logoToggle, .drawerLogoToggle, .railToggle) img { transition: transform 150ms ease; }
+  .pscvUnifiedWorkspace :is(.logoToggle, .drawerLogoToggle, .railToggle):active img { transform: scale(.93); }
+}
+
+.pscvUnifiedWorkspace .drawer:not(.open) { box-shadow: none; }
+.pscvUnifiedWorkspace .roomRail .drawerItem :is(span, svg),
+.pscvUnifiedWorkspace .drawerNav .drawerItem :is(span, svg) { color: inherit; opacity: 1; }
+.pscvUnifiedWorkspace .roomRail .drawerItem:not(.active) svg { color: #e4f4fa; }
+.pscvUnifiedWorkspace .roomRail .drawerItem.active svg { color: #0a3740; }
+.pscvUnifiedWorkspace .topAppBar .logoToggle { margin-right: 6px; }

@@ -6,6 +6,13 @@ export function isIOSDownloadPlatform(userAgent: string, platform: string, maxTo
     || (platform === "MacIntel" && maxTouchPoints > 1);
 }
 
+export function materialIOSDownloadAction(fileSize: number | null, standalone: boolean, supportsShare: boolean) {
+  // Large files must use the browser download manager, not an in-memory File.
+  if (fileSize !== null && fileSize > MAX_IOS_FILE_BYTES) return standalone ? "browser-fallback" : "native";
+  if (!supportsShare) return standalone ? "browser-fallback" : "native";
+  return "share";
+}
+
 export function safeMaterialFileName(value: string, mimeType: string): string {
   const cleaned = value.split(/[/\\]/).pop()
     ?.replace(/[\u0000-\u001f\u007f<>:"|?*]/g, "_").trim().slice(0, 180) || "material";

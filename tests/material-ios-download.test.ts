@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   MAX_IOS_FILE_BYTES,
   isIOSDownloadPlatform,
+  materialIOSDownloadAction,
   safeMaterialFileName,
 } from "../lib/material-mobile-download.ts";
 
@@ -27,6 +28,18 @@ test("correctly identifies iPhone, iPad and desktop-mode iPad without touching n
   assert.equal(isIOSDownloadPlatform("Mozilla/5.0 Macintosh", "MacIntel", 0), false);
   assert.equal(isIOSDownloadPlatform("Mozilla/5.0 Android", "Linux armv8l", 5), false);
   assert.equal(MAX_IOS_FILE_BYTES, 30 * 1024 * 1024);
+});
+
+test("iOS uses a native browser download for large files and a fallback for the installed app", () => {
+  const big = 266 * 1024 * 1024;
+  assert.equal(materialIOSDownloadAction(big, false, true), "native");
+  assert.equal(materialIOSDownloadAction(big, true, true), "browser-fallback");
+  assert.equal(materialIOSDownloadAction(1024, false, false), "native");
+  assert.equal(materialIOSDownloadAction(1024, true, false), "browser-fallback");
+  assert.equal(materialIOSDownloadAction(MAX_IOS_FILE_BYTES, true, true), "share");
+  assert.equal(materialIOSDownloadAction(null, false, true), "share");
+  assert.ok(mobile.indexOf('if (action === "native") return') < mobile.indexOf('event.preventDefault()'));
+  assert.match(mobile, /blob\.size !== fileSize/);
 });
 
 test("action uses authenticated File sharing only from an explicit second user click", () => {

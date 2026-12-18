@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { errorResponse, requireProfile, type ServerProfile } from "@/lib/server/authz";
-import { getNativeR2Object, resolveNativeR2ObjectKey } from "@/lib/server/r2-native";
+import { getNativeR2ObjectVersion, headNativeR2Object, resolveNativeR2ObjectKey } from "@/lib/server/r2-native";
 import { d1First, d1Run } from "@/lib/server/d1-data";
+
+import { materialByteRange } from "@/lib/server/material-byte-range";
 
 const isDebug = process.env.R2_DEBUG === "1";
 
@@ -100,8 +102,8 @@ export async function GET(request: Request, context: RouteContext) {
         );
       }
 
-      const object = await getNativeR2Object(resolvedKey);
-      if (!object?.body) return unavailableFileResponse(request, "Objeto R2 no encontrado.", 404);
+      const object = await headNativeR2Object(resolvedKey);
+      if (!object) return unavailableFileResponse(request, "Objeto R2 no encontrado.", 404);
 
       const headers = new Headers();
       object.writeHttpMetadata(headers);
@@ -114,14 +116,33 @@ export async function GET(request: Request, context: RouteContext) {
         );
       }
 
-      headers.set("cache-control", "private, no-store");
+      headers.set("cache-control", "private, no-store, no-transform");
       headers.set("content-disposition", `${mode === "download" ? "attachment" : "inline"}; filename*=UTF-8''${encodeURIComponent(data.file_name || data.title || "material")}`);
       headers.set("content-security-policy", "sandbox; default-src 'none'; frame-ancestors 'self'");
       headers.set("content-type", contentType);
       headers.set("cross-origin-resource-policy", "same-origin");
       headers.set("etag", object.httpEtag);
       headers.set("x-content-type-options", "nosniff");
-      return new Response(object.body, { headers });
+      const encoding = headers.get("content-encoding")?.toLowerCase();
+      const identity = !encoding || encoding === "identity";
+      if (identity) headers.set("accept-ranges", "bytes");
+      const range = identity && request.method === "GET" ? materialByteRange(
+        request.headers.get("range"),
+        request.headers.get("if-range"),
+        object.httpEtag,
+        object.size,
+      ) : null;
+      if (range === "unsatisfiable") {
+        headers.delete("content-disposition");
+        headers.set("content-range", `bytes */${object.size}`);
+        return new Response(null, { status: 416, headers });
+      }
+      const length = range?.length ?? object.size;
+      if (identity) headers.set("content-length", String(length));
+      if (range) headers.set("content-range", `bytes ${range.offset}-${range.offset + range.length - 1}/${object.size}`);
+      const file = await getNativeR2ObjectVersion(resolvedKey, object.etag, range ?? undefined);
+      if (!file?.body) return unavailableFileResponse(request, "El archivo cambió. Inténtalo de nuevo.", 409);
+      return new Response(file.body, { status: range ? 206 : 200, headers });
     } catch (readError) {
       if (isDebug && canReadHiddenMaterial(profile)) {
         return NextResponse.json(

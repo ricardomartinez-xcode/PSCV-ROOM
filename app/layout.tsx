@@ -12,9 +12,10 @@ import "./pscv-unified.css";
 import "./pscv-mobile-usability.css";
 import "./calendar-mobile-first.css";
 import "./mobile-shell.css";
+import "./room.css";
 
 export const metadata: Metadata = {
-  title: "PSCV Room 2.0",
+  title: "PSCV Room · RelNets",
   description: "Panel moderno de tareas, materiales y calendario para psicología.",
   applicationName: "PSCV Room",
   appleWebApp: {
@@ -39,7 +40,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#208dac",
+  themeColor: "#113550",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

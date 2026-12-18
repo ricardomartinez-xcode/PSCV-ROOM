@@ -3,7 +3,7 @@ import { errorResponse, requireProfile, type ServerProfile } from "@/lib/server/
 import { getNativeR2ObjectVersion, headNativeR2Object, resolveNativeR2ObjectKey } from "@/lib/server/r2-native";
 import { d1First, d1Run } from "@/lib/server/d1-data";
 
-import { materialByteRange, materialLengthCheckedBody } from "@/lib/server/material-byte-range";
+import { materialByteRange } from "@/lib/server/material-byte-range";
 
 const isDebug = process.env.R2_DEBUG === "1";
 
@@ -142,8 +142,7 @@ export async function GET(request: Request, context: RouteContext) {
       if (range) headers.set("content-range", `bytes ${range.offset}-${range.offset + range.length - 1}/${object.size}`);
       const file = await getNativeR2ObjectVersion(resolvedKey, object.etag, range ?? undefined);
       if (!file?.body) return unavailableFileResponse(request, "El archivo cambió. Inténtalo de nuevo.", 409);
-      const body = identity ? materialLengthCheckedBody(file.body, length) : file.body;
-      return new Response(body, { status: range ? 206 : 200, headers });
+      return new Response(file.body, { status: range ? 206 : 200, headers });
     } catch (readError) {
       if (isDebug && canReadHiddenMaterial(profile)) {
         return NextResponse.json(

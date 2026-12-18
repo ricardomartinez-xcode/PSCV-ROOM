@@ -3,6 +3,7 @@ import handler from "./.open-next/worker.js";
 import { processDuePushNotifications } from "./lib/server/push-delivery";
 import { ensureAutomaticReminders } from "./lib/server/automatic-reminders";
 import { processDueReminderEmails } from "./lib/server/reminder-email-delivery";
+import { finalizeMaterialFileResponse } from "./lib/server/material-byte-range";
 import { reconcileR2Materials } from "./lib/server/materials-r2-sync";
 
 type ScheduledContext = {
@@ -21,7 +22,10 @@ function runScheduledJob(
 }
 
 const worker = {
-  fetch: handler.fetch,
+  async fetch(request: Request, env: CloudflareEnv, ctx: ScheduledContext) {
+    const response = await handler.fetch(request, env, ctx);
+    return finalizeMaterialFileResponse(request, response);
+  },
 
   scheduled(
     _controller: unknown,

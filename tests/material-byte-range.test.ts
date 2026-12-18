@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { registerHooks } from "node:module";
-import { materialByteRange } from "../lib/server/material-byte-range.ts";
+import { finalizeMaterialFileResponse, materialByteRange } from "../lib/server/material-byte-range.ts";
 
 const range = (value: string, validator: string | null = null, size = 266 * 1024 * 1024) =>
   materialByteRange(value, validator, '"pdf-v1"', size);
@@ -74,5 +74,41 @@ test("private route streams the exact synthetic bytes and returns explicit range
     assert.equal((await request({ ...auth, range: "bytes=0-1" }, "hidden")).status, 404);
   } finally {
     hooks.deregister();
+  }
+});
+
+test("outer Worker restores stream length only on eligible material downloads", async () => {
+  const fixture = new Request("https://test.invalid/api/materials/fixture/file");
+  const alternative = new Request("https://test.invalid/api/other/file");
+  const restore = Object.getOwnPropertyDescriptor(globalThis, "FixedLengthStream");
+  const lengths: number[] = [];
+  class FixtureLengthStream extends TransformStream {
+    constructor(length: number) {
+      super();
+      lengths.push(length);
+    }
+  }
+  try {
+    Object.defineProperty(globalThis, "FixedLengthStream", { configurable: true, value: FixtureLengthStream });
+    const encoded = new Response("test", { headers: { "content-length": "4", "content-encoding": "gzip" } });
+    assert.equal(finalizeMaterialFileResponse(fixture, encoded), encoded);
+    const denied = new Response("denied", {status: 401, headers: {"content-length":"6"}});
+    assert.equal(finalizeMaterialFileResponse(fixture, denied), denied);
+    const response = new Response("test", {
+      status: 206,
+      headers: { "content-length": "4", "content-range": "bytes 2-5/8", "transfer-encoding": "chunked" },
+    });
+    assert.equal(finalizeMaterialFileResponse(alternative, response), response);
+    const result = finalizeMaterialFileResponse(fixture, response);
+    assert.notEqual(result, response);
+    assert.equal(await result.text(), "test");
+    assert.equal(result.status, 206);
+    assert.equal(result.headers.get("content-length"), "4");
+    assert.equal(result.headers.get("content-range"), "bytes 2-5/8");
+    assert.equal(result.headers.get("transfer-encoding"), null);
+    assert.deepEqual(lengths, [4]);
+  } finally {
+    if (restore) Object.defineProperty(globalThis, "FixedLengthStream", restore);
+    else Reflect.deleteProperty(globalThis, "FixedLengthStream");
   }
 });

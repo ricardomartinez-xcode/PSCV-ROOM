@@ -24,7 +24,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
           <div>PSCV Room<small>RelNets · Psicología</small></div>
         </div>
         <div aria-live="polite" aria-busy={loading}>
-          <h1 id="entryTitle">{loading ? "Verificando tu sesión" : denied ? "Perfil sin acceso" :
+          <h1 id="entryTitle">{loading ? "Verificando acceso institucional" : denied ? "Perfil sin acceso" :
             unavailable ? "No pudimos abrir tu sesión" : "Tu espacio académico"}</h1>
           {loading ? <LoaderCircle className="entrySpinner" size={30} aria-hidden="true" /> : (
             <>
@@ -32,7 +32,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
                 unavailable ? "Revisa tu conexión e intenta de nuevo. Si el problema continúa, contacta a tu administrador." :
                 "Consulta tus próximas entregas, revisa tu horario y encuentra los materiales de cada materia."}</p>
               <button className="entryPrimary" type="button" onClick={unavailable ? () => void refreshSession() : restartAccess}>
-                {unavailable ? "Reintentar" : denied ? "Volver al acceso institucional" : "Iniciar sesión"}
+                {unavailable ? "Reintentar" : denied ? "Volver a iniciar acceso" : "Iniciar sesión"}
                 <ArrowRight size={20} aria-hidden="true" />
               </button>
               <button className="entrySecondary" type="button" onClick={unavailable ? restartAccess : () => void refreshSession()}>

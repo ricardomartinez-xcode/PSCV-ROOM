@@ -13,7 +13,6 @@ import "./pscv-mobile-usability.css";
 import "./calendar-mobile-first.css";
 import "./mobile-shell.css";
 import "./room.css";
-import "./room-phone.css";
 
 export const metadata: Metadata = {
   title: "PSCV Room · RelNets",

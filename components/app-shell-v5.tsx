@@ -9,6 +9,8 @@ import {
   CalendarDays,
   CalendarClock,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Check,
   CheckCircle2,
   ClipboardCheck,
@@ -269,6 +271,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
   const [sections, setSections] = useState<SectionConfig[]>([]);
   const [taskTypes, setTaskTypes] = useState<TaskTypeConfig[]>([]);
   const [members, setMembers] = useState<UiGroupMember[]>(initialMembers);
+  const [calendarSelection, setCalendarSelection] = useState<string | null>(null);
   const [cursor, setCursor] = useState(new Date());
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(initialTasks[0]?.id ?? null);
   const [detailOrigin, setDetailOrigin] = useState<DetailOrigin>("calendar");
@@ -894,7 +897,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
             <div className="calendarDesktopOverview">
               <WorkspaceOverview tasks={visibleTasks} completedCount={completedTasks.length} membersCount={members.length} canViewCompleted={canViewCompleted} canManageGroup={capabilities.canManageGroup} onGo={go} />
             </div>
-            <Calendar tasks={visibleTasks} cursor={cursor} setCursor={setCursor} selectedTask={calendarSelectedTask} onSelect={(id) => openTaskDetail(id, "calendar")} onCreateDate={capabilities.canEditTasks ? (date) => openTaskForm("calendar", date) : undefined} />
+            <Calendar tasks={visibleTasks} selectedMobileDate={calendarSelection} setSelectedMobileDate={setCalendarSelection} cursor={cursor} setCursor={setCursor} selectedTask={calendarSelectedTask} onSelect={(id) => openTaskDetail(id, "calendar")} onCreateDate={capabilities.canEditTasks ? (date) => openTaskForm("calendar", date) : undefined} />
             <details className="calendarSummaryDisclosure">
               <summary><span>Resumen académico</span><ChevronDown size={20} aria-hidden="true" /></summary>
               <WorkspaceOverview tasks={visibleTasks} completedCount={completedTasks.length} membersCount={members.length} canViewCompleted={canViewCompleted} canManageGroup={capabilities.canManageGroup} onGo={go} compact />
@@ -904,7 +907,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         {tab === "tasks" ? (
           <>
             <WorkspaceOverview tasks={visibleTasks} completedCount={completedTasks.length} membersCount={members.length} canViewCompleted={canViewCompleted} canManageGroup={capabilities.canManageGroup} onGo={go} compact />
-            <TaskList tasks={shownTasks} role={taskActionRole} selectedTask={listSelectedTask} density={prefs.taskDensity} onSelect={(id) => openTaskDetail(id, "tasks")} onDone={(id) => void markDone(id)} onCreate={capabilities.canEditTasks ? () => openTaskForm("tasks") : undefined} />
+            <TaskList tasks={visibleTasks} taskQuery={query} setTaskQuery={setQuery} role={taskActionRole} selectedTask={listSelectedTask} density={prefs.taskDensity} onSelect={(id) => openTaskDetail(id, "tasks")} onDone={(id) => void markDone(id)} onCreate={capabilities.canEditTasks ? () => openTaskForm("tasks") : undefined} />
           </>
         ) : null}
         {tab === "materials" ? (
@@ -917,7 +920,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         ) : null}
         {tab === "schedule" ? <ScheduleAndProfessors courses={courses.filter((course) => course.active)} /> : null}
         {tab === "attendance" && capabilities.canViewAttendance ? capabilities.canManageAttendance ? <AttendancePanel /> : <AttendanceStudentPanel /> : null}
-        {tab === "completed" ? <TaskList tasks={filterTasks(completedTasks, query)} role="reader" selectedTask={null} density={prefs.taskDensity} onSelect={(id) => openTaskDetail(id, "completed")} onDone={() => undefined} completedOnly /> : null}
+        {tab === "completed" ? <TaskList tasks={completedTasks} taskQuery={query} setTaskQuery={setQuery} role="reader" selectedTask={null} density={prefs.taskDensity} onSelect={(id) => openTaskDetail(id, "completed")} onDone={() => undefined} completedOnly /> : null}
         {tab === "group" ? <Group members={members} d1Client={d1Client} role={capabilities.canManageGroup ? "admin" : "reader"} canManageMembers={capabilities.canManageUsers} profile={profile} onMembersChange={setMembers} onError={setError} /> : null}
         {tab === "prefs" ? <Preferences profile={profile} d1Client={d1Client} onProfile={setProfileOverride} onError={setError} /> : null}
         {tab === "taskDetail" ? <TaskDetailScreen task={selectedTask} canEdit={capabilities.canEditTasks} courses={courses} taskTypes={taskTypes} onBack={() => go(detailOrigin)} onDone={(id) => void markDone(id)} onSave={(id, form) => updateTaskFromDetail(id, form)} /> : null}
@@ -1365,13 +1368,15 @@ function eventIncludesDate(task: UiTask, date: string) {
   return date >= start && date <= end;
 }
 
-function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDate }: { tasks: UiTask[]; cursor: Date; setCursor: (date: Date) => void; selectedTask: UiTask | null; onSelect: (id: string) => void; onCreateDate?: (date: string) => void }) {
+function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDate, selectedMobileDate, setSelectedMobileDate }: {
+  selectedMobileDate: string | null;
+  setSelectedMobileDate: (date: string | null) => void;
+  tasks: UiTask[]; cursor: Date; setCursor: (date: Date) => void; selectedTask: UiTask | null; onSelect: (id: string) => void; onCreateDate?: (date: string) => void }) {
   const year = cursor.getFullYear();
   const month = cursor.getMonth();
   const cells = monthCells(year, month);
   const label = new Intl.DateTimeFormat("es-MX", { month: "long", year: "numeric" }).format(cursor);
   const today = dateKeyInTimeZone();
-  const [selectedMobileDate, setSelectedMobileDate] = useState<string | null>(null);
   const [expandedDay, setExpandedDay] = useState<string | null>(null);
   const dayDialogRef = useRef<HTMLDivElement>(null);
   useContainedDialogFocus(Boolean(expandedDay), dayDialogRef, () => setExpandedDay(null));
@@ -1389,6 +1394,14 @@ function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDa
     firstActivityDate: agendaDays[0]?.key,
   });
   const selectedMobileDay = calendarDays.find((entry) => entry.key === selectedMobileDateKey);
+  const nextBusyDate = agendaDays.find((entry) => entry.key > selectedMobileDateKey);
+  function moveDay(offset: number) {
+    if (!selectedMobileDay?.day) return;
+    const date = new Date(year, month, selectedMobileDay.day + offset, 12);
+    const key = [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
+    setSelectedMobileDate(key);
+    setCursor(date);
+  }
   const openDay = calendarDays.find((entry) => entry.key === expandedDay);
   const monthActivityCount = new Set(calendarDays.flatMap((entry) => entry.dayTasks.map((task) => task.id))).size;
   const dayHeading = (day: number) => new Intl.DateTimeFormat("es-MX", {
@@ -1450,10 +1463,14 @@ function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDa
           {selectedMobileDay?.day ? (
             <section className="calendarMobileSelectedDay"
               aria-label={"Actividades de " + dayHeading(selectedMobileDay.day)}>
+              <div className="touchDayHeading">
+                <button type="button" aria-label="Día anterior" onClick={() => moveDay(-1)}><ChevronLeft /></button>
+                <h3 aria-live="polite" aria-atomic="true">{dayHeading(selectedMobileDay.day)}</h3>
+                <button type="button" aria-label="Día siguiente" onClick={() => moveDay(1)}><ChevronRight /></button>
+              </div>
               <div className="calendarMobileSelectedDayHead">
                 <div>
-                  <span>Fecha seleccionada</span>
-                  <h3>{dayHeading(selectedMobileDay.day)}</h3>
+                  <span>{selectedMobileDateKey === today ? "Hoy" : "Actividades del día"}</span>
                   <p>{selectedMobileDay.dayTasks.length} {selectedMobileDay.dayTasks.length === 1 ? "actividad" : "actividades"}</p>
                 </div>
                 {onCreateDate ? (
@@ -1467,13 +1484,19 @@ function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDa
                   {selectedMobileDay.dayTasks.map((task) => (
                     <button type="button" key={task.id} onClick={() => selectCalendarTask(task.id)}
                       className={["calendarAgendaItem", task.itemKind === "event" ? "isEvent" : ""].join(" ")}>
-                      <span>{task.dueTime}</span><strong>{task.title}</strong>
+                      <span>{task.itemKind === "event" && task.startsAt ? task.startsAt.slice(11,16) : task.dueTime}</span>
+                      <strong>{task.title}<small>{task.course}</small></strong>
                       <span className="calendarAgendaKind">{task.itemKind === "event" ? "Evento" : "Tarea"}</span>
                     </button>
                   ))}
                 </div>
               ) : (
-                <p className="calendarMobileNoActivities">No hay actividades para este día.</p>
+                <div className="touchFreeDay">
+                  <p className="calendarMobileNoActivities">No hay actividades para este día.</p>
+                  {nextBusyDate?.day ? <button type="button" onClick={() => setSelectedMobileDate(nextBusyDate.key)}>
+                    Ir al {dayHeading(nextBusyDate.day)} <ChevronRight size={18} aria-hidden="true" />
+                  </button> : null}
+                </div>
               )}
             </section>
           ) : null}
@@ -1781,6 +1804,8 @@ function DetailField({ label, value, icon, wide = false, children }: { label: st
 
 function TaskList({
   tasks,
+  taskQuery,
+  setTaskQuery,
   role,
   selectedTask,
   density,
@@ -1793,12 +1818,14 @@ function TaskList({
   role: ViewRole;
   selectedTask: UiTask | null;
   density: CardSize;
+  taskQuery: string;
+  setTaskQuery: (query: string) => void;
   completedOnly?: boolean;
   onSelect: (id: string) => void;
   onDone: (id: string) => void;
   onCreate?: () => void;
 }) {
-  const [taskQuery, setTaskQuery] = useState("");
+  const matches = new Set(filterTasks(tasks, taskQuery));
   const [taskCourse, setTaskCourse] = useState("all");
   const [taskType, setTaskType] = useState("all");
   const [taskTime, setTaskTime] = useState("all");
@@ -1814,8 +1841,7 @@ function TaskList({
       (taskTime === "today" && task.daysRemaining === 0) ||
       (taskTime === "week" && task.daysRemaining >= 0 && task.daysRemaining <= 7) ||
       (taskTime === "overdue" && task.daysRemaining < 0)) &&
-    [task.title, task.course, task.deliveryType]
-      .some((value) => value.toLocaleLowerCase("es").includes(taskQuery.trim().toLocaleLowerCase("es")))
+    matches.has(task)
   )).sort((a, b) => taskSort === "course"
     ? a.course.localeCompare(b.course, "es") || a.dueDate.localeCompare(b.dueDate)
     : taskSort === "priority"
@@ -1882,6 +1908,7 @@ function TaskList({
             </select></label>
           </div>
         </div>
+        <div className="taskResults">
         {deliveryTypes.map((type) => {
           const rows = grouped.get(type) ?? [];
           if (!rows.length) return null;
@@ -1904,7 +1931,10 @@ function TaskList({
             </section>
           );
         })}
-        {!filteredTasks.length ? <section className="emptyLibrary"><strong>{completedOnly ? "Sin tareas entregadas" : "Sin tareas activas"}</strong><p>{completedOnly ? "Cuando marques una tarea como entregada aparecerá aquí." : "Las tareas entregadas se muestran solamente en Entregadas."}</p></section> : null}
+        {!filteredTasks.length && tasks.length ? <section className="emptyLibrary"><strong>Sin coincidencias</strong>
+          <button type="button" className="pscvFilterReset" onClick={resetTaskFilters}>Mostrar todas las actividades</button>
+        </section> : !filteredTasks.length ? <section className="emptyLibrary"><strong>{completedOnly ? "Sin tareas entregadas" : "Sin tareas activas"}</strong><p>{completedOnly ? "Cuando marques una tarea como entregada aparecerá aquí." : "Las tareas entregadas se muestran solamente en Entregadas."}</p></section> : null}
+        </div>
       </div>
       {onCreate ? (
         <button className="pscvInlineCreate" onClick={onCreate} type="button">
@@ -2516,6 +2546,10 @@ function ScheduleAndProfessors({ courses }: { courses: CourseConfig[] }) {
   const scheduledDays = [...new Map(scheduleEntries.filter((entry) => entry.order < 99).map((entry) => [entry.key, { key: entry.key, label: entry.label, order: entry.order }])).values()].sort((a, b) => a.order - b.order);
   const weekdays = Object.values(scheduleDayAliases).filter((day, index, all) => day.order <= 5 && all.findIndex((item) => item.key === day.key) === index).sort((a, b) => a.order - b.order);
   const days = scheduledDays.length ? scheduledDays : weekdays;
+  const [pickedDay, setPickedDay] = useState<string | null>(null);
+  const dayNumber = new Date(dateKeyInTimeZone() + "T12:00:00").getDay() || 7;
+  const currentDay = scheduledDays.find((day) => day.key === pickedDay)
+    ?? scheduledDays.find((day) => day.order >= dayNumber) ?? scheduledDays[0];
   const timedEntries = scheduleEntries.filter((entry) => entry.startMinutes !== null && entry.endMinutes !== null && entry.endMinutes > entry.startMinutes);
   const minMinutes = timedEntries.length ? Math.floor(Math.min(...timedEntries.map((entry) => entry.startMinutes!)) / 60) * 60 : 8 * 60;
   const maxMinutes = timedEntries.length ? Math.ceil(Math.max(...timedEntries.map((entry) => entry.endMinutes!)) / 60) * 60 : 18 * 60;
@@ -2529,6 +2563,20 @@ function ScheduleAndProfessors({ courses }: { courses: CourseConfig[] }) {
         <div><span className="scheduleEyebrow">Información académica</span><h2>Horario de clases</h2><p>Consulta la semana organizada por horas, profesores y salón de cada materia.</p></div>
         <CalendarDays size={34} aria-hidden="true" />
       </section>
+      {currentDay && <section className="touchTimetable" aria-label="Clases por día">
+        <div role="group" aria-label="Día de clase">
+          {scheduledDays.map((day) => <button key={day.key} type="button" aria-pressed={day.key === currentDay.key}
+            onClick={() => setPickedDay(day.key)}>{day.label}</button>)}
+        </div>
+        <div aria-live="polite">
+          {scheduleEntries.filter((entry) => entry.key === currentDay.key).map(({course,detail},index) =>
+            <article key={course.id+"-"+index}>
+              <strong>{detail}</strong><h3>{course.name}</h3>
+              {course.professorName && <p>{course.professorName}</p>}
+              {course.classroom && <p><MapPin size={16} aria-hidden="true" /> {course.classroom}</p>}
+            </article>)}
+        </div>
+      </section>}
       <section className="weeklySchedule" aria-label="Horario semanal">
         <div className="sectionTitleRow"><div><span className="scheduleEyebrow">Semana</span><h3>Horario</h3></div><Clock size={22} aria-hidden="true" /></div>
         {timedEntries.length ? <div className="scheduleTableWrap"><table className="scheduleTable"><thead><tr><th>Horario</th>{days.map((day) => <th key={day.key}>{day.label}</th>)}</tr></thead><tbody>
@@ -2559,7 +2607,7 @@ function groupTasks(tasks: UiTask[]) { const map = new Map<DeliveryType, UiTask[
 function filterTasks(tasks: UiTask[], query: string) {
   const normalize = (value: string) => value.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const term = normalize(query.trim());
-  return term ? tasks.filter((task) => [task.title, task.course, task.materialNeeded, task.notes]
+  return term ? tasks.filter((task) => [task.title, task.course, task.deliveryType, task.materialNeeded, task.notes]
     .some((value) => value && normalize(value).includes(term))) : tasks;
 }
 function formatTaskTime(value: string) { return value.slice(0, 5); }

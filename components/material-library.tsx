@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowUpDown, BookOpen, ChevronRight, ExternalLink, FileText, FolderOpen, Info, LayoutGrid, List, Search, UploadCloud, X } from "lucide-react";
+import { SlidersHorizontal, ArrowUpDown, BookOpen, ChevronRight, ExternalLink, FileText, FolderOpen, Info, LayoutGrid, List, Search, UploadCloud, X } from "lucide-react";
 import { MaterialDownloadAction } from "@/components/material-download-action";
 import { MaterialPdfThumbnail } from "@/components/material-pdf-thumbnail";
 import { seedMaterials } from "@/lib/seed";
@@ -70,6 +70,7 @@ const hasD1Config = hasD1BrowserConfig();
 
 export function MaterialLibrary({ previewSize, globalQuery = "", onManage }: MaterialLibraryProps) {
   const [data, setData] = useState<LibraryResponse | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [query, setQuery] = useState(globalQuery);
   const [categoryId, setCategoryId] = useState(ALL_SECTIONS);
   const [sectionId, setSectionId] = useState(ALL_SECTIONS);
@@ -313,7 +314,11 @@ export function MaterialLibrary({ previewSize, globalQuery = "", onManage }: Mat
               </label>
               {query ? <button className="librarySearchClear" type="button" aria-label="Limpiar búsqueda" onClick={() => setQuery("")}><X size={16} /></button> : null}
             </div>
-            <div className="libraryFilterGroup">
+            <button className="touchResourceFilters" type="button" aria-expanded={filtersOpen}
+              aria-controls="collection-filters" onClick={() => setFiltersOpen(!filtersOpen)}>
+              <SlidersHorizontal size={18} aria-hidden="true" /> {filtersOpen ? "Ocultar filtros" : "Colección y orden"}
+            </button>
+            <div className="libraryFilterGroup" id="collection-filters" data-expanded={filtersOpen}>
               <label className="libraryFilter">
                 <span>Colección</span>
                 <select value={categoryId} onChange={(event) => selectCategory(event.target.value)}>

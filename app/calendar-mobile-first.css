@@ -6,7 +6,7 @@
 .pscvUnifiedWorkspace .calendarMobileMonthBoard,
 .pscvUnifiedWorkspace .calendarMobileViewLabel { display: none; }
 
-@media (max-width: 760px), (hover: none) and (pointer: coarse) and (orientation: portrait) and (max-width: 1100px) {
+@media (max-width: 1100px), (pointer: coarse) and (max-width: 1366px) {
   .pscvUnifiedWorkspace .adaptiveCalendar {
     width: auto;
     max-width: 100%;

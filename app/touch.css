@@ -1,0 +1,286 @@
+/* Compact phones keep the working controls at the bottom. On tablets the same
+   navigation becomes a persistent rail and the day stays next to the month. */
+.touchResourceFilters, .touchTimetable { display: none; }
+.taskResults { display: contents; }
+
+@media (max-width: 1100px), (pointer: coarse) and (max-width: 1366px) {
+  .mobileApp.pscvUnifiedWorkspace {
+    --mobile-header-height: 60px;
+    --mobile-nav-height: 72px;
+    --touch-gutter: clamp(10px, 3vw, 24px);
+    --pscv-bg: #f2f6f7;
+    max-width: 100%; width: 100%; padding-inline: 0;
+  }
+  .mobileApp.pscvUnifiedWorkspace .roomRail { display: none; }
+  .mobileApp.pscvUnifiedWorkspace .topAppBar {
+    background: var(--ink); border: 0; color: #fff;
+    grid-template-columns: 48px minmax(0,1fr) repeat(3,46px);
+    gap: 0;
+  }
+  .pscvUnifiedWorkspace .topAppBar > button:first-child { display: grid; place-items: center; }
+  .pscvUnifiedWorkspace .topAppBar .appLogo { display: none; }
+  .pscvUnifiedWorkspace .topAppBar :is(.barTitle,.barTitleContent,.iconButton,.scrollTopHeaderButton) { color: white; }
+  .pscvUnifiedWorkspace .topAppBar :is(.iconButton,.scrollTopHeaderButton) {
+    width: 46px; min-width: 44px; height: 46px; min-height: 44px; background: transparent;
+  }
+  .pscvUnifiedWorkspace .topAppBar .barTitle { font-size: clamp(16px,4.7vw,21px); font-weight: 700; letter-spacing: -.02em; }
+  .pscvUnifiedWorkspace .topAppBar .iconButton:hover { background: #27536d; color: white; }
+  .pscvUnifiedWorkspace .topAppBar .barSearch { color: var(--ink); font-size: 16px; background: white; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav {
+    display: grid; background: white; border-radius: 0; border-width: 1px 0 0;
+    min-height: calc(72px + env(safe-area-inset-bottom)); padding-top: 5px; box-shadow: 0 -5px 20px #15344a09;
+  }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button {
+    min-height: 59px; font-size: 12px; gap: 4px; font-weight: 650;
+  }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] {
+    background: transparent; color: var(--sea); box-shadow: none;
+  }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button svg {
+    width: 52px; height: 30px; padding-block: 3px; border-radius: 16px;
+  }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] svg { background: var(--foam); }
+  .pscvUnifiedWorkspace .screen:is([data-section="calendar"],[data-section="tasks"],[data-section="completed"]) .pscvSectionIntro {
+    margin: 0; padding: 0; border: none; display: block;
+  }
+  .pscvUnifiedWorkspace .screen:is([data-section="calendar"],[data-section="tasks"],[data-section="completed"]) :is(.pscvSectionIcon,.pscvSectionIntroText) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .pscvUnifiedWorkspace .screen[data-section="calendar"] .pscvSectionPrimary,
+  .pscvUnifiedWorkspace .calendarDesktopOverview, .pscvUnifiedWorkspace .taskListWorkspace .pscvInlineCreate { display: none; }
+  .pscvUnifiedWorkspace .screen:is([data-section="tasks"],[data-section="completed"]) .pscvSectionIntro button {
+    margin: 12px var(--touch-gutter) 0; width: calc(100% - 2 * var(--touch-gutter)); min-height: 46px;
+  }
+
+  /* The date grid has no horizontal scroll, even on narrower iPhones. */
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth {
+    margin: 0; padding: 0; display: block; width: 100%; max-width: none;
+  }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .calendarPane {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+    background: white; border: 0; border-radius: 0; box-shadow: none;
+    padding: 10px var(--touch-gutter) 14px;
+  }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .monthHead {
+    grid-area: 1/1; display: grid; grid-template-columns: 44px minmax(0,1fr) 44px;
+    gap: 0; min-width: 0; min-height: 52px; height: auto; padding: 0; border: 0;
+  }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .monthHead h2 {
+    font-size: clamp(16px,4.7vw,23px); line-height: 1.2; font-weight: 730; margin: 0;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .monthHead h2::first-letter,
+  .touchDayHeading h3::first-letter { text-transform: uppercase; }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .viewTabs {
+    grid-area: 1/2; border: 0; padding: 0 0 0 8px; min-height: 0; height: auto;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .viewTabs .pscvCalendarContext { display: none; }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .viewTabs > button {
+    display: block; background: var(--foam); color: #005655; padding: 8px 11px;
+    border: 0; border-radius: 12px; font-size: 14px; min-height: 44px; width: auto;
+  }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .monthHead button,
+  .pscvUnifiedWorkspace .touchDayHeading button {
+    width: 44px; height: 44px; min-height: 44px; background: transparent; border: 0;
+    color: var(--sea); display: grid; place-items: center; padding: 0; border-radius: 12px;
+  }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .calendarMobileMonthBoard {
+    grid-column: 1/-1; gap: 10px; padding: 0; grid-template-columns: minmax(0,1fr);
+  }
+  .pscvUnifiedWorkspace .calendarMobileMonthScroll { padding: 6px 0; }
+  .pscvUnifiedWorkspace .calendarMobileMonthScroll :is(.calendarMobileMonthGrid,.calendarMobileWeekdays) {
+    min-width: 0; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 2px;
+  }
+  .pscvUnifiedWorkspace .calendarMobileWeekdays span { font-size: 13px; color: #516879; }
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid { grid-auto-rows: minmax(46px,auto); }
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid .calendarMobileDayButton {
+    position: relative; min-width: 0; min-height: 46px; padding: 4px 0; gap: 2px;
+    border: 1px solid transparent; border-radius: 13px; color: var(--ink);
+    background: transparent; line-height: 1; box-shadow: none;
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayButton .calendarMobileDayNumber { font-size: 17px; font-weight: 600; }
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid .isToday { border-color: var(--sea); color: var(--sea); }
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid .hasActivities { background: #eff8f6; }
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid .hasEvents { background: #f4f0ff; }
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid .calendarMobileDayButton.isSelected {
+    background: var(--sea); border-color: var(--sea); color: white;
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayButton .calendarMobileDayCount {
+    min-height: 13px; padding: 0 3px; line-height: 13px; font-size: 11px;
+  }
+  .pscvUnifiedWorkspace .calendarMobileDayButton.isSelected.hasActivities .calendarMobileDayCount {
+    background: white; color: #005558;
+  }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDay { border-radius: 18px; border-color: var(--pscv-border); align-self: start; }
+  .pscvUnifiedWorkspace .touchDayHeading {
+    display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: 5px 3px;
+    background: var(--ink); color: white;
+  }
+  .pscvUnifiedWorkspace .touchDayHeading h3 { color: white; margin: 0; font-size: 17px; text-align: center; line-height: 1.2; }
+  .pscvUnifiedWorkspace .touchDayHeading button { color: #b5f6e3; }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDay .calendarMobileSelectedDayHead {
+    padding: 10px 13px; background: #f3f9f8; gap: 7px;
+  }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDay .calendarMobileSelectedDayHead > div { flex: 1 1 98px; }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDay .calendarMobileSelectedDayHead > div > span {
+    color: var(--sea); font-size: 12px; letter-spacing: .02em; text-transform: none;
+  }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDay .calendarMobileSelectedDayHead > button {
+    background: var(--sea); color: white; border: 0; width: auto; min-height: 44px; font-size: 14px; padding: 8px 11px;
+  }
+  .pscvUnifiedWorkspace .touchFreeDay { text-align: center; padding-bottom: 12px; }
+  .pscvUnifiedWorkspace .touchFreeDay button {
+    background: transparent; color: var(--sea); border: none; font-size: 15px; font-weight: 650;
+    min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem strong small {
+    display: block; font-size: 14px; margin-top: 5px; color: var(--pscv-muted); font-weight: 500;
+  }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure { display: block; margin: 12px var(--touch-gutter); }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure .overviewNext { display: grid; }
+  .pscvUnifiedWorkspace .screen[data-section="tasks"] > .workbenchOverview { display: none; }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskToolbar {
+    grid-template-columns: minmax(0,1fr); padding: 12px; gap: 9px; align-content: start;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskToolbarHeading strong { display: none; }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskToolbarHeading span { color: var(--pscv-muted); font-size: 14px; }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskMainSearch { font-size: 0; gap: 0; }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskMainSearch input { font-size: 16px; min-height: 46px; }
+  .pscvUnifiedWorkspace:has(.barSearch) .pscvTaskMainSearch,
+  .pscvUnifiedWorkspace:has(.barSearch) .librarySearchWrap { display: none; }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskQuickFilters {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px; overflow: visible;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskQuickFilters button {
+    min-width: 0; min-height: 44px; border-radius: 11px; padding: 7px 4px; font-size: 14px;
+  }
+  .pscvUnifiedWorkspace .pscvTaskQuickFilters button.active { background: var(--sea); color: white; border-color: var(--sea); }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskAdvancedToggle, .pscvUnifiedWorkspace .touchResourceFilters {
+    display: flex; gap: 8px; align-items: center; justify-content: center; padding: 9px;
+    min-height: 45px; border: 1px solid var(--pscv-border); border-radius: 12px; font-size: 14px;
+    color: var(--ink); background: white; font-weight: 650;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskAdvancedFields:not(.isExpanded),
+  .pscvUnifiedWorkspace .libraryToolbar .libraryFilterGroup[data-expanded="false"] { display: none; }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskAdvancedFields.isExpanded,
+  .pscvUnifiedWorkspace .libraryToolbar .libraryFilterGroup[data-expanded="true"] {
+    display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); grid-column: 1/-1;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .taskRowButton { min-height: 60px; overflow-wrap: anywhere; }
+  .pscvUnifiedWorkspace .taskListWorkspace .rowSide :is(.openIcon,.miniAction) { min-width: 44px; min-height: 44px; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryHero { padding: 12px; gap: 10px; }
+  .pscvUnifiedWorkspace .libraryHero :is(p,.libraryStats) { display: none; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryHero h2 { font-size: 20px; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryToolbar {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 10px;
+  }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .librarySearchWrap { grid-column: 1/-1; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .libraryViewToggle { grid-column: 2; grid-row: 2; }
+  .pscvUnifiedWorkspace .libraryToolbar :is(input,select,button) { min-height: 44px; font-size: 16px; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryTypeFilters { flex-wrap: nowrap; overflow-x: auto; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryTypeFilters button { flex: none; min-height: 44px; }
+  .pscvUnifiedWorkspace .scheduleScreen .scheduleHero p,
+  .pscvUnifiedWorkspace .touchTimetable + .weeklySchedule { display: none; }
+  .pscvUnifiedWorkspace .touchTimetable { display: grid; gap: 12px; min-width: 0; }
+  .pscvUnifiedWorkspace .touchTimetable [role="group"] {
+    display: flex; gap: 7px; overflow-x: auto; padding: 4px; scroll-snap-type: x proximity;
+  }
+  .touchTimetable button {
+    min-height: 46px; border-radius: 14px; background: white; border: 1px solid var(--pscv-border);
+    color: var(--ink); padding: 8px 16px; font-size: 16px; font-weight: 650; scroll-snap-align: start;
+  }
+  .touchTimetable button[aria-pressed="true"] { background: var(--sea); color: white; }
+  .touchTimetable article {
+    background: white; border-radius: 15px; border-left: 4px solid var(--sea);
+    padding: 16px; margin-bottom: 10px; overflow-wrap: anywhere;
+  }
+  .touchTimetable article strong { color: var(--sea); font-size: 15px; }
+  .touchTimetable article h3 { margin: 7px 0; font-size: 18px; color: var(--ink); }
+  .touchTimetable article p { margin: 4px 0; font-size: 15px; color: var(--pscv-muted); }
+  .touchTimetable article svg { vertical-align: middle; }
+}
+
+@media (max-width: 520px) {
+  .mobileApp.pscvUnifiedWorkspace .topAppBar:has(.barSearch) { grid-template-columns: minmax(0,1fr) 48px; }
+  .mobileApp.pscvUnifiedWorkspace .topAppBar:has(.barSearch) > button:first-child { display: none; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav.adminBottomNav button { font-size: clamp(10px,2.95vw,12px); }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .libraryViewToggle button { width: 44px; padding: 5px; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryViewToggle button span { display: none; }
+  .pscvUnifiedWorkspace .taskListWorkspace .dataRow.taskRow { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .pscvUnifiedWorkspace .dataRow.taskRow .rowSide {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; width: 100%;
+  }
+  .pscvUnifiedWorkspace .dataRow.taskRow .rowSide .days { margin-right: auto; }
+}
+@media (max-width: 375px) {
+  .mobileApp.pscvUnifiedWorkspace .topAppBar:not(:has(.barSearch)) {
+    grid-template-columns: 44px minmax(0,1fr) repeat(3,44px);
+  }
+  .pscvUnifiedWorkspace .topAppBar .barTitle { font-size: 15px; }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .calendarPane { padding-inline: 4px; }
+  .pscvUnifiedWorkspace .calendarMobileMonthScroll .calendarMobileMonthGrid { gap: 2px 0; }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDay { margin-inline: 5px; }
+}
+@media (min-width: 740px) and (max-width: 1100px), (min-width: 740px) and (pointer: coarse) and (max-width: 1366px) {
+  .mobileApp.pscvUnifiedWorkspace {
+    --touch-rail: calc(88px + env(safe-area-inset-left));
+    --touch-gutter: clamp(12px,1.8vw,24px);
+    padding: 0 env(safe-area-inset-right) calc(25px + env(safe-area-inset-bottom)) var(--touch-rail);
+  }
+  .mobileApp.pscvUnifiedWorkspace .topAppBar { padding-inline: 14px; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav {
+    position: fixed; inset: 0 auto 0 0; transform: none; width: var(--touch-rail);
+    height: 100dvh; min-height: 0; padding: max(14px,env(safe-area-inset-top)) 6px max(12px,env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));
+    grid-auto-flow: row; grid-template-columns: minmax(0,1fr); grid-auto-rows: minmax(68px,max-content);
+    align-content: start; gap: 10px; overflow-y: auto; background: var(--ink); border: none; box-shadow: none;
+  }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav::before {
+    content: ""; display: block; background: url("/icon.svg") no-repeat center/44px; height: 56px;
+  }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button { color: #eef8ff; width: 100%; min-height: 68px; font-size: 12px; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] { color: #9aefdd; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] svg { background: #a6ecda; color: #113550; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button:hover { background: #244d66; color: white; }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth {
+    padding: var(--touch-gutter); margin: 0;
+  }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .calendarPane {
+    border-radius: 20px; border: 1px solid var(--pscv-border); padding: 16px;
+    grid-template-columns: minmax(0,1fr) auto minmax(240px,42%); gap: 6px 10px;
+    align-items: start;
+  }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .viewTabs { padding: 4px 0; }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .monthHead h2 { font-size: clamp(16px,2.1vw,22px); }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMobileMonthBoard { display: contents; }
+  .pscvUnifiedWorkspace .calendarMobileMonthScroll { grid-column: 1/3; grid-row: 2; }
+  .pscvUnifiedWorkspace .calendarMobileSelectedDay { grid-column: 3; grid-row: 1/3; margin-left: 2px; }
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid { grid-auto-rows: minmax(clamp(50px,6vw,70px),auto); }
+  .pscvUnifiedWorkspace .calendarMobileDayButton .calendarMobileDayNumber { font-size: 19px; }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure .workbenchOverview {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 12px;
+  }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure .workbenchOverview > * { flex: 1 1 100px; }
+  .pscvUnifiedWorkspace .calendarSummaryDisclosure .workbenchOverview .overviewNext { flex: 2 1 180px; }
+  .pscvUnifiedWorkspace .screen:is([data-section="tasks"],[data-section="completed"]) .pscvSectionIntro button {
+    width: auto; min-width: 200px;
+  }
+  .mobileApp.pscvUnifiedWorkspace .taskListWorkspace .listScreen {
+    display: grid; grid-template-columns: clamp(235px,28vw,330px) minmax(0,1fr); align-items: start; gap: 16px;
+  }
+  .pscvUnifiedWorkspace .taskListWorkspace .taskResults { display: grid; min-width: 0; gap: 16px; }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskToolbar {
+    position: sticky; top: calc(72px + env(safe-area-inset-top)); max-height: calc(100dvh - 90px - env(safe-area-inset-top));
+    overflow-y: auto; padding: 12px; min-width: 0;
+  }
+  .pscvUnifiedWorkspace .pscvTaskToolbar .pscvTaskToolbarHeading { flex-wrap: wrap; }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskQuickFilters button { white-space: normal; }
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskAdvancedFields select { min-height: 46px; font-size: 16px; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryExplorerNav { display: none; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryWorkbench { grid-template-columns: minmax(0,1fr); }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryMobileNav { display: flex; overflow-x: auto; gap: 8px; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryMobileNav button { flex: none; min-height: 44px; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryToolbar { grid-template-columns: minmax(0,1fr) auto auto; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .librarySearchWrap { grid-column: 1; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .libraryViewToggle { grid-area: 1/3; }
+  .pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .touchResourceFilters { grid-area: 1/2; }
+  .pscvUnifiedWorkspace .touchTimetable > div[aria-live] { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr)); gap: 12px; }
+}

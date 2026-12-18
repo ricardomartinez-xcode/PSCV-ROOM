@@ -735,17 +735,24 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
   const unreadNotifications = notifications.filter((notification) => !notification.read_at).length;
   const notificationDetailOpen = Boolean(notificationDetail);
 
+  function closeSearch() {
+    setSearchOpen(false);
+    setQuery("");
+  }
+
   function go(next: Tab) {
     if (next === "completed" && !canViewCompleted) return;
     if (next === "group" && !capabilities.canManageGroup) return;
     if (next === "attendance" && !capabilities.canViewAttendance) return;
     if (next === "admin" && !capabilities.canAccessAdmin) return;
+    if (next !== activeNavTab) closeSearch();
     setTab(next);
     setDrawerOpen(false);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   function openTaskDetail(id: string, origin: DetailOrigin) {
+    closeSearch();
     setSelectedTaskId(id);
     setDetailOrigin(origin);
     setTab("taskDetail");
@@ -770,20 +777,43 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
   return (
     <main className={`mobileApp pscvUnifiedWorkspace density-${prefs.taskDensity} ${shellRole === "admin" ? "adminShell" : ""}`}>
       <a className="skipLink" href="#main-content">Saltar al contenido</a>
+      <nav className="roomRail" aria-label="Espacio académico"
+        inert={drawerOpen || notificationOpen || notificationDetailOpen || taskFormOpen ? true : undefined}>
+        <div className="railBrand"><img src="/icon.svg" width="40" height="40" alt="" />
+          <div>PSCV Room<small>RelNets</small></div>
+        </div>
+        <RoomLinks active={activeNavTab} canViewCompleted={canViewCompleted}
+          canManageGroup={capabilities.canManageGroup} canAccessAdmin={capabilities.canAccessAdmin}
+          canViewAttendance={capabilities.canViewAttendance} onSelect={go} />
+        <div className="railProfile">
+          <strong>{profile.fullName || email}</strong><small>{roleLabel}</small>
+          <button type="button" onClick={signOut}><LogOut size={18} />Cerrar sesión</button>
+        </div>
+      </nav>
       <header className="topAppBar" inert={drawerOpen || notificationOpen || notificationDetailOpen ? true : undefined}>
         <button className="iconButton" aria-label="Abrir navegación" aria-expanded={drawerOpen} aria-controls="pscv-navigation-drawer" title="Navegación" onClick={() => setDrawerOpen(true)} type="button"><Menu size={23} /></button>
         <img src="/icon.svg" className="appLogo" alt="PSCV" />
         <div className="barTitle">
           <span className="barTitleContent">
             {searchOpen ? (
-              <input className="barSearch" autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar" />
+              <input className="barSearch" autoFocus value={query} type="search"
+                aria-label={tab === "materials" ? "Buscar materiales" : "Buscar actividades"}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => { if (event.key === "Escape") closeSearch(); }}
+                placeholder={tab === "materials" ? "Buscar materiales" : "Buscar actividades"} />
             ) : (
               titleFor(tab)
             )}
           </span>
           <ScrollToTopButton />
         </div>
-        <button className="iconButton" aria-label="Buscar" title="Buscar" onClick={() => setSearchOpen((value) => !value)} type="button"><Search size={22} /></button>
+        <button className="iconButton" aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"}
+          title={searchOpen ? "Cerrar búsqueda" : "Buscar"} aria-expanded={searchOpen}
+          onClick={() => {
+            if (searchOpen) return closeSearch();
+            if (!["tasks", "materials", "completed"].includes(tab)) go("tasks");
+            setSearchOpen(true);
+          }} type="button">{searchOpen ? <X size={22} /> : <Search size={22} />}</button>
         <button
           className={`iconButton notificationButton ${notifications.length && !unreadNotifications ? "hasNotifications" : ""}`}
           aria-label={unreadNotifications ? `${unreadNotifications} avisos sin leer` : "Avisos"}
@@ -887,7 +917,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         ) : null}
         {tab === "schedule" ? <ScheduleAndProfessors courses={courses.filter((course) => course.active)} /> : null}
         {tab === "attendance" && capabilities.canViewAttendance ? capabilities.canManageAttendance ? <AttendancePanel /> : <AttendanceStudentPanel /> : null}
-        {tab === "completed" ? <TaskList tasks={completedTasks} role="reader" selectedTask={null} density={prefs.taskDensity} onSelect={(id) => openTaskDetail(id, "completed")} onDone={() => undefined} completedOnly /> : null}
+        {tab === "completed" ? <TaskList tasks={filterTasks(completedTasks, query)} role="reader" selectedTask={null} density={prefs.taskDensity} onSelect={(id) => openTaskDetail(id, "completed")} onDone={() => undefined} completedOnly /> : null}
         {tab === "group" ? <Group members={members} d1Client={d1Client} role={capabilities.canManageGroup ? "admin" : "reader"} canManageMembers={capabilities.canManageUsers} profile={profile} onMembersChange={setMembers} onError={setError} /> : null}
         {tab === "prefs" ? <Preferences profile={profile} d1Client={d1Client} onProfile={setProfileOverride} onError={setError} /> : null}
         {tab === "taskDetail" ? <TaskDetailScreen task={selectedTask} canEdit={capabilities.canEditTasks} courses={courses} taskTypes={taskTypes} onBack={() => go(detailOrigin)} onDone={(id) => void markDone(id)} onSave={(id, form) => updateTaskFromDetail(id, form)} /> : null}
@@ -1066,6 +1096,30 @@ function Drawer({
             data-dialog-autofocus onClick={onClose}><X size={24} aria-hidden="true" /></button>
         </div>
         <nav className="drawerNav" aria-label="Secciones">
+          <RoomLinks {...{ active, canViewCompleted, canManageGroup, canViewAttendance, canAccessAdmin, onSelect }} />
+        </nav>
+        <div className="drawerFooter">
+          <div className="accountRow">
+            <span className="avatar">{email[0]?.toUpperCase()}</span>
+            <span className="drawerAccountEmail">{email}</span>
+            <button className="logoutButton" aria-label="Cerrar sesión" title="Cerrar sesión" onClick={onSignOut} type="button"><LogOut size={18} /><span>Cerrar sesión</span></button>
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+}
+
+function RoomLinks({ active, canViewCompleted, canManageGroup, canViewAttendance, canAccessAdmin, onSelect }: {
+  active: Tab;
+  canViewCompleted: boolean;
+  canManageGroup: boolean;
+  canViewAttendance: boolean;
+  canAccessAdmin: boolean;
+  onSelect: (tab: Tab) => void;
+}) {
+  return (
+    <>
           <div className="drawerGroupLabel">Académico</div>
           <DrawerItem icon={<CalendarDays size={20} />} label="Calendario" active={active === "calendar"} onClick={() => onSelect("calendar")} />
           <DrawerItem icon={<ListTodo size={20} />} label="Tareas" active={active === "tasks"} onClick={() => onSelect("tasks")} />
@@ -1078,15 +1132,6 @@ function Drawer({
           {canAccessAdmin ? <DrawerItem icon={<SlidersHorizontal size={20} />} label="Configuración" active={active === "admin"} onClick={() => onSelect("admin")} /> : null}
           <div className="drawerGroupLabel">Mi cuenta</div>
           <DrawerItem icon={<Settings size={20} />} label="Preferencias" active={active === "prefs"} onClick={() => onSelect("prefs")} />
-        </nav>
-        <div className="drawerFooter">
-          <div className="accountRow">
-            <span className="avatar">{email[0]?.toUpperCase()}</span>
-            <span className="drawerAccountEmail">{email}</span>
-            <button className="logoutButton" aria-label="Cerrar sesión" title="Cerrar sesión" onClick={onSignOut} type="button"><LogOut size={18} /><span>Cerrar sesión</span></button>
-          </div>
-        </div>
-      </aside>
     </>
   );
 }
@@ -1276,7 +1321,7 @@ function WorkspaceOverview({
   const today = dateKeyInTimeZone();
   const dueToday = tasks.filter((task) => task.dueDate === today).length;
   const overdue = tasks.filter((task) => task.daysRemaining < 0).length;
-  const nextTask = tasks.find((task) => task.daysRemaining >= 0) ?? tasks[0] ?? null;
+  const nextTask = tasks.find((task) => task.daysRemaining >= 0) ?? null;
 
   return (
     <section className={`workbenchOverview ${compact ? "compact" : ""}`}>
@@ -1305,8 +1350,8 @@ function WorkspaceOverview({
         </button>
       ) : null}
       <div className="overviewNext">
-        <span>{overdue > 0 ? `${overdue} vencidas` : "Siguiente actividad"}</span>
-        <strong>{nextTask ? nextTask.title : "Sin actividades activas"}</strong>
+        <span>Próxima actividad{overdue > 0 ? ` · ${overdue} ${overdue === 1 ? "vencida" : "vencidas"}` : ""}</span>
+        <strong>{nextTask ? nextTask.title : "Sin próximas entregas"}</strong>
         {nextTask ? <small>{formatTaskDateTime(nextTask.dueDate, nextTask.dueTime)}</small> : null}
       </div>
     </section>
@@ -2511,7 +2556,12 @@ function priorityRank(value: string | undefined) {
   return priority === "alta" || priority === "urgente" ? 0 : priority === "media" ? 1 : 2;
 }
 function groupTasks(tasks: UiTask[]) { const map = new Map<DeliveryType, UiTask[]>(); tasks.forEach((task) => map.set(task.deliveryType, [...(map.get(task.deliveryType) ?? []), task])); return map; }
-function filterTasks(tasks: UiTask[], query: string) { const q = query.toLowerCase().trim(); return q ? tasks.filter((task) => [task.title, task.course, task.materialNeeded, task.notes].some((value) => value?.toLowerCase().includes(q))) : tasks; }
+function filterTasks(tasks: UiTask[], query: string) {
+  const normalize = (value: string) => value.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const term = normalize(query.trim());
+  return term ? tasks.filter((task) => [task.title, task.course, task.materialNeeded, task.notes]
+    .some((value) => value && normalize(value).includes(term))) : tasks;
+}
 function formatTaskTime(value: string) { return value.slice(0, 5); }
 function isEventTypeName(value: string | null | undefined) { return value?.trim().toLocaleLowerCase("es") === "evento"; }
 function safeExternalHref(value: string | null | undefined) {

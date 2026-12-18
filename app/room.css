@@ -1,0 +1,142 @@
+/* RelNets · PSCV Room */
+.roomEntry, .mobileApp.pscvUnifiedWorkspace {
+  --ink: #113550;
+  --sea: #006f70;
+  --foam: #ddf5ee;
+  --pscv-text: var(--ink);
+  --pscv-muted: #4a6173;
+  --pscv-bg: #f3f7f8;
+  --pscv-accent: var(--sea);
+  --pscv-accent-hover: #005558;
+  --pscv-accent-wash: var(--foam);
+  --pscv-border: #d7e3e7;
+  --pscv-shadow: 0 3px 12px #19394708;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--pscv-bg);
+}
+.roomEntry :focus-visible, .mobileApp.pscvUnifiedWorkspace :focus-visible {
+  outline: 3px solid #168579; outline-offset: 3px;
+}
+.roomEntry {
+  display: grid; grid-template-columns: 52% 48%; min-height: 100dvh; background: white;
+}
+.entryPanel {
+  width: min(100%, 32rem); margin: auto; padding: 42px 30px;
+  display: grid; gap: clamp(42px, 9vh, 96px);
+}
+.entryBrand, .railBrand { display: flex; align-items: center; gap: 12px; font-weight: 750; font-size: 20px; }
+.entryBrand small, .railBrand small {
+  display: block; margin-top: 2px; font-weight: 550; font-size: 14px;
+}
+.entryPanel small { color: #526879; line-height: 1.5; }
+.entryPanel h1 { color: var(--ink); font-size: clamp(32px, 4vw, 50px); line-height: 1.06; letter-spacing: -.045em; margin: 0 0 20px; }
+.entryPanel p { font-size: 17px; line-height: 1.65; color: #405b71; margin: 0 0 32px; }
+.entryPanel button {
+  display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
+  width: 100%; min-height: 52px; border: 0; border-radius: 12px; padding: 10px 16px;
+  font-size: 16px; font-weight: 650;
+}
+.entryPrimary { background: var(--sea); color: white; }
+.entryPrimary:hover { background: #005558; }
+.entrySecondary { margin-top: 10px; color: var(--sea); background: transparent; }
+.entrySecondary:hover { background: var(--foam); }
+.entrySpinner { color: var(--sea); }
+@media (prefers-reduced-motion: no-preference) {
+  .entrySpinner { animation: roomSpin 1s linear infinite; }
+  @keyframes roomSpin { to { transform: rotate(1turn); } }
+}
+/* A reading nook drawn with geometric shapes. */
+.entryArt { position: relative; overflow: hidden; background: #103750; margin: 18px; border-radius: 24px; }
+.entryArt > div { position: absolute; }
+.entrySun { width: 34%; aspect-ratio: 1; background: #ffcb75; border-radius: 50%; top: 14%; right: 19%; }
+.entryHill { width: 140%; height: 70%; left: -56%; bottom: -14%; border-radius: 50% 55% 0 0; background: #167e81; transform: rotate(20deg); }
+.entryArch { inset: 8% 12% -1%; border-radius: 60vw 60vw 0 0; border: 2px solid #a5ded3; box-shadow: 0 0 0 14px #103750, 0 0 0 16px #a5ded3,0 0 0 100vw #103750; }
+.entryBook { left: 15%; width: 40%; height: 21%; bottom: 16%; border-radius: 10% 80% 0 10%; background: #b0e8da; transform: skewY(10deg); box-shadow: 0 6px #113550, 0 9px #b0e8da, 0 15px #113550, 0 18px #b0e8da; }
+.entryBook.second { left: 55%; width: 30%; background: #f1fff9; transform: scaleX(-1) skewY(13deg); }
+@media (max-width: 760px) {
+  .roomEntry { grid-template-columns: 100%; background: linear-gradient(165deg,#ecfaf6,white 50%); border-top: 6px solid var(--sea); }
+  .entryPanel { padding: max(28px,env(safe-area-inset-top)) 24px max(26px,env(safe-area-inset-bottom)); }
+  .entryArt { display: none; }
+}
+
+.roomRail { display: none; }
+.mobileApp.pscvUnifiedWorkspace .topAppBar { box-shadow: none; background: white; }
+.pscvUnifiedWorkspace .topAppBar .iconButton { color: var(--ink); }
+.pscvUnifiedWorkspace .topAppBar .iconButton:hover { background: var(--foam); color: var(--sea); }
+.pscvUnifiedWorkspace .barSearch { width: 100%; max-width: 620px; color: var(--ink); background: #f2f7f7; }
+.pscvUnifiedWorkspace .pscvSectionIntro, .pscvUnifiedWorkspace .scheduleHero {
+  background: transparent; border: none; box-shadow: none; padding: 5px 0 8px; gap: 14px;
+}
+.pscvUnifiedWorkspace .pscvSectionIntro .pscvSectionEyebrow,
+.pscvUnifiedWorkspace .scheduleEyebrow { color: var(--sea); }
+.pscvUnifiedWorkspace .pscvSectionIntroText > p:last-child { color: var(--pscv-muted); font-size: 14px; }
+.pscvUnifiedWorkspace .pscvSectionIcon { background: var(--foam); color: var(--sea); border-radius: 50%; }
+.pscvUnifiedWorkspace .pscvSectionPrimary, .pscvUnifiedWorkspace .pscvInlineCreate {
+  color: white; background: var(--sea); border-color: var(--sea); font-size: 14px;
+}
+.pscvUnifiedWorkspace .pscvSectionPrimary:hover, .pscvUnifiedWorkspace .pscvInlineCreate:hover { background: #005558; }
+.pscvUnifiedWorkspace .workbenchOverview .overviewMetric { box-shadow: none; }
+.pscvUnifiedWorkspace .workbenchOverview .overviewMetric:is(:hover,:focus-visible) { background: var(--foam); border-color: var(--sea); }
+.pscvUnifiedWorkspace .workbenchOverview .overviewMetric svg { color: var(--sea); }
+.pscvUnifiedWorkspace .workbenchOverview .overviewMetric span { color: var(--pscv-muted); font-size: 13px; }
+.pscvUnifiedWorkspace .workbenchOverview .overviewNext { background: var(--ink); border-color: var(--ink); overflow-wrap: anywhere; }
+.pscvUnifiedWorkspace .workbenchOverview .overviewNext :is(small,span) { color: #b6ece2; font-size: 13px; }
+.pscvUnifiedWorkspace .workbenchOverview .overviewNext strong { color: white; font-size: 15px; }
+.pscvUnifiedWorkspace .adaptiveCalendar .dayNumber.today,
+.pscvUnifiedWorkspace .adaptiveCalendar .calendarMobileDayButton.isSelected {
+  background: var(--sea); color: white; border-color: var(--sea);
+}
+.pscvUnifiedWorkspace .calendarMobileDayButton.isSelected .calendarMobileDayNumber { color: white; }
+.pscvUnifiedWorkspace .adaptiveCalendar .weekdays { background: #edf7f5; }
+.pscvUnifiedWorkspace .adaptiveCalendar .dayCell:hover { background: #f1fbf8; }
+.pscvUnifiedWorkspace .pscvCalendarContext span { font-size: 13px; color: var(--pscv-muted); }
+.pscvUnifiedWorkspace .taskListWorkspace .rowMain strong { font-size: 15px; }
+.pscvUnifiedWorkspace .taskListWorkspace .rowMain span,
+.pscvUnifiedWorkspace .taskListWorkspace .rowDue { font-size: 13px; color: #4a6173; }
+.pscvUnifiedWorkspace .bottomNav button { color: #465e73; }
+.pscvUnifiedWorkspace .bottomNav button[aria-current="page"] {
+  background: var(--foam); color: #005558; box-shadow: none; border-color: transparent;
+}
+@media (min-width: 1101px) {
+  .mobileApp.pscvUnifiedWorkspace {
+    --rail: 224px; max-width: 1720px; width: 100%; padding: 0 0 28px var(--rail);
+  }
+  .pscvUnifiedWorkspace .roomRail {
+    position: fixed; top: 0; bottom: 0; left: max(0px, (100vw - 1720px)/2);
+    display: flex; flex-direction: column; align-items: stretch; width: var(--rail); z-index: 21;
+    padding: 20px 14px; overflow-y: auto; background: var(--ink); color: white;
+  }
+  .pscvUnifiedWorkspace .roomRail > * { flex-shrink: 0; }
+  .roomRail .railBrand { padding: 2px 8px 28px; font-size: 18px; }
+  .roomRail .railBrand small, .roomRail .railProfile small { color: #b3d2df; font-size: 13px; }
+  .pscvUnifiedWorkspace .roomRail .drawerGroupLabel { color: #94baca; padding: 20px 12px 9px; font-size: 11px; letter-spacing: .09em; }
+  .pscvUnifiedWorkspace .roomRail .drawerItem, .roomRail .railProfile button {
+    display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 2px 0;
+    padding: 10px 12px; font-size: 14px; font-weight: 550; color: #edf6fc; background: transparent;
+    border: none; cursor: pointer; border-radius: 9px;
+  }
+  .pscvUnifiedWorkspace .roomRail .drawerItem span { width: 20px; display: grid; place-items: center; }
+  .pscvUnifiedWorkspace .roomRail .drawerItem:hover, .roomRail .railProfile button:hover { background: #204862; }
+  .pscvUnifiedWorkspace .roomRail .drawerItem.active { background: #a6ecda; color: #0a3740; font-weight: 750; }
+  .pscvUnifiedWorkspace .roomRail button:focus-visible { outline-color: #a6ecda; }
+  .roomRail .railProfile { margin-top: auto; padding-top: 32px; display: grid; gap: 4px; }
+  .roomRail .railProfile strong { padding: 16px 12px 0; border-top: 1px solid #406076; font-size: 14px; overflow-wrap: anywhere; }
+  .roomRail .railProfile small { padding-left: 12px; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav,
+  .pscvUnifiedWorkspace .topAppBar > :is(button:first-child,.appLogo) { display: none; }
+  .mobileApp.pscvUnifiedWorkspace .topAppBar { grid-template-columns: minmax(0,1fr) repeat(3,44px); }
+  .pscvUnifiedWorkspace .topAppBar .iconButton { width: 44px; height: 44px; }
+  .pscvUnifiedWorkspace .workbenchOverview {
+    display: flex; align-items: stretch; flex-wrap: wrap;
+  }
+  .pscvUnifiedWorkspace .workbenchOverview .overviewMetric { flex: 1 1 104px; }
+  .pscvUnifiedWorkspace .workbenchOverview .overviewNext { flex: 3 1 220px; min-width: 0; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .viewTabs { min-height: 54px; padding-block: 8px; }
+  .pscvUnifiedWorkspace .adaptiveCalendar .monthHead { height: 56px; min-height: 56px; }
+}
+@media (max-width: 520px) {
+  .pscvUnifiedWorkspace .topAppBar:has(.barSearch) { grid-template-columns: minmax(0,1fr) 48px; }
+  .pscvUnifiedWorkspace .topAppBar:has(.barSearch) > :is(.appLogo,button:first-child,.notificationButton,button:last-child) { display: none; }
+  .pscvUnifiedWorkspace .topAppBar:has(.barSearch) .barSearch { font-size: 16px; }
+}

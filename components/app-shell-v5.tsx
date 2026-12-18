@@ -790,7 +790,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
           <button type="button" onClick={signOut}><LogOut size={18} />Cerrar sesión</button>
         </div>
       </nav>
-      <header className="topAppBar" inert={drawerOpen || notificationOpen || notificationDetailOpen ? true : undefined}>
+      <header className="topAppBar" inert={drawerOpen || notificationOpen || notificationDetailOpen || taskFormOpen ? true : undefined}>
         <button className="iconButton" aria-label="Abrir navegación" aria-expanded={drawerOpen} aria-controls="pscv-navigation-drawer" title="Navegación" onClick={() => setDrawerOpen(true)} type="button"><Menu size={23} /></button>
         <img src="/icon.svg" className="appLogo" alt="PSCV" />
         <div className="barTitle">
@@ -807,7 +807,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
           </span>
           <ScrollToTopButton />
         </div>
-        <button className="iconButton" aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"}
+        <button className="iconButton roomHeaderSearch" aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"}
           title={searchOpen ? "Cerrar búsqueda" : "Buscar"} aria-expanded={searchOpen}
           onClick={() => {
             if (searchOpen) return closeSearch();
@@ -830,7 +830,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
           <Bell size={21} />
           {unreadNotifications ? <span className="notificationBadge">{unreadNotifications > 9 ? "9+" : unreadNotifications}</span> : null}
         </button>
-        <button className="iconButton" aria-label="Actualizar" title="Actualizar" onClick={refreshCurrentData} type="button"><RefreshCw size={21} /></button>
+        <button className="iconButton roomHeaderRefresh" aria-label="Actualizar" title="Actualizar" onClick={refreshCurrentData} type="button"><RefreshCw size={21} /></button>
       </header>
 
       <Drawer
@@ -846,6 +846,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         onClose={() => setDrawerOpen(false)}
         onSelect={go}
         onSignOut={signOut}
+        onRefresh={refreshCurrentData}
       />
       {error ? <div className="systemBanner" role="alert">{error}</div> : null}
       <NotificationTray
@@ -868,7 +869,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         onClose={() => setNotificationDetail(null)}
       />
 
-      <section className="screen" data-section={tab} id="main-content" tabIndex={-1} inert={drawerOpen || notificationOpen || notificationDetailOpen ? true : undefined}>
+      <section className="screen" data-section={tab} id="main-content" tabIndex={-1} inert={drawerOpen || notificationOpen || notificationDetailOpen || taskFormOpen ? true : undefined}>
         {workspaceIntro && IntroIcon && tab !== "taskDetail" ? (
           <header className="pscvSectionIntro">
             <span className="pscvSectionIcon" aria-hidden="true"><IntroIcon size={24} /></span>
@@ -903,7 +904,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         ) : null}
         {tab === "tasks" ? (
           <>
-            <WorkspaceOverview tasks={visibleTasks} completedCount={completedTasks.length} membersCount={members.length} canViewCompleted={canViewCompleted} canManageGroup={capabilities.canManageGroup} onGo={go} compact />
+            <div className="roomTaskOverview"><WorkspaceOverview tasks={visibleTasks} completedCount={completedTasks.length} membersCount={members.length} canViewCompleted={canViewCompleted} canManageGroup={capabilities.canManageGroup} onGo={go} compact /></div>
             <TaskList tasks={shownTasks} role={taskActionRole} selectedTask={listSelectedTask} density={prefs.taskDensity} onSelect={(id) => openTaskDetail(id, "tasks")} onDone={(id) => void markDone(id)} onCreate={capabilities.canEditTasks ? () => openTaskForm("tasks") : undefined} />
           </>
         ) : null}
@@ -948,16 +949,20 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         onSubmit={(form) => void createTask(form)}
       />
 
-      <nav className={`bottomNav ${capabilities.canAccessAdmin ? "adminBottomNav" : ""}`} aria-label="Navegación principal" inert={drawerOpen || notificationOpen || notificationDetailOpen ? true : undefined}>
+      <nav className={`bottomNav ${capabilities.canAccessAdmin ? "adminBottomNav" : ""}`} aria-label="Navegación principal" inert={drawerOpen || notificationOpen || notificationDetailOpen || taskFormOpen ? true : undefined}>
         <button aria-current={activeNavTab === "calendar" ? "page" : undefined} className={activeNavTab === "calendar" ? "active" : ""} onClick={() => go("calendar")} type="button"><CalendarDays size={22} />Calendario</button>
         <button aria-current={activeNavTab === "tasks" ? "page" : undefined} className={activeNavTab === "tasks" ? "active" : ""} onClick={() => go("tasks")} type="button"><ListTodo size={22} />Tareas</button>
         {capabilities.canViewAttendance ? (
-          <button aria-current={activeNavTab === "attendance" ? "page" : undefined} className={activeNavTab === "attendance" ? "active" : ""} onClick={() => go("attendance")} type="button"><ClipboardCheck size={22} />Asistencia</button>
+          <button className={`roomSecondaryNav ${activeNavTab === "attendance" ? "active" : ""}`} aria-current={activeNavTab === "attendance" ? "page" : undefined} onClick={() => go("attendance")} type="button"><ClipboardCheck size={22} />Asistencia</button>
         ) : null}
         {capabilities.canAccessAdmin ? (
-          <button aria-current={activeNavTab === "admin" ? "page" : undefined} className={activeNavTab === "admin" ? "active" : ""} onClick={() => go("admin")} type="button"><SlidersHorizontal size={22} />Admin</button>
+          <button className={`roomSecondaryNav ${activeNavTab === "admin" ? "active" : ""}`} aria-current={activeNavTab === "admin" ? "page" : undefined} onClick={() => go("admin")} type="button"><SlidersHorizontal size={22} />Admin</button>
         ) : null}
         <button aria-current={activeNavTab === "materials" ? "page" : undefined} className={activeNavTab === "materials" ? "active" : ""} onClick={() => go("materials")} type="button"><FolderOpen size={22} />Materiales</button>
+        <button className="roomMoreNav" type="button" aria-controls="pscv-navigation-drawer"
+          aria-haspopup="dialog" aria-expanded={drawerOpen}
+          aria-current={!["calendar", "tasks", "materials"].includes(activeNavTab) ? "page" : undefined}
+          onClick={() => setDrawerOpen(true)}><Menu size={22} aria-hidden="true" />Más</button>
       </nav>
     </main>
   );
@@ -1065,6 +1070,7 @@ function Drawer({
   onClose,
   onSelect,
   onSignOut,
+  onRefresh,
 }: {
   open: boolean;
   email: string;
@@ -1078,6 +1084,7 @@ function Drawer({
   onClose: () => void;
   onSelect: (tab: Tab) => void;
   onSignOut: () => void;
+  onRefresh: () => void;
 }) {
   const drawerRef = useRef<HTMLElement | null>(null);
   useContainedDialogFocus(open, drawerRef, onClose);
@@ -1099,6 +1106,9 @@ function Drawer({
           <RoomLinks {...{ active, canViewCompleted, canManageGroup, canViewAttendance, canAccessAdmin, onSelect }} />
         </nav>
         <div className="drawerFooter">
+          <button className="drawerRefresh" type="button" onClick={() => { onClose(); onRefresh(); }}>
+            <RefreshCw size={18} aria-hidden="true" /> Actualizar datos
+          </button>
           <div className="accountRow">
             <span className="avatar">{email[0]?.toUpperCase()}</span>
             <span className="drawerAccountEmail">{email}</span>
@@ -1371,6 +1381,7 @@ function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDa
   const cells = monthCells(year, month);
   const label = new Intl.DateTimeFormat("es-MX", { month: "long", year: "numeric" }).format(cursor);
   const today = dateKeyInTimeZone();
+  const [mobileView, setMobileView] = useState<"agenda" | "month">("agenda");
   const [selectedMobileDate, setSelectedMobileDate] = useState<string | null>(null);
   const [expandedDay, setExpandedDay] = useState<string | null>(null);
   const dayDialogRef = useRef<HTMLDivElement>(null);
@@ -1400,7 +1411,7 @@ function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDa
   }
 
   return (
-    <div className="calendarWorkspace adaptiveCalendar showMobileMonth">
+    <div className="calendarWorkspace adaptiveCalendar showMobileMonth" data-mobile-calendar-view={mobileView}>
       <section className="calendarPane">
         <div className="viewTabs">
           <div className="pscvCalendarContext">
@@ -1418,11 +1429,33 @@ function Calendar({ tasks, cursor, setCursor, selectedTask, onSelect, onCreateDa
           <h2>{label}</h2>
           <button aria-label="Mes siguiente" onClick={() => { setExpandedDay(null); setCursor(new Date(year, month + 1, 15)); }} type="button">›</button>
         </div>
+        <div className="roomCalendarSwitcher" role="group" aria-label="Vista del calendario">
+          <button type="button" aria-pressed={mobileView === "agenda"} onClick={() => setMobileView("agenda")}>Agenda</button>
+          <button type="button" aria-pressed={mobileView === "month"} onClick={() => setMobileView("month")}>Mes</button>
+        </div>
+        <section className="roomCalendarAgenda" aria-label="Agenda del mes">
+          {onCreateDate ? <button type="button" className="primaryAction roomAgendaCreate" onClick={() => onCreateDate(selectedMobileDateKey)}>
+            <Plus size={18} aria-hidden="true" /> Nueva actividad
+          </button> : null}
+          {agendaDays.length ? agendaDays.map(({ day, key, dayTasks }) => (
+            <section key={key} className="roomAgendaDay">
+              <h3>{dayHeading(day!)}</h3>
+              <div className="calendarAgendaItems">
+                {dayTasks.map((task) => (
+                  <button type="button" key={task.id} onClick={() => selectCalendarTask(task.id)} className="calendarAgendaItem">
+                    <span>{task.dueTime}</span><strong>{task.title}</strong>
+                    <span className="calendarAgendaKind">{task.itemKind === "event" ? "Evento" : "Tarea"}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )) : <p className="calendarMobileNoActivities">No hay actividades este mes.</p>}
+        </section>
         {/* Mobile month view: readable date targets with all selected-day
             activities below. The desktop's dense month grid remains intact. */}
         <div className="calendarMobileMonthBoard" aria-label={"Calendario de " + label}>
           <div className="calendarMobileMonthScroll" role="region" tabIndex={0}
-            aria-label={"Días de " + label + ". Desplaza horizontalmente si es necesario"}>
+            aria-label={"Días de " + label}>
             <div className="calendarMobileWeekdays" aria-hidden="true">
               {["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"].map((weekday) => (
                 <span key={weekday}>{weekday}</span>
@@ -2531,12 +2564,26 @@ function ScheduleAndProfessors({ courses }: { courses: CourseConfig[] }) {
       </section>
       <section className="weeklySchedule" aria-label="Horario semanal">
         <div className="sectionTitleRow"><div><span className="scheduleEyebrow">Semana</span><h3>Horario</h3></div><Clock size={22} aria-hidden="true" /></div>
-        {timedEntries.length ? <div className="scheduleTableWrap"><table className="scheduleTable"><thead><tr><th>Horario</th>{days.map((day) => <th key={day.key}>{day.label}</th>)}</tr></thead><tbody>
+        {timedEntries.length ? <><div className="scheduleTableWrap"><table className="scheduleTable"><thead><tr><th>Horario</th>{days.map((day) => <th key={day.key}>{day.label}</th>)}</tr></thead><tbody>
           {hourSlots.map((slot) => <tr key={slot}><th scope="row"><span>{formatMinutes(slot)}</span><span>–</span><span>{formatMinutes(slot + 60)}</span></th>{days.map((day) => {
             const entries = timedEntries.filter((entry) => entry.key === day.key && entry.startMinutes! < slot + 60 && entry.endMinutes! > slot);
             return <td key={day.key}>{entries.map((entry) => <div className="scheduleCellCourse" key={`${entry.course.id}-${entry.startMinutes}-${entry.endMinutes}`}><strong>{entry.course.name}</strong>{entry.course.classroom ? <small><MapPin size={13} aria-hidden="true" />Salón {entry.course.classroom}</small> : null}</div>)}</td>;
           })}</tr>)}
-        </tbody></table></div> : <div className="scheduleEmpty"><MapPin size={24} aria-hidden="true" /><strong>Horario pendiente de captura</strong><p>Un administrador puede registrarlo desde Configuración → Materias.</p></div>}
+        </tbody></table></div>
+          <div className="roomScheduleAgenda">
+            {days.map((day) => {
+              const entries = timedEntries.filter((entry) => entry.key === day.key);
+              return entries.length ? <section key={day.key} className="roomScheduleDay">
+                <h4>{day.label}</h4>
+                <ul>{entries.map(({ course, startMinutes, endMinutes }, index) => (
+                  <li key={`${course.id}-${startMinutes}-${index}`}>
+                    <span>{formatMinutes(startMinutes!)}–{formatMinutes(endMinutes!)}</span>
+                    <div><strong>{course.name}</strong>{course.classroom ? <small>Salón {course.classroom}</small> : null}</div>
+                  </li>
+                ))}</ul>
+              </section> : null;
+            })}
+          </div></> : <div className="scheduleEmpty"><MapPin size={24} aria-hidden="true" /><strong>Horario pendiente de captura</strong><p>Un administrador puede registrarlo desde Configuración → Materias.</p></div>}
       </section>
       <section aria-label="Profesores por materia">
         <div className="sectionTitleRow"><div><span className="scheduleEyebrow">Docentes</span><h3>Profesores</h3></div><GraduationCap size={22} aria-hidden="true" /></div>

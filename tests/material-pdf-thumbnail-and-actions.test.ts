@@ -53,5 +53,5 @@ test("PDF fallback and source URL validation remain safe for private libraries",
   assert.match(thumbnail, /pdfThumbnailFallback/);
   assert.match(fileRoute, /const profile = await requireProfile\(request\)/);
   assert.match(fileRoute, /data\.visibility !== "visible"/);
-  assert.match(fileRoute, /"cache-control", "private, no-store"/);
+  assert.match(fileRoute, /"cache-control", "private, no-store, no-transform"/);
 });

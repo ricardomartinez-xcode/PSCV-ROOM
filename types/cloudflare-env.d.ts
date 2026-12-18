@@ -13,9 +13,11 @@ declare global {
     prepare(query: string): D1PreparedStatement;
     batch(statements: D1PreparedStatement[]): Promise<D1Result[]>;
   }
-  interface R2Object { key: string; size: number; etag: string; httpEtag: string; uploaded: Date; httpMetadata?: { contentType?: string; contentDisposition?: string }; body: ReadableStream; writeHttpMetadata(headers: Headers): void; }
+  interface R2Object { key: string; size: number; etag: string; httpEtag: string; uploaded: Date; httpMetadata?: { contentType?: string; contentDisposition?: string }; writeHttpMetadata(headers: Headers): void; }
   interface R2Bucket {
-    get(key: string): Promise<R2Object | null>;
+    head(key: string): Promise<R2Object | null>;
+    get(key: string): Promise<(R2Object & { body: ReadableStream }) | null>;
+    get(key: string, options: { range?: { offset: number; length: number }; onlyIf: { etagMatches: string } }): Promise<(R2Object & { body?: ReadableStream }) | null>;
     put(key: string, value: ReadableStream | ArrayBuffer | string | null, options?: { httpMetadata?: { contentType?: string; contentDisposition?: string } }): Promise<unknown>;
     delete(keys: string | string[]): Promise<void>;
     list(options?: { prefix?: string; limit?: number; cursor?: string; delimiter?: string }): Promise<{ objects: Array<{ key: string; size: number; uploaded: Date; etag: string }>; truncated: boolean; cursor?: string; delimitedPrefixes: string[] }>;

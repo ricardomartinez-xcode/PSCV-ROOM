@@ -40,10 +40,10 @@ test("month selector uses true interactive date buttons, no tiny event tiles", (
   assert.doesNotMatch(source, /showMobileAgenda/);
 });
 
-test("first-party mobile stylesheet loads last and preserves desktop calendar", () => {
+test("calendar covers phones and touch tablets in both orientations and preserves desktop", () => {
   assert.match(layout, /import "\.\/pscv-mobile-usability\.css";\s*import "\.\/calendar-mobile-first\.css";/);
   assert.match(css, /\.calendarMobileMonthBoard,[\s\S]*?\.calendarMobileViewLabel \{ display: none; \}/);
-  assert.match(css, /@media \(max-width: 760px\), \(hover: none\) and \(pointer: coarse\) and \(orientation: portrait\) and \(max-width: 1100px\)/);
+  assert.match(css, /@media \(max-width: 1100px\), \(pointer: coarse\) and \(max-width: 1366px\)/);
   assert.match(css, /\.adaptiveCalendar\.showMobileMonth \.calendarMonthSurface \{\s*display: none;/);
   assert.match(css, /\.adaptiveCalendar\.showMobileMonth \.calendarMobileMonthBoard \{\s*display: grid;/);
   assert.doesNotMatch(css, /showMobileAgenda/);
@@ -61,4 +61,16 @@ test("date chooser and detail panel meet mobile legibility and touch requirement
   assert.doesNotMatch(source, /className="calendarMobileMode"/);
   assert.match(css, /\.calendarDayDialog > header button \{[\s\S]*?min-height: 44px;/);
   assert.doesNotMatch(css, /user-select:\s*none|touch-action:\s*none|maximum-scale/);
+});
+
+test("touch layouts keep a monthly calendar with day navigation and an adjacent tablet panel", () => {
+  const touch = readFileSync(new URL("../app/touch.css", import.meta.url), "utf8");
+  assert.match(layout, /import "\.\/room\.css";\s*import "\.\/touch\.css";/);
+  assert.match(source, /aria-label="Día anterior"/);
+  assert.match(source, /aria-label="Día siguiente"/);
+  assert.match(source, /setSelectedMobileDate\(nextBusyDate.key\)/);
+  assert.match(touch, /\.calendarMobileSelectedDay \{ grid-column: 3; grid-row: 1\/3/);
+  assert.match(touch, /grid-template-columns: repeat\(7,minmax\(0,1fr\)\)/);
+  assert.match(touch, /\.touchTimetable \+ \.weeklySchedule/);
+  assert.doesNotMatch(touch, /touch-action:\s*none|user-scalable=no|zoom:\s*\d/);
 });

@@ -202,7 +202,6 @@
 @media (max-width: 520px) {
   .mobileApp.pscvUnifiedWorkspace .topAppBar:has(.barSearch) { grid-template-columns: minmax(0,1fr) 48px; }
   .mobileApp.pscvUnifiedWorkspace .topAppBar:has(.barSearch) > button:first-child { display: none; }
-  .mobileApp.pscvUnifiedWorkspace .bottomNav.adminBottomNav button { font-size: clamp(10px,2.95vw,12px); }
   .pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .libraryViewToggle button { width: 44px; padding: 5px; }
   .pscvUnifiedWorkspace .materialsExplorer .libraryViewToggle button span { display: none; }
   .pscvUnifiedWorkspace .taskListWorkspace .dataRow.taskRow { grid-template-columns: minmax(0,1fr); gap: 6px; }
@@ -306,7 +305,7 @@
     background: var(--ink); gap: 2px; overflow: visible;
   }
   .mobileApp.pscvUnifiedWorkspace .bottomNav.adminBottomNav { grid-template-columns: none; }
-  .mobileApp.pscvUnifiedWorkspace .bottomNav button { min-height: 62px; color: white; background: transparent; font-size: clamp(10px,2.8vw,13px); }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button { min-height: 62px; color: white; background: transparent; font-size: 1rem; }
   .mobileApp.pscvUnifiedWorkspace .bottomNav button svg { width: 28px; height: 28px; padding: 0; }
   .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] { color: #a6ecda; }
   .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] svg { background: transparent; color: #a6ecda; }
@@ -344,3 +343,87 @@
 .pscvUnifiedWorkspace .roomRail .drawerItem:not(.active) svg { color: #e4f4fa; }
 .pscvUnifiedWorkspace .roomRail .drawerItem.active svg { color: #0a3740; }
 .pscvUnifiedWorkspace .topAppBar .logoToggle { margin-right: 6px; }
+
+/* Keep section names readable independently of the viewport width. */
+.mobileApp.pscvUnifiedWorkspace .drawer {
+  width: min(100vw, 28rem) !important;
+  max-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.mobileApp.pscvUnifiedWorkspace .drawer > * { flex-shrink: 0; }
+.mobileApp.pscvUnifiedWorkspace .drawerNav {
+  display: grid;
+  flex: 1 0 auto;
+  align-content: start;
+  grid-template-columns: minmax(0,1fr);
+  gap: 4px;
+  padding: 0 16px 16px;
+  overflow: visible;
+}
+.mobileApp.pscvUnifiedWorkspace .drawerHead strong { font-size: 1.5rem; }
+.mobileApp.pscvUnifiedWorkspace .drawerHead .drawerSource,
+.mobileApp.pscvUnifiedWorkspace .drawerFooter :is(.drawerAccountEmail,.logoutButton) { font-size: 1rem; }
+.mobileApp.pscvUnifiedWorkspace .drawerNav .drawerGroupLabel {
+  font-size: 1.125rem; line-height: 1.4; font-weight: 750;
+  text-transform: none; letter-spacing: normal; color: #36566b;
+  padding: 20px 12px 6px;
+}
+.mobileApp.pscvUnifiedWorkspace .drawerGroupLabel:not(:first-child) {
+  border-top: 1px solid #8299aa66; margin-top: 12px;
+}
+.mobileApp.pscvUnifiedWorkspace .drawerNav .drawerItem {
+  min-height: 64px; font-size: 1.25rem; font-weight: 600; line-height: 1.35;
+  gap: 16px; padding: 14px; border-radius: 16px; white-space: normal;
+  overflow-wrap: anywhere; text-align: left;
+}
+.mobileApp.pscvUnifiedWorkspace .drawerNav .drawerItem :is(span,svg) {
+  flex: 0 0 30px; width: 30px; height: 30px;
+}
+.mobileApp.pscvUnifiedWorkspace .drawerNav .drawerItem.active {
+  background: #cff4e9; color: #093f41; border-left-color: #107664;
+}
+@media (min-width:1101px) and (pointer:fine), (min-width:1367px) {
+  .mobileApp.pscvUnifiedWorkspace:not(.railCollapsed) { --rail: 264px; }
+  .pscvUnifiedWorkspace:not(.railCollapsed) .roomRail .drawerItem {
+    font-size: 1.125rem; min-height: 54px; height: auto; gap: 12px; white-space: normal;
+  }
+  .pscvUnifiedWorkspace .roomRail .drawerItem :is(span,svg) { width: 25px; height: 25px; }
+  .pscvUnifiedWorkspace .roomRail .drawerGroupLabel {
+    font-size: 1rem; letter-spacing: normal; text-transform: none; color: #bbdce9;
+  }
+  .pscvUnifiedWorkspace .roomRail .railProfile :is(strong,button,small) { font-size: 1rem; }
+}
+@media (max-width:1100px), (pointer:coarse) and (max-width:1366px) {
+  .mobileApp.pscvUnifiedWorkspace { --touch-rail: calc(124px + env(safe-area-inset-left)); }
+  .mobileApp.pscvUnifiedWorkspace .topAppBar .barTitle { font-size: 1.25rem; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button {
+    font-size: 1.0625rem; padding-inline: 0; line-height: 1.3; white-space: normal;
+    min-width: 0; height: auto; overflow-wrap: anywhere;
+  }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] {
+    color: #a6ecda; background: #204862; border-radius: 14px;
+  }
+  .pscvUnifiedWorkspace .touchDayHeading h3,
+  .pscvUnifiedWorkspace .adaptiveCalendar .monthHead h2 { font-size: 1.25rem; }
+  .pscvUnifiedWorkspace .calendarMobileWeekdays span,
+  .pscvUnifiedWorkspace .taskListWorkspace .pscvTaskToolbarHeading span,
+  .pscvUnifiedWorkspace .touchTimetable article p { font-size: 1rem; }
+}
+.pscvUnifiedWorkspace .bottomNav .shortLabel { display: none; }
+.pscvUnifiedWorkspace .bottomNav button :is(.fullLabel,.shortLabel) { font: inherit; color: inherit; }
+@media (max-width: 520px) {
+  .pscvUnifiedWorkspace .bottomNav .shortLabel { display: inline; }
+  .pscvUnifiedWorkspace .bottomNav .fullLabel { display: none; }
+  /* Configuration remains in the role-aware drawer. */
+  .mobileApp.pscvUnifiedWorkspace .bottomNav.adminBottomNav .adminShortcut { display: none; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button { font-size: 1rem; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav.hasAttendance {
+    grid-template-columns: 1fr .85fr 1.25fr 1.1fr;
+  }
+}
+@media (max-width: 359px) {
+  .mobileApp.pscvUnifiedWorkspace .bottomNav.hasAttendance button { font-size: .9375rem; }
+}

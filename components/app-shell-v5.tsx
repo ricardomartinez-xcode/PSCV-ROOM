@@ -749,6 +749,7 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
     if (next === "attendance" && !capabilities.canViewAttendance) return;
     if (next === "admin" && !capabilities.canAccessAdmin) return;
     if (next !== activeNavTab) closeSearch();
+    document.getElementById("main-content")?.scrollTo(0, 0);
     setTab(next);
     setDrawerOpen(false);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -969,16 +970,22 @@ function ScrollToTopButton() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > 520);
+    const screen = document.getElementById("main-content");
+    const update = () => setVisible(Math.max(window.scrollY, screen?.scrollTop ?? 0) > 520);
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    screen?.addEventListener("scroll", update, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", update);
+      screen?.removeEventListener("scroll", update);
+    };
   }, []);
 
   if (!visible) return null;
 
   function returnToTop() {
     document.getElementById("main-content")?.focus({ preventScroll: true });
+    document.getElementById("main-content")?.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     window.scrollTo({
       top: 0,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
@@ -1861,7 +1868,7 @@ function TaskList({
           <div className="pscvTaskToolbarHeading">
             <div>
               <strong>Explorar actividades</strong>
-              <span role="status" aria-live="polite">{filteredTasks.length} de {tasks.length} actividades</span>
+              <span role="status" aria-live="polite">{filteredTasks.length} de {tasks.length} {tasks.length === 1 ? "actividad" : "actividades"}</span>
             </div>
             <button type="button" className="pscvFilterReset" onClick={resetTaskFilters}
               disabled={!taskQuery && taskCourse === "all" && taskType === "all" &&
@@ -1923,7 +1930,7 @@ function TaskList({
                   <div className="rowSide">
                     <span className={`days ${taskDayTone(task)}`}>{taskDayLabel(task)}</span>
                     {safeExternalHref(task.materialUrl) ? <a className="openIcon" aria-label="Abrir material" title="Abrir material" href={safeExternalHref(task.materialUrl)} target="_blank" rel="noreferrer"><ExternalLink size={20} /></a> : null}
-                    {role === "admin" ? <button className="miniAction" aria-label={`Marcar entregada: ${task.title}`} title="Marcar entregada" onClick={() => onDone(task.id)} type="button"><Check size={17} /><span className="taskMarkLabel">Entregada</span></button> : null}
+                    {role === "admin" ? <button className="miniAction" aria-label={`Marcar entregada: ${task.title}`} title="Marcar entregada" onClick={() => onDone(task.id)} type="button"><Check size={17} /><span className="taskMarkLabel">Marcar entregada</span></button> : null}
                   </div>
                 </article>
               ))}

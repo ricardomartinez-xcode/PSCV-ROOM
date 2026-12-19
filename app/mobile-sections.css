@@ -298,3 +298,18 @@
   }
   .mobileApp.pscvUnifiedWorkspace button:enabled:active { scale:.97; }
 }
+
+/* On larger surfaces the rail can collapse independently of the window.
+   Fit cards to the remaining panel width, including the admin subview. */
+@media (min-width:1101px) and (pointer:fine), (min-width:1367px) {
+  .mobileApp.pscvUnifiedWorkspace .adminExperience .adminPanelGrid {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  }
+  .mobileApp.pscvUnifiedWorkspace :is(.adminOverviewColumns,.adminInsightGrid,.attendanceCourseGrid) {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));
+    align-items:start; gap:clamp(.75rem,1vw,1.25rem);
+  }
+  .mobileApp.pscvUnifiedWorkspace :is(.materialsExplorer .materialGrid,.professorGrid) {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  }
+}

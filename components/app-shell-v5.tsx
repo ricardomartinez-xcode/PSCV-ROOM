@@ -950,16 +950,16 @@ export function AppShellV5({ initialTasks, initialMembers }: Props) {
         onSubmit={(form) => void createTask(form)}
       />
 
-      <nav className={`bottomNav ${capabilities.canAccessAdmin ? "adminBottomNav" : ""}`} aria-label="Navegación principal" inert={drawerOpen || notificationOpen || notificationDetailOpen ? true : undefined}>
-        <button aria-current={activeNavTab === "calendar" ? "page" : undefined} className={activeNavTab === "calendar" ? "active" : ""} onClick={() => go("calendar")} type="button"><CalendarDays size={22} />Calendario</button>
+      <nav className={`bottomNav ${capabilities.canAccessAdmin ? "adminBottomNav" : ""} ${capabilities.canViewAttendance ? "hasAttendance" : ""}`} aria-label="Navegación principal" inert={drawerOpen || notificationOpen || notificationDetailOpen ? true : undefined}>
+        <button aria-current={activeNavTab === "calendar" ? "page" : undefined} className={activeNavTab === "calendar" ? "active" : ""} onClick={() => go("calendar")} type="button"><CalendarDays size={22} /><span className="fullLabel">Calendario</span><span className="shortLabel">Agenda</span></button>
         <button aria-current={activeNavTab === "tasks" ? "page" : undefined} className={activeNavTab === "tasks" ? "active" : ""} onClick={() => go("tasks")} type="button"><ListTodo size={22} />Tareas</button>
         {capabilities.canViewAttendance ? (
           <button aria-current={activeNavTab === "attendance" ? "page" : undefined} className={activeNavTab === "attendance" ? "active" : ""} onClick={() => go("attendance")} type="button"><ClipboardCheck size={22} />Asistencia</button>
         ) : null}
         {capabilities.canAccessAdmin ? (
-          <button aria-current={activeNavTab === "admin" ? "page" : undefined} className={activeNavTab === "admin" ? "active" : ""} onClick={() => go("admin")} type="button"><SlidersHorizontal size={22} />Admin</button>
+          <button aria-current={activeNavTab === "admin" ? "page" : undefined} className={activeNavTab === "admin" ? "adminShortcut active" : "adminShortcut"} onClick={() => go("admin")} type="button"><SlidersHorizontal size={22} />Admin</button>
         ) : null}
-        <button aria-current={activeNavTab === "materials" ? "page" : undefined} className={activeNavTab === "materials" ? "active" : ""} onClick={() => go("materials")} type="button"><FolderOpen size={22} />Materiales</button>
+        <button aria-current={activeNavTab === "materials" ? "page" : undefined} className={activeNavTab === "materials" ? "active" : ""} onClick={() => go("materials")} type="button"><FolderOpen size={22} /><span className="fullLabel">Materiales</span><span className="shortLabel">Archivos</span></button>
       </nav>
     </main>
   );

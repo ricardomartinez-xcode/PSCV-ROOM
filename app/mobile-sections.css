@@ -1,0 +1,179 @@
+/* Touch section layouts. Desktop presentation stays in room.css. */
+.adminTouchModules,.groupMemberToggle { display:none; }
+@media (max-width:1100px), (pointer:coarse) and (max-width:1366px) {
+.mobileApp.pscvUnifiedWorkspace { --section-space:16px; --section-radius:18px; font-size:1rem; line-height:1.5; }
+.mobileApp.pscvUnifiedWorkspace .screen { min-width:0; -webkit-text-size-adjust:100%; }
+.mobileApp.pscvUnifiedWorkspace .screen :is(h1,h2,h3,h4,p,small,dd,strong,span) { overflow-wrap:anywhere; }
+.mobileApp.pscvUnifiedWorkspace .screen :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),select,textarea) { font-size:1rem; min-height:48px; min-width:0; max-width:100%; }
+.mobileApp.pscvUnifiedWorkspace .screen :is(label,legend) { font-size:.9375rem; line-height:1.4; }
+.mobileApp.pscvUnifiedWorkspace .screen :is(.pscvSectionIntro h1,.libraryHero h2,.scheduleHero h2,.attendanceHeading h2,.adminExperienceHero h1) { font-size:1.625rem; line-height:1.22; }
+.mobileApp.pscvUnifiedWorkspace .screen :is(.pscvSectionIntroText > p:last-child,.scheduleHero p,.attendanceHeading p,.adminContextText p) { font-size:1rem; line-height:1.5; }
+.mobileApp.pscvUnifiedWorkspace .screen :is(.pscvSectionPrimary,.pscvSectionSecondary,.primaryAction) { min-height:48px; font-size:1rem; padding:12px 16px; white-space:normal; }
+/* Calendar: readable agenda under the date picker. */
+.mobileApp.pscvUnifiedWorkspace .calendarMobileSelectedDayHead { flex-wrap:wrap; }
+.mobileApp.pscvUnifiedWorkspace .calendarMobileSelectedDayHead > div > span { font-size:.9375rem; }
+.mobileApp.pscvUnifiedWorkspace .calendarMobileSelectedDayHead > button { min-height:48px; font-size:1rem; }
+.mobileApp.pscvUnifiedWorkspace .calendarAgendaItems { padding:8px 12px 12px; display:grid; gap:10px; }
+.mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem { min-height:76px; padding:14px; gap:10px; border:1px solid var(--pscv-border); border-radius:14px; background:white; text-align:left; white-space:normal; }
+.mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem strong { font-size:1.125rem; line-height:1.35; }
+.mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .calendarAgendaItem strong small { font-size:1rem; }
+.mobileApp.pscvUnifiedWorkspace .calendarAgendaKind { font-size:.875rem; }
+.mobileApp.pscvUnifiedWorkspace .calendarSummaryDisclosure > summary { padding:14px; min-height:52px; font-size:1.125rem; }
+/* Task feed and completed work. */
+.mobileApp.pscvUnifiedWorkspace .taskListWorkspace .pscvTaskToolbar { border-radius:18px; padding:16px; gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .taskListWorkspace .pscvTaskToolbarHeading span { font-size:1rem; }
+.mobileApp.pscvUnifiedWorkspace .taskListWorkspace :is(.pscvTaskQuickFilters button,.pscvTaskAdvancedToggle,.pscvFilterReset) { min-height:48px; font-size:1rem; line-height:1.25; white-space:normal; }
+.mobileApp.pscvUnifiedWorkspace .taskListWorkspace .typeGroup { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; }
+.mobileApp.pscvUnifiedWorkspace .taskListWorkspace .groupTitle { font-size:1.25rem; padding:10px 4px; }
+.mobileApp.pscvUnifiedWorkspace .taskListWorkspace .dataRow.taskRow { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; padding:14px; border-radius:18px; background:white; height:auto; min-height:0; }
+.mobileApp.pscvUnifiedWorkspace .taskListWorkspace .taskRowButton { display:grid; grid-template-columns:minmax(0,1fr); align-content:start; width:100%; justify-items:start; gap:10px; padding:0; text-align:left; height:auto; }
+.mobileApp.pscvUnifiedWorkspace .taskRowButton .rowMain { display:grid; gap:4px; min-width:0; }
+.mobileApp.pscvUnifiedWorkspace .taskRowButton .rowMain strong { font-size:1.1875rem; line-height:1.35; white-space:normal; display:block; overflow:visible; -webkit-line-clamp:unset; }
+.mobileApp.pscvUnifiedWorkspace .taskRowButton :is(.rowMain > span,.rowDue) { font-size:1rem; line-height:1.45; white-space:normal; }
+.mobileApp.pscvUnifiedWorkspace .taskListWorkspace .taskRow .rowSide { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; width:100%; padding-top:10px; border-top:1px solid var(--pscv-border); }
+.mobileApp.pscvUnifiedWorkspace .taskRow .rowSide .days { margin-right:auto; font-size:.9375rem; }
+.mobileApp.pscvUnifiedWorkspace .taskRow .rowSide :is(.miniAction,.openIcon) { min-height:48px; min-width:48px; }
+.mobileApp.pscvUnifiedWorkspace .taskRow .taskMarkLabel { display:inline; font-size:.9375rem; }
+/* Detail and editing. */
+.mobileApp.pscvUnifiedWorkspace .detailToolbar { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; padding:12px; }
+.mobileApp.pscvUnifiedWorkspace .detailToolbarTitle { display:none; }
+.mobileApp.pscvUnifiedWorkspace .detailToolbarActions { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-start; }
+.mobileApp.pscvUnifiedWorkspace .detailToolbar :is(button,a) { min-height:48px; font-size:1rem; white-space:normal; }
+.mobileApp.pscvUnifiedWorkspace .detailSheet { padding:16px; border-radius:18px; min-width:0; }
+.mobileApp.pscvUnifiedWorkspace .detailHero h2 { font-size:1.625rem; line-height:1.25; }
+.mobileApp.pscvUnifiedWorkspace .detailGrid { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .detailField { padding:14px; min-width:0; }
+.mobileApp.pscvUnifiedWorkspace .detailField dt { font-size:.9375rem; }
+.mobileApp.pscvUnifiedWorkspace :is(.detailField dd,.taskInstructions) { font-size:1rem; line-height:1.6; }
+.mobileApp.pscvUnifiedWorkspace .taskContentImage { max-width:100%; height:auto; }
+.mobileApp.pscvUnifiedWorkspace :is(.taskForm,.taskCreateForm) { grid-template-columns:minmax(0,1fr); gap:14px; }
+.mobileApp.pscvUnifiedWorkspace .taskCreateModal { max-height:calc(100dvh - env(safe-area-inset-top)); overflow-y:auto; overscroll-behavior:contain; }
+.mobileApp.pscvUnifiedWorkspace .taskCreateModal :is(input:not([type="checkbox"]),select,textarea) { font-size:1rem; min-height:48px; max-width:100%; }
+/* Library: file feed with full names and explicit actions. */
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryWorkbench { display:block; min-width:0; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryExplorerNav { display:none; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryMobileNav { display:flex; gap:8px; overflow-x:auto; padding-block:6px; scroll-snap-type:x proximity; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryMobileNav button { flex:none; min-height:48px; font-size:1rem; scroll-snap-align:start; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryToolbar { padding:12px; border-radius:18px; gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .touchResourceFilters { font-size:1rem; min-height:48px; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer :is(.materialGrid,.materialListV2) { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialCardV2 { display:grid; grid-template-columns:74px minmax(0,1fr); grid-template-rows:auto auto auto; align-items:start; gap:12px; padding:16px; border-radius:18px; min-height:0; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialCardV2 .materialThumb { width:74px; height:92px; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialCardV2.list { grid-template-columns:56px minmax(0,1fr); padding:12px; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialCardV2.list .materialThumb { width:56px; height:68px; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialContent { min-width:0; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialContent > strong { display:block; font-size:1.125rem; line-height:1.35; white-space:normal; overflow:visible; -webkit-line-clamp:unset; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialContent small { font-size:.9375rem; white-space:normal; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialMetaLine { font-size:.875rem; flex-wrap:wrap; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialActions { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:8px; align-self:auto; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialActions a { flex:1 1 112px; min-height:48px; font-size:1rem; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialDetails { grid-column:1/-1; min-width:0; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialDetails summary { min-height:44px; font-size:.9375rem; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialDetails dd { font-size:.9375rem; overflow-wrap:anywhere; }
+/* Schedule and teachers. */
+.mobileApp.pscvUnifiedWorkspace .touchTimetable article { padding:18px; margin:0; border-radius:18px; }
+.mobileApp.pscvUnifiedWorkspace .touchTimetable article h3 { font-size:1.25rem; }
+.mobileApp.pscvUnifiedWorkspace .touchTimetable article strong { font-size:1.0625rem; }
+.mobileApp.pscvUnifiedWorkspace .professorGrid { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .professorCard { padding:16px; min-width:0; border-radius:18px; }
+.mobileApp.pscvUnifiedWorkspace .professorCard :is(strong,small,span) { white-space:normal; font-size:1rem; line-height:1.45; }
+.mobileApp.pscvUnifiedWorkspace .professorCard strong { font-size:1.125rem; }
+/* Attendance: cards retain every field and original mutation controls. */
+.mobileApp.pscvUnifiedWorkspace .attendanceHeading { display:grid; grid-template-columns:minmax(0,1fr); }
+.mobileApp.pscvUnifiedWorkspace .attendanceHeading label { display:grid; gap:6px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceSummary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceSummary > div:last-child:nth-child(odd) { grid-column:1/-1; }
+.mobileApp.pscvUnifiedWorkspace .attendanceSummary strong { font-size:1.875rem; line-height:1.2; }
+.mobileApp.pscvUnifiedWorkspace .attendanceSummary span { font-size:1rem; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTimeOverview { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTimeOverview > div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTimeOverview > div span { font-size:1rem; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTimeOverview > div strong { font-size:1.25rem; }
+.mobileApp.pscvUnifiedWorkspace .attendanceSection { min-width:0; padding:14px; border-radius:18px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceSection h3 { font-size:1.25rem; }
+.mobileApp.pscvUnifiedWorkspace .attendanceSection :is(.attendanceHint,.attendanceSectionTitle p) { font-size:.9375rem; line-height:1.5; }
+.mobileApp.pscvUnifiedWorkspace :is(.attendanceForm,.attendanceAnalysisFilters,.attendanceRegisterFilters,.attendanceDetailFilters) { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .attendancePeriodTabs { display:flex; flex-wrap:wrap; min-width:0; }
+.mobileApp.pscvUnifiedWorkspace .attendancePeriodTabs button { flex:1 1 78px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceSessionTabs { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceSessionTabs button { text-align:left; min-height:72px; }
+.mobileApp.pscvUnifiedWorkspace .attendancePage :is(button,summary) { min-height:44px; font-size:1rem; white-space:normal; }
+.mobileApp.pscvUnifiedWorkspace .attendanceCourseGrid { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTableScroll:has(.attendanceRegisterTable,.attendanceInsightsTable) { overflow:visible; max-height:none; border:0; background:transparent; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTable:is(.attendanceRegisterTable,.attendanceInsightsTable) { display:block; width:100%; min-width:0; border:0; background:transparent; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTable:is(.attendanceRegisterTable,.attendanceInsightsTable) thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTable:is(.attendanceRegisterTable,.attendanceInsightsTable) tbody { display:grid; gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTable:is(.attendanceRegisterTable,.attendanceInsightsTable) tr { display:grid; min-width:0; border:1px solid var(--pscv-border); border-radius:16px; background:white; padding:12px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTable:is(.attendanceRegisterTable,.attendanceInsightsTable) td { display:flex; gap:8px; justify-content:space-between; align-items:baseline; flex-wrap:wrap; position:static; min-width:0; max-width:none; width:auto; text-align:left; white-space:normal; font-size:1rem; padding:10px 0; border:0; border-bottom:1px solid var(--pscv-border); }
+.mobileApp.pscvUnifiedWorkspace .attendanceTable:is(.attendanceRegisterTable,.attendanceInsightsTable) td[data-label]::before { content:attr(data-label); color:var(--pscv-muted); font-size:.875rem; font-weight:650; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTable:is(.attendanceRegisterTable,.attendanceInsightsTable) td:first-child { display:grid; justify-content:stretch; font-weight:700; font-size:1.125rem; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTable td:first-child small { font-size:.9375rem; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTable td:last-child { border-bottom:0; }
+.mobileApp.pscvUnifiedWorkspace .attendanceTable .attendanceStudentLink { font-size:1.125rem; text-align:left; }
+.mobileApp.pscvUnifiedWorkspace .attendanceRegisterTable td:nth-child(2),.mobileApp.pscvUnifiedWorkspace .attendanceRegisterTable td:nth-child(3) { display:grid; justify-content:stretch; }
+.mobileApp.pscvUnifiedWorkspace .attendanceStatusButtons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceStatusButtons button { min-height:48px; padding:8px 4px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceModal { max-height:calc(100dvh - 24px); overflow-y:auto; }
+.mobileApp.pscvUnifiedWorkspace .attendanceModalActions { flex-wrap:wrap; gap:10px; }
+/* Group: open the editor on demand, then consult cards or a scrollable table. */
+.mobileApp.pscvUnifiedWorkspace .groupScreen :is(.groupMemberForm,.groupFilterToolbar,.groupColumnCreateForm) { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .groupScreen :is(button,summary) { min-height:44px; font-size:1rem; }
+.mobileApp.pscvUnifiedWorkspace .groupScreen .groupMemberToggle { display:flex; align-items:center; justify-content:space-between; width:100%; padding:14px 16px; border:1px solid var(--pscv-border); border-radius:14px; background:white; color:var(--ink); font-weight:650; }
+.mobileApp.pscvUnifiedWorkspace .groupScreen .groupMemberForm[data-expanded="false"] { display:none; }
+.mobileApp.pscvUnifiedWorkspace .groupMobileViewToggle { display:flex; gap:8px; }
+.mobileApp.pscvUnifiedWorkspace .groupMobileViewToggle button { flex:1; }
+.mobileApp.pscvUnifiedWorkspace .groupTableWrap.groupViewCards { max-height:none; overflow:visible!important; border:0!important; background:transparent!important; box-shadow:none!important; }
+.mobileApp.pscvUnifiedWorkspace .groupViewCards .memberTable { display:block!important; width:100%!important; min-width:0!important; border:0; }
+.mobileApp.pscvUnifiedWorkspace .groupViewCards .memberTable thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.mobileApp.pscvUnifiedWorkspace .groupViewCards .memberTable tbody { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+.mobileApp.pscvUnifiedWorkspace .groupViewCards .memberTable tr { display:grid; gap:0; padding:12px; border-radius:18px; overflow:hidden; min-width:0; background:white; border:1px solid var(--pscv-border); }
+.mobileApp.pscvUnifiedWorkspace .groupViewCards .memberTable td { position:static; display:grid; grid-template-columns:minmax(90px,40%) minmax(0,1fr); align-items:center; gap:10px; width:auto!important; min-width:0!important; max-width:none!important; height:auto!important; padding:10px!important; border-bottom:1px solid var(--pscv-border); white-space:normal; overflow:visible; overflow-wrap:anywhere; text-align:left; font-size:1rem; }
+.mobileApp.pscvUnifiedWorkspace .groupViewCards .memberTable td::before { display:block; content:attr(data-label); color:var(--pscv-muted); font-weight:650; overflow-wrap:anywhere; font-size:.9375rem; }
+.mobileApp.pscvUnifiedWorkspace .groupViewCards .memberTable td[data-label="Nombre completo"] { grid-template-columns:minmax(0,1fr); order:-1; font-size:1.1875rem; font-weight:700; }
+.mobileApp.pscvUnifiedWorkspace .groupViewCards .memberTable td:last-child { border-bottom:0; }
+.mobileApp.pscvUnifiedWorkspace .groupViewTable { overflow-x:auto; max-width:100%; }
+/* Preferences: settings rows. */
+.mobileApp.pscvUnifiedWorkspace .settingsScreen .settingsCard { border-radius:18px; padding:18px; }
+.mobileApp.pscvUnifiedWorkspace .settingsCard h2 { font-size:1.5rem; line-height:1.3; }
+.mobileApp.pscvUnifiedWorkspace .settingsGrid { display:grid; grid-template-columns:minmax(0,1fr); gap:0; }
+.mobileApp.pscvUnifiedWorkspace .settingsGrid > label { padding:16px 0; border-bottom:1px solid var(--pscv-border); font-size:1.0625rem; }
+.mobileApp.pscvUnifiedWorkspace .settingsGrid > label:last-child { border-bottom:0; }
+.mobileApp.pscvUnifiedWorkspace .settingsGrid .checkSetting { min-height:56px; }
+.mobileApp.pscvUnifiedWorkspace .settingsGrid input[type="checkbox"] { width:24px; height:24px; }
+/* Administration: module launcher plus a single working surface. */
+.mobileApp.pscvUnifiedWorkspace .adminExperienceLayout { display:block; min-width:0; }
+.mobileApp.pscvUnifiedWorkspace .adminExperienceLayout > .adminSidebar { display:none; }
+.mobileApp.pscvUnifiedWorkspace .adminMobileNavigation { display:grid; font-size:1rem; gap:8px; padding:14px; border-radius:18px; }
+.mobileApp.pscvUnifiedWorkspace .adminMobileNavigation label { font-size:1rem; }
+.mobileApp.pscvUnifiedWorkspace .adminTouchModules { display:block; }
+.mobileApp.pscvUnifiedWorkspace .adminTouchModules > summary { min-height:48px; padding:12px 0; font-size:1rem; font-weight:700; cursor:pointer; }
+.mobileApp.pscvUnifiedWorkspace .adminTouchModules section { margin-block:8px 16px; }
+.mobileApp.pscvUnifiedWorkspace .adminTouchModules h4 { font-size:.9375rem; color:var(--pscv-muted); margin:6px 0; }
+.mobileApp.pscvUnifiedWorkspace .adminTouchModules section > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.mobileApp.pscvUnifiedWorkspace .adminTouchModules button { display:grid; justify-items:start; gap:8px; text-align:left; padding:12px; min-height:76px; border:1px solid var(--pscv-border); border-radius:12px; background:white; color:var(--ink); font-size:1rem; }
+.mobileApp.pscvUnifiedWorkspace .adminTouchModules button[aria-current] { background:var(--foam); border-color:var(--sea); color:var(--sea); }
+.mobileApp.pscvUnifiedWorkspace .adminExperienceMain { min-width:0; }
+.mobileApp.pscvUnifiedWorkspace .adminExperience :is(.adminPanelGrid,.adminOverviewColumns,.adminMaterialsGrid,.adminInsightGrid,.adminInlineForm,.adminRecordFields,.adminNoticeForm,.adminMaterialEditorForm,.adminUserFields,.reportToolbar,.adminWorkspaceToolbar) { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .adminExperience :is(.adminCard,.adminOverviewCard,.adminRecordDisclosure,.adminTaskRow,.adminMaterialResult) { min-width:0; border-radius:18px; padding:14px; }
+.mobileApp.pscvUnifiedWorkspace .adminExperience :is(.adminTaskRow,.adminMaterialResult,.adminUserIdentity,.adminRecordHeading) { flex-wrap:wrap; gap:12px; }
+.mobileApp.pscvUnifiedWorkspace .adminExperience :is(.adminContextText h3,.adminCard h3,.adminWorkspaceTitle h3) { font-size:1.25rem; }
+.mobileApp.pscvUnifiedWorkspace .adminExperience :is(.adminTaskIdentity strong,.adminMaterialResult strong,.adminUserIdentity strong,.adminRecordIdentity strong) { font-size:1.0625rem; white-space:normal; }
+.mobileApp.pscvUnifiedWorkspace .adminExperience :is(button,summary) { min-height:44px; font-size:1rem; white-space:normal; }
+.mobileApp.pscvUnifiedWorkspace .adminExperience :is(.reportTableWrap,.adminCalendarScroll) { max-width:100%; overflow-x:auto; }
+.mobileApp.pscvUnifiedWorkspace .adminExperience :is(.reportTableWrap td,.reportTableWrap th) { font-size:.9375rem; }
+}
+@media (min-width:740px) and (max-width:1100px), (min-width:740px) and (pointer:coarse) and (max-width:1366px) {
+.mobileApp.pscvUnifiedWorkspace :is(.taskListWorkspace .typeGroup,.materialsExplorer .materialGrid,.professorGrid,.attendanceCourseGrid) { grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); }
+.mobileApp.pscvUnifiedWorkspace .taskListWorkspace .groupTitle { grid-column:1/-1; }
+.mobileApp.pscvUnifiedWorkspace :is(.detailGrid,.settingsGrid,.groupScreen .groupMemberForm,.groupScreen .groupFilterToolbar,.attendanceAnalysisFilters,.attendanceRegisterFilters,.adminExperience .adminInlineForm,.adminExperience .adminRecordFields) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.mobileApp.pscvUnifiedWorkspace .settingsGrid > label { padding:16px 12px; }
+.mobileApp.pscvUnifiedWorkspace .attendanceSummary { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.mobileApp.pscvUnifiedWorkspace .attendanceSummary > div:last-child:nth-child(odd) { grid-column:auto; }
+.mobileApp.pscvUnifiedWorkspace .attendanceSessionTabs,.mobileApp.pscvUnifiedWorkspace .attendanceTable:is(.attendanceRegisterTable,.attendanceInsightsTable) tbody,.mobileApp.pscvUnifiedWorkspace .groupViewCards .memberTable tbody { grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); }
+.mobileApp.pscvUnifiedWorkspace .adminTouchModules section > div { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
+.mobileApp.pscvUnifiedWorkspace .adminExperience :is(.adminPanelGrid,.adminOverviewColumns,.adminMaterialsGrid,.adminInsightGrid) { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+}
+@media (max-width:520px) {
+.mobileApp.pscvUnifiedWorkspace .taskCreateModal { width:100%; max-width:100%; border-radius:18px 18px 0 0; padding-bottom:max(16px,env(safe-area-inset-bottom)); }
+.mobileApp.pscvUnifiedWorkspace .attendanceModal { width:100%; max-width:100%; padding:16px; }
+}

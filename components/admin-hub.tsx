@@ -432,6 +432,23 @@ export function AdminHub({ courses, sections, profile = null, d1Client, reload, 
             </optgroup> : null;
           })}
         </select>
+        <details className="adminTouchModules">
+          <summary>Explorar módulos</summary>
+          {adminNavigationGroups.map(group => {
+            const items = tabs.filter(item => group.items.includes(item.id) && visibleTabs.some(tab => tab.id === item.id));
+            return items.length ? <section key={group.label}>
+              <h4>{group.label}</h4>
+              <div>{items.map(item => {
+                const Icon = item.icon;
+                return <button key={item.id} type="button" aria-current={activeTab === item.id ? "page" : undefined}
+                  onClick={event => {
+                    event.currentTarget.closest("details")?.removeAttribute("open");
+                    navigateToAdminTab(item.id);
+                  }}><Icon size={23} aria-hidden="true" />{item.label}</button>;
+              })}</div>
+            </section> : null;
+          })}
+        </details>
       </div>
 
       <div className="adminExperienceLayout">

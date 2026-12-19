@@ -2025,6 +2025,7 @@ function Group({ members, d1Client, role, canManageMembers, profile, onMembersCh
   const [columnBusy, setColumnBusy] = useState(false);
   const [columnMessage, setColumnMessage] = useState<string | null>(null);
   const [columnLoadError, setColumnLoadError] = useState<string | null>(null);
+  const [memberFormExpanded, setMemberFormExpanded] = useState(false);
   const [groupMobileView, setGroupMobileView] = useState<"cards" | "table">("cards");
   const [editingColumnId, setEditingColumnId] = useState<string | null>(null);
   const [editingColumnSource, setEditingColumnSource] = useState<"header" | "manager">("manager");
@@ -2040,6 +2041,8 @@ function Group({ members, d1Client, role, canManageMembers, profile, onMembersCh
   }
 
   function editMember(member: UiGroupMember) {
+    setMemberFormExpanded(true);
+    requestAnimationFrame(() => document.getElementById("group-member-editor")?.scrollIntoView({ block: "start" }));
     setMemberForm({ id: member.profileId ?? "", fullName: member.fullName, email: member.email, controlNumber: member.controlNumber, active: true });
     setMemberMessage(null);
   }
@@ -2323,7 +2326,11 @@ function Group({ members, d1Client, role, canManageMembers, profile, onMembersCh
         <span className="groupToolbarCount">{columns.length} columnas · {memberRows.length} alumnos</span>
       </section>
       {canManageMembers ? (
-        <form className="groupMemberForm" onSubmit={saveMember}>
+        <>
+        <button className="groupMemberToggle" type="button" aria-expanded={memberFormExpanded} aria-controls="group-member-editor" onClick={() => setMemberFormExpanded(value => !value)}>
+          {memberForm.id ? "Editar alumno" : "Agregar alumno"} <ChevronDown size={22} aria-hidden="true" />
+        </button>
+        <form id="group-member-editor" data-expanded={memberFormExpanded} className="groupMemberForm" onSubmit={saveMember}>
           <label>Nombre completo<input value={memberForm.fullName} onChange={(event) => setMemberForm((current) => ({ ...current, fullName: event.target.value }))} required /></label>
           <label>Correo electrónico<input type="email" value={memberForm.email} onChange={(event) => setMemberForm((current) => ({ ...current, email: event.target.value }))} required /></label>
           <label>Número de control<input value={memberForm.controlNumber} onChange={(event) => setMemberForm((current) => ({ ...current, controlNumber: event.target.value }))} /></label>
@@ -2334,6 +2341,7 @@ function Group({ members, d1Client, role, canManageMembers, profile, onMembersCh
           </div>
           {memberMessage ? <p className="groupMemberMessage" role="status">{memberMessage}</p> : null}
         </form>
+        </>
       ) : null}
       <div className="groupFilterToolbar">
         <label>Buscar en la lista<input type="search" placeholder="Alumno, correo o control" value={groupSearch}

@@ -36,7 +36,7 @@ test("task cards retain their functionality and increase text and tap target siz
   assert.match(shell, /className="taskRowButton"/);
   assert.match(shell, /onClick=\{\(\) => onSelect\(task\.id\)\}/);
   assert.match(shell, /onClick=\{\(\) => onDone\(task\.id\)\}/);
-  assert.match(shell, /className="taskMarkLabel">Entregada/);
+  assert.match(shell, /className="taskMarkLabel">Marcar entregada/);
   assert.match(styles, /\.taskListWorkspace \.rowMain strong \{[\s\S]*?font-size: 18px;/);
   assert.match(styles, /\.taskListWorkspace \.taskRowButton \{[\s\S]*?min-height: 72px;/);
   assert.match(styles, /\.taskListWorkspace \.dataRow \{[\s\S]*?grid-template-columns: minmax\(0, 1fr\);/);

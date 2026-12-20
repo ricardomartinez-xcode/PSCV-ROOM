@@ -376,3 +376,42 @@
   }
   .mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialMetaLine { flex-wrap:wrap; }
 }
+
+
+/* Compact library header and a single touch-scrollable collection rail. */
+@media (max-width:1100px), (pointer:coarse) and (max-width:1366px) {
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryHero {
+    display:grid; grid-template-columns:minmax(0,1fr); min-height:0;
+    padding:12px; gap:8px; align-items:start;
+  }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryHero h2 {
+    font-size:1.125rem; line-height:1.25; margin:0;
+  }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryHeroSide {
+    display:flex; flex-direction:row; align-items:center; justify-content:flex-start;
+    width:100%; min-width:0; gap:8px;
+  }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryHero .libraryManageAction {
+    display:inline-flex; flex:0 1 auto; width:auto; max-width:100%; min-width:0;
+    min-height:44px; height:auto; padding:8px 12px; gap:6px;
+    font-size:.875rem; line-height:1.25; white-space:nowrap;
+  }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryManageAction svg { flex:none; }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryMobileNav {
+    display:flex; flex-flow:row nowrap; width:100%; max-width:100%; min-width:0;
+    overflow-x:auto; overflow-y:hidden; gap:8px; padding-block:4px;
+    overscroll-behavior-x:contain; scroll-snap-type:x proximity;
+  }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryMobileNav button {
+    flex:0 0 auto; width:auto; max-width:none; white-space:nowrap;
+    min-height:44px; padding:8px 12px; scroll-snap-align:start;
+  }
+}
+@media (max-width:739px) {
+  .mobileApp.pscvUnifiedWorkspace:has(.materialsExplorer) {
+    --mobile-header-height:52px;
+  }
+  .mobileApp.pscvUnifiedWorkspace:has(.materialsExplorer) .topAppBar .iconButton {
+    width:44px; height:44px;
+  }
+}

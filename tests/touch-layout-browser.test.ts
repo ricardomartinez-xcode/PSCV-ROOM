@@ -23,8 +23,8 @@ test("touch filters stack above the feed across phone and tablet viewport sizes"
       match => read(match[1])).join("\n").replace(/\(pointer:\s*coarse\)/g, "(min-width:0px)");
     const sizes = [[320,640],[390,844],[430,932],[708,1536],[820,1776],[768,1024],[1024,768]];
     const fixture = `<main class="mobileApp pscvUnifiedWorkspace adminShell">
-      <section class="screen" data-section="tasks">
-        <div class="taskListWorkspace"><div class="listScreen">
+      <header class="topAppBar">Tareas</header><section class="screen" data-section="tasks">
+        <header class="pscvSectionIntro"><button class="pscvSectionPrimary">Nueva actividad</button></header><div class="taskListWorkspace"><div class="listScreen">
           <div class="pscvTaskToolbar">
             <label class="pscvTaskMainSearch">Buscar actividad<input type="search"></label>
             <div class="pscvTaskQuickFilters"><button>Todas</button><button>Para hoy</button>
@@ -37,7 +37,8 @@ test("touch filters stack above the feed across phone and tablet viewport sizes"
         <div class="adminHub adminExperience"><div class="adminMobileNavigation">
           <select></select><details class="adminTouchModules"><summary>Explorar módulos</summary></details>
         </div><div class="adminExperienceLayout"><nav class="adminSidebar"></nav></div></div>
-      </section></main>`;
+      <div class="materialsExplorer"><div class="libraryToolbar"><label class="librarySearchWrap"><input type="search"></label><button class="touchResourceFilters">Colección y orden</button><div class="libraryViewToggle"><button>+</button></div></div></div>
+      <div style="height:2500px"></div></section><nav class="bottomNav"><button>Tareas</button></nav></main>`;
     const html = join(dir, "layout.html");
     writeFileSync(html, `<!doctype html><meta charset="utf-8"><body><script>
       const results = [];
@@ -50,11 +51,15 @@ test("touch filters stack above the feed across phone and tablet viewport sizes"
         const visible=s=>el(s).getClientRects().length>0;
         const bar=rect(".pscvTaskToolbar"), feed=rect(".taskResults");
         const advanced=".pscvTaskAdvancedFields";
-        const ok=bar.width>0 && feed.width>=bar.width-2 && feed.top>=bar.bottom-1 &&
+        const phone=w<h; const ok=bar.width>0 && feed.width>=bar.width-2 && feed.top>=bar.bottom-1 &&
           !visible(advanced) && !visible(".adminSidebar") && !visible(".adminMobileNavigation select") &&
           visible(".adminTouchModules") && doc.documentElement.scrollWidth<=w+1;
         el(advanced).classList.add("isExpanded");
-        results.push(ok && visible(advanced) ? w : [w,bar.width,feed.width,feed.top,bar.bottom,doc.documentElement.scrollWidth]);
+        const fits=rect(".pscvSectionPrimary").right<=w && el(".pscvTaskQuickFilters").scrollWidth<=el(".pscvTaskQuickFilters").clientWidth+1 &&
+          rect(".librarySearchWrap").bottom<=rect(".touchResourceFilters").top+1;
+        el(".screen").scrollTop=600;
+        const anchored=el(".screen").scrollTop>0 && Math.abs(rect(".bottomNav").bottom-h)<=1 && rect(".screen").bottom<=rect(".bottomNav").top+1;
+        results.push((!phone || (fits && anchored)) && ok && visible(advanced) ? w : [w,bar.width,feed.width,feed.top,bar.bottom,doc.documentElement.scrollWidth]);
       }
       document.body.textContent=JSON.stringify(results);
     </script>`);

@@ -313,3 +313,66 @@
     grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
   }
 }
+
+/* Scroll the content row, keeping both bars in the viewport on iOS. */
+@media (max-width:739px), (pointer:coarse) and (orientation:portrait) and (max-width:1366px) {
+  .mobileApp.pscvUnifiedWorkspace {
+    display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto;
+    height:100dvh; min-height:0; padding-block:0; overflow:hidden;
+  }
+  .mobileApp.pscvUnifiedWorkspace > .topAppBar,
+  .mobileApp.pscvUnifiedWorkspace > .bottomNav {
+    position:relative; inset:auto; width:100%; grid-column:1; box-sizing:border-box;
+  }
+  .mobileApp.pscvUnifiedWorkspace > .topAppBar { grid-row:1; }
+  .mobileApp.pscvUnifiedWorkspace > .bottomNav { grid-row:3; }
+  .mobileApp.pscvUnifiedWorkspace > .screen {
+    grid-area:2/1; min-height:0; height:auto; margin:0; padding-block:0 1rem;
+    overflow-y:auto; overscroll-behavior-y:contain; scroll-padding-block:1rem;
+  }
+  .mobileApp.pscvUnifiedWorkspace .screen:is([data-section="tasks"],[data-section="completed"]) .pscvSectionIntro button {
+    margin:.625rem var(--touch-gutter) 0; width:calc(100% - 2 * var(--touch-gutter)); box-sizing:border-box;
+  }
+  .mobileApp.pscvUnifiedWorkspace .taskListWorkspace .pscvTaskToolbar .pscvTaskQuickFilters {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:visible;
+  }
+  .mobileApp.pscvUnifiedWorkspace .taskListWorkspace .pscvTaskQuickFilters button {
+    min-width:0; width:100%; white-space:normal; padding:.4rem; line-height:1.25;
+  }
+  .mobileApp.pscvUnifiedWorkspace .screen .taskRow .miniAction { width:auto; max-width:100%; height:auto; padding:.5rem .75rem; background:#276039; }
+  .mobileApp.pscvUnifiedWorkspace .screen :is(.monthHead,.touchDayHeading,.viewTabs,.pscvTaskToolbar,.materialsExplorer,.pscvSectionPrimary,.taskRow,.groupTitle,.calendarMobileSelectedDayHead) svg {
+    width:1.2rem; height:1.2rem; flex-shrink:0;
+  }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .monthHead { grid-template-columns:2.75rem minmax(0,1fr) 2.75rem; }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .monthHead h2 {
+    font-size:1.075rem; text-transform:none; white-space:normal; text-align:center; overflow:visible;
+  }
+  .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .viewTabs > button { font-size:.875rem; padding:.5rem; width:auto; }
+  .mobileApp.pscvUnifiedWorkspace .screen .calendarMobileSelectedDayHead > div > span,
+  .mobileApp.pscvUnifiedWorkspace .screen .attendanceSection small { font-size:.875rem; }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryToolbar {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.6rem; position:static;
+  }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .librarySearchWrap { grid-area:1/1/2/-1; width:100%; }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .touchResourceFilters { grid-area:2/1; min-width:0; white-space:normal; }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .libraryViewToggle { grid-area:2/2; }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .libraryViewToggle button { width:2.75rem; }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryToolbar .libraryFilterGroup { grid-area:3/1/4/-1; }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryHero h2 { font-size:1.35rem; letter-spacing:-.025em; }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryHero .libraryManageAction { font-size:1rem; padding:.625rem; }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer :is(.libraryTypeFilters,.libraryMobileNav,.librarySectionTitle) {
+    flex-wrap:wrap; gap:.45rem; overflow:visible;
+  }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer :is(.libraryTypeFilters,.libraryMobileNav) button {
+    font-size:.875rem; max-width:100%; white-space:normal; padding:.375rem .65rem; height:auto;
+  }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryCollections .sectionRail {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:.5rem;
+  }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .sectionRail button { width:100%; max-width:none; height:auto; }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer :is(.librarySectionTitle,.libraryResultHeading) h3 { font-size:1.125rem; }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer :is(.sectionRail,.librarySectionTitle,.libraryResultHeading,.materialMetaLine,.libraryBreadcrumbs) :is(span,strong,small,button,a) {
+    font-size:.875rem; line-height:1.35; white-space:normal; overflow-wrap:anywhere;
+  }
+  .mobileApp.pscvUnifiedWorkspace .materialsExplorer .materialMetaLine { flex-wrap:wrap; }
+}

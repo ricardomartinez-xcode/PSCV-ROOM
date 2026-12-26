@@ -2,14 +2,14 @@
   "id": "/",
   "name": "PSCV Room 2.0",
   "short_name": "PSCV Room",
-  "description": "Calendario, tareas y materiales de Psicología 6°.",
+  "description": "Calendario, tareas y materiales de Psicología.",
   "lang": "es-MX",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f6f7fb",
-  "theme_color": "#208dac",
+  "theme_color": "#113550",
   "categories": [
     "education",
     "productivity"

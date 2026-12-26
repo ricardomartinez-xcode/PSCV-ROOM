@@ -415,3 +415,47 @@
     width:44px; height:44px;
   }
 }
+
+/* Shared surface and interaction colors across pointer modes. */
+.mobileApp.pscvUnifiedWorkspace {
+  --pscv-bg:#f6f7fc;
+  --pscv-accent:#5146bd;
+  --pscv-accent-hover:#393088;
+  --pscv-accent-wash:#eeecff;
+  --pscv-border:#e0e2ef;
+  --pscv-muted:#555c77;
+  --pscv-shadow:0 4px 16px #302c6509;
+  background:var(--pscv-bg); accent-color:var(--sea);
+}
+.mobileApp.pscvUnifiedWorkspace .roomRail {
+  background:linear-gradient(175deg,#292b50,#202139);
+  scrollbar-color:#606185 transparent; scrollbar-width:thin;
+}
+.mobileApp.pscvUnifiedWorkspace .roomRail .drawerItem { color:#f4f3ff; }
+.mobileApp.pscvUnifiedWorkspace .roomRail .drawerGroupLabel { color:#c4c5e3; }
+.mobileApp.pscvUnifiedWorkspace .roomRail .drawerItem.active,
+.mobileApp.pscvUnifiedWorkspace .drawerNav .drawerItem.active {
+  color:#30276f; background:#e4e1ff; border-color:#897ef0;
+}
+.mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] { color:#fff; background:#5146bd; }
+.mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] svg { color:#fff; background:transparent; }
+.mobileApp.pscvUnifiedWorkspace .topAppBar .iconButton:hover { background:#e9e6ff; color:#393088; }
+.mobileApp.pscvUnifiedWorkspace .screen :is(.pscvSectionIntro h1,.attendanceHeading h2,.adminContextText h3,.libraryResultHeading h3,.groupTitle h2) { color:var(--ink); }
+.mobileApp.pscvUnifiedWorkspace .screen :is(.overviewNext,.materialsExplorer .libraryHero) {
+  background:linear-gradient(115deg,#353369 0%,#5349a9 75%,#6156b6 100%); color:white;
+}
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryHero :is(h2,p,.libraryStats,.libraryStats strong,.libraryStats span) { color:#fff; }
+.mobileApp.pscvUnifiedWorkspace .materialsExplorer .libraryHero .libraryManageAction { background:white; color:#393088; }
+.mobileApp.pscvUnifiedWorkspace .screen :is(.pscvTaskQuickFilters button.active,.libraryTypeFilters button.active,.libraryViewToggle button.active,.libraryViewToggle button[aria-pressed=true],.calendarMobileDayButton.isSelected,.adminTabs button.active,.primaryAction,.materialDownloadAction) {
+  background:var(--sea); border-color:var(--sea); color:white;
+}
+.mobileApp.pscvUnifiedWorkspace .screen :is(.libraryNavItem.active,.libraryMobileNav button.active,.materialOpenAction,.adminTouchModules button[aria-current],.adaptiveCalendar .viewTabs > button,.pscvSectionIcon) {
+  background:var(--foam); color:#423790; border-color:#d8d4fc;
+}
+.mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .weekdays { background:#efeffa; color:#494768; }
+.mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .monthHead h2 { text-transform:none; color:var(--ink); }
+.mobileApp.pscvUnifiedWorkspace .screen :is(input,select,textarea):focus-visible { outline:2px solid #6357cb; outline-offset:2px; }
+.mobileApp.pscvUnifiedWorkspace .screen .taskRow .miniAction { background:#19634f; color:white; }
+@media (forced-colors:active) {
+  .mobileApp.pscvUnifiedWorkspace :is(button[aria-current],button.active) { outline:2px solid Highlight; }
+}

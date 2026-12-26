@@ -151,10 +151,15 @@ export function PushNotificationsBootstrap({ children }: { children: ReactNode }
     try { return localStorage.getItem("pscv:push-paused") === "1"; }
     catch { return pausedRef.current; }
   }, []);
-  const setPaused = useCallback((paused: boolean) => {
+  const setPaused = useCallback(async (paused: boolean) => {
     pausedRef.current = paused;
     try { localStorage.setItem("pscv:push-paused", paused ? "1" : "0"); }
     catch { /* Use the in-memory preference for this session. */ }
+    try {
+      const prefs = await caches.open("pscv-push-preferences");
+      if (paused) await prefs.put("/__push_paused", new Response("1"));
+      else await prefs.delete("/__push_paused");
+    } catch { /* Storage can be restricted by the browser. */ }
   }, []);
 
   const syncSubscription = useCallback(async () => {
@@ -336,7 +341,7 @@ export function PushNotificationsBootstrap({ children }: { children: ReactNode }
           return;
         }
       }
-      setPaused(false);
+      await setPaused(false);
       await syncSubscription();
     } catch (error) {
       failStartup(error);
@@ -359,15 +364,15 @@ export function PushNotificationsBootstrap({ children }: { children: ReactNode }
         body: JSON.stringify({ endpoint: subscription.endpoint }),
       });
       if (!response.ok) throw new Error(await readError(response));
-      setMessage("Prueba enviada. Debe aparecer como notificación del sistema.");
+      setMessage("Prueba enviada al servicio push. Comprueba si llegó al dispositivo.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "La prueba no pudo enviarse.");
     }
   }, []);
 
   const deactivate = useCallback(async () => {
-    setPaused(true);
     setState("subscribing");
+    await setPaused(true);
     try {
       await syncPromiseRef.current?.catch(() => undefined);
       const subscription = subscriptionRef.current

@@ -32,7 +32,8 @@
 .entryPanel small { color: #526879; line-height: 1.5; }
 .entryPanel h1 { color: var(--ink); font-size: clamp(32px, 4vw, 50px); line-height: 1.06; letter-spacing: -.045em; margin: 0 0 20px; }
 .entryPanel p { font-size: 17px; line-height: 1.65; color: #405b71; margin: 0 0 32px; }
-.entryPanel button {
+.entryPanel button, .entryPanel a.entryPrimary {
+  box-sizing:border-box; text-decoration:none;
   display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
   width: 100%; min-height: 52px; border: 0; border-radius: 12px; padding: 10px 16px;
   font-size: 16px; font-weight: 650;
@@ -139,4 +140,13 @@
   .pscvUnifiedWorkspace .topAppBar:has(.barSearch) { grid-template-columns: minmax(0,1fr) 48px; }
   .pscvUnifiedWorkspace .topAppBar:has(.barSearch) > :is(.appLogo,button:first-child,.notificationButton,button:last-child) { display: none; }
   .pscvUnifiedWorkspace .topAppBar:has(.barSearch) .barSearch { font-size: 16px; }
+}
+
+.roomEntry .entryPanel { box-sizing:border-box; min-width:0; max-width:100%; }
+.roomEntry .entryPanel a.entryPrimary { color:white; text-align:center; }
+@media (max-width:760px) {
+  .roomEntry .entryPanel {
+    padding:max(1.25rem,env(safe-area-inset-top)) max(1.25rem,env(safe-area-inset-right)) max(1.25rem,env(safe-area-inset-bottom)) max(1.25rem,env(safe-area-inset-left));
+    gap:clamp(1.5rem,6dvh,4rem);
+  }
 }

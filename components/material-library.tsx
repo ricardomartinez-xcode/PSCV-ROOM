@@ -296,14 +296,6 @@ export function MaterialLibrary({ previewSize, globalQuery = "", onManage }: Mat
         </aside>
 
         <div className="libraryExplorerMain">
-          <nav className="libraryMobileNav" aria-label="Colecciones">
-            <button type="button" onClick={resetNavigation} className={categoryId === ALL_SECTIONS ? "active" : ""}>Todas</button>
-            {categories.map((category) => (
-              <button type="button" key={category.id} onClick={() => selectCategory(category.id)}
-                className={categoryId === category.id ? "active" : ""}>{category.name}</button>
-            ))}
-          </nav>
-
           <section className="libraryToolbar" aria-label="Buscar y organizar materiales">
             <div className="librarySearchWrap">
               <label className="librarySearch">

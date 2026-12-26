@@ -15,6 +15,7 @@ export type PushState =
   | "loading"
   | "unsupported"
   | "install-required"
+  | "paused"
   | "prompt"
   | "subscribing"
   | "active"
@@ -145,7 +146,19 @@ export function PushNotificationsBootstrap({ children }: { children: ReactNode }
   const subscriptionRef = useRef<PushSubscription | null>(null);
   const syncPromiseRef = useRef<Promise<void> | null>(null);
 
+  const pausedRef = useRef(false);
+  const isPaused = useCallback(() => {
+    try { return localStorage.getItem("pscv:push-paused") === "1"; }
+    catch { return pausedRef.current; }
+  }, []);
+  const setPaused = useCallback((paused: boolean) => {
+    pausedRef.current = paused;
+    try { localStorage.setItem("pscv:push-paused", paused ? "1" : "0"); }
+    catch { /* Use the in-memory preference for this session. */ }
+  }, []);
+
   const syncSubscription = useCallback(async () => {
+    if (isPaused()) { setState("paused"); return; }
     if (syncPromiseRef.current) return syncPromiseRef.current;
 
     const syncPromise = (async () => {
@@ -179,7 +192,13 @@ export function PushNotificationsBootstrap({ children }: { children: ReactNode }
       const registration = registrationRef.current ?? await registerServiceWorker();
       registrationRef.current = registration;
       updateStage("serviceWorker.ready");
-      await navigator.serviceWorker.ready;
+      const ready = navigator.serviceWorker.ready;
+      let timer: number | undefined;
+      try {
+        await Promise.race([ready, new Promise<never>((_, reject) => {
+          timer = window.setTimeout(() => reject(new Error("El servicio de notificaciones no respondió. Vuelve a intentarlo.")), 15000);
+        })]);
+      } finally { window.clearTimeout(timer); }
 
       updateStage("GET /api/push/config");
       const configResponse = await fetch("/api/push/config", {
@@ -238,7 +257,7 @@ export function PushNotificationsBootstrap({ children }: { children: ReactNode }
     } finally {
       if (syncPromiseRef.current === syncPromise) syncPromiseRef.current = null;
     }
-  }, [updateStage]);
+  }, [isPaused, updateStage]);
 
   useEffect(() => {
     let cancelled = false;
@@ -317,11 +336,12 @@ export function PushNotificationsBootstrap({ children }: { children: ReactNode }
           return;
         }
       }
+      setPaused(false);
       await syncSubscription();
     } catch (error) {
       failStartup(error);
     }
-  }, [failStartup, syncSubscription]);
+  }, [failStartup, setPaused, syncSubscription]);
 
   const sendTest = useCallback(async () => {
     try {
@@ -346,7 +366,10 @@ export function PushNotificationsBootstrap({ children }: { children: ReactNode }
   }, []);
 
   const deactivate = useCallback(async () => {
+    setPaused(true);
+    setState("subscribing");
     try {
+      await syncPromiseRef.current?.catch(() => undefined);
       const subscription = subscriptionRef.current
         ?? await registrationRef.current?.pushManager.getSubscription();
       if (subscription) {
@@ -359,20 +382,22 @@ export function PushNotificationsBootstrap({ children }: { children: ReactNode }
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ endpoint: subscription.endpoint }),
         });
-        await subscription.unsubscribe();
+        if (!await subscription.unsubscribe() && await registrationRef.current?.pushManager.getSubscription()) {
+          throw new Error("El navegador no confirmó la baja. Revisa los permisos del dispositivo.");
+        }
         if (!response.ok) {
           throw new Error("Se desactivó en el navegador, pero el servidor no pudo actualizarse.");
         }
       }
       subscriptionRef.current = null;
       setMessage("Notificaciones con la app cerrada desactivadas en este dispositivo.");
-      setState("prompt");
+      setState("paused");
     } catch (error) {
       subscriptionRef.current = null;
       setMessage(error instanceof Error ? error.message : "No fue posible desactivar las notificaciones.");
-      setState("prompt");
+      setState("error");
     }
-  }, []);
+  }, [setPaused]);
 
   const value = useMemo<PushNotificationsContextValue>(() => ({
     state,

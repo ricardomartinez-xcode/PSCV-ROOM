@@ -15,7 +15,11 @@ test("the initial library displays documents without a mandatory category select
 test("the explorer supports keyboard-accessible navigation and returning to all documents", () => {
   assert.match(source, /libraryBreadcrumbs/);
   assert.match(source, /libraryExplorerNav/);
-  assert.match(source, /libraryMobileNav/);
+  assert.doesNotMatch(source, /libraryMobileNav/);
+  assert.match(source, /libraryBreadcrumbs/);
+  assert.match(source, /sectionRail/);
+  assert.match(source, /touchResourceFilters/);
+  assert.match(source, /collection-filters/);
   assert.match(source, /function resetNavigation\(\)/);
   assert.match(source, /function selectCategory\(id: string\)/);
   assert.match(source, /aria-current=/);
@@ -32,10 +36,10 @@ test("filters, sorting and actions are usable without modifying any material dat
   assert.doesNotMatch(source, /fetch\(\x60\/api\/admin\/materials\//);
 });
 
-test("responsive library styles support a desktop collection rail and mobile navigation", () => {
+test("responsive library styles support a desktop collection rail and responsive filters", () => {
   assert.match(style, /\.libraryWorkbench/);
   assert.match(style, /\.libraryExplorerNav/);
-  assert.match(style, /\.libraryMobileNav/);
+  assert.match(style, /\.libraryFilterGroup/);
   assert.match(style, /@media \(max-width: 760px\)/);
   assert.match(style, /@media \(prefers-reduced-motion: reduce\)/);
 });

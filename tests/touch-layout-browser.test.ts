@@ -38,7 +38,7 @@ test("touch filters stack above the feed across phone and tablet viewport sizes"
           <select></select><details class="adminTouchModules"><summary>Explorar módulos</summary></details>
         </div><div class="adminExperienceLayout"><nav class="adminSidebar"></nav></div></div>
       <div class="materialsExplorer"><div class="libraryToolbar"><label class="librarySearchWrap"><input type="search"></label><button class="touchResourceFilters">Colección y orden</button><div class="libraryViewToggle"><button>+</button></div></div></div>
-      <div style="height:2500px"></div></section><nav class="bottomNav"><button>Tareas</button></nav></main>`;
+      <div style="height:2500px"></div></section><nav class="bottomNav"><button aria-current="page">Tareas</button></nav></main>`;
     const html = join(dir, "layout.html");
     writeFileSync(html, `<!doctype html><meta charset="utf-8"><body><script>
       const results = [];
@@ -49,6 +49,9 @@ test("touch filters stack above the feed across phone and tablet viewport sizes"
         doc.open(); doc.write(${JSON.stringify("<!doctype html><style>" + styles + "</style>" + fixture)}); doc.close();
         const el=s=>doc.querySelector(s), rect=s=>el(s).getBoundingClientRect();
         const visible=s=>el(s).getClientRects().length>0;
+        const bg=s=>frame.contentWindow.getComputedStyle(el(s)).backgroundColor;
+        const colors=[bg(".mobileApp"),bg(".pscvSectionPrimary"),bg(".bottomNav button")];
+        const palette=colors[0]==="rgb(248, 250, 252)" && colors[1]==="rgb(37, 99, 235)" && (w>=1440 || colors[2]==="rgb(219, 234, 254)");
         const bar=rect(".pscvTaskToolbar"), feed=rect(".taskResults");
         const advanced=".pscvTaskAdvancedFields";
         const phone=w<h; const ok=w>=1440 ? doc.documentElement.scrollWidth<=w+1 : bar.width>0 && feed.width>=bar.width-2 && feed.top>=bar.bottom-1 &&
@@ -62,7 +65,7 @@ test("touch filters stack above the feed across phone and tablet viewport sizes"
         const anchored=el(".screen").scrollTop>0 && Math.abs(rect(".bottomNav").bottom-h)<=1 && rect(".screen").bottom<=rect(".bottomNav").top+1;
         doc.body.innerHTML = '<main class="roomEntry"><section class="entryPanel"><h1>Tu espacio académico</h1><a class="entryPrimary" href="/api/auth/login">Iniciar sesión</a></section><div class="entryArt"></div></main>';
         const login=rect(".entryPrimary");
-        results.push(login.left>=0 && login.right<=w && login.height>=44 && (!phone || (fits && anchored)) && ok && expanded ? w : [w,bar.width,feed.width,feed.top,bar.bottom,doc.documentElement.scrollWidth]);
+        results.push(palette && login.left>=0 && login.right<=w && login.height>=44 && (!phone || (fits && anchored)) && ok && expanded ? w : [w,colors,bar.width,feed.width,feed.top,bar.bottom,doc.documentElement.scrollWidth]);
       }
       document.body.textContent=JSON.stringify(results);
     </script>`);

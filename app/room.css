@@ -1,22 +1,22 @@
 /* RelNets · PSCV Room */
 .roomEntry, .mobileApp.pscvUnifiedWorkspace {
-  --ink: #113550;
-  --sea: #006f70;
-  --foam: #ddf5ee;
+  --ink: #242642;
+  --sea: #5146bd;
+  --foam: #eeecff;
   --pscv-text: var(--ink);
-  --pscv-muted: #4a6173;
-  --pscv-bg: #f3f7f8;
+  --pscv-muted: #555c77;
+  --pscv-bg: #f6f7fc;
   --pscv-accent: var(--sea);
-  --pscv-accent-hover: #005558;
+  --pscv-accent-hover: #393088;
   --pscv-accent-wash: var(--foam);
-  --pscv-border: #d7e3e7;
+  --pscv-border: #e0e2ef;
   --pscv-shadow: 0 3px 12px #19394708;
   color: var(--ink);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   background: var(--pscv-bg);
 }
 .roomEntry :focus-visible, .mobileApp.pscvUnifiedWorkspace :focus-visible {
-  outline: 3px solid #168579; outline-offset: 3px;
+  outline: 3px solid #8277ef; outline-offset: 3px;
 }
 .roomEntry {
   display: grid; grid-template-columns: 52% 48%; min-height: 100dvh; background: white;
@@ -39,7 +39,7 @@
   font-size: 16px; font-weight: 650;
 }
 .entryPrimary { background: var(--sea); color: white; }
-.entryPrimary:hover { background: #005558; }
+.entryPrimary:hover { background: #393088; }
 .entrySecondary { margin-top: 10px; color: var(--sea); background: transparent; }
 .entrySecondary:hover { background: var(--foam); }
 .entrySpinner { color: var(--sea); }
@@ -48,15 +48,15 @@
   @keyframes roomSpin { to { transform: rotate(1turn); } }
 }
 /* A reading nook drawn with geometric shapes. */
-.entryArt { position: relative; overflow: hidden; background: #103750; margin: 18px; border-radius: 24px; }
+.entryArt { position: relative; overflow: hidden; background: #272948; margin: 18px; border-radius: 24px; }
 .entryArt > div { position: absolute; }
 .entrySun { width: 34%; aspect-ratio: 1; background: #ffcb75; border-radius: 50%; top: 14%; right: 19%; }
-.entryHill { width: 140%; height: 70%; left: -56%; bottom: -14%; border-radius: 50% 55% 0 0; background: #167e81; transform: rotate(20deg); }
-.entryArch { inset: 8% 12% -1%; border-radius: 60vw 60vw 0 0; border: 2px solid #a5ded3; box-shadow: 0 0 0 14px #103750, 0 0 0 16px #a5ded3,0 0 0 100vw #103750; }
-.entryBook { left: 15%; width: 40%; height: 21%; bottom: 16%; border-radius: 10% 80% 0 10%; background: #b0e8da; transform: skewY(10deg); box-shadow: 0 6px #113550, 0 9px #b0e8da, 0 15px #113550, 0 18px #b0e8da; }
-.entryBook.second { left: 55%; width: 30%; background: #f1fff9; transform: scaleX(-1) skewY(13deg); }
+.entryHill { width: 140%; height: 70%; left: -56%; bottom: -14%; border-radius: 50% 55% 0 0; background: #635bc6; transform: rotate(20deg); }
+.entryArch { inset: 8% 12% -1%; border-radius: 60vw 60vw 0 0; border: 2px solid #c4befd; box-shadow: 0 0 0 14px #272948, 0 0 0 16px #c4befd,0 0 0 100vw #272948; }
+.entryBook { left: 15%; width: 40%; height: 21%; bottom: 16%; border-radius: 10% 80% 0 10%; background: #ddd8ff; transform: skewY(10deg); box-shadow: 0 6px #242642, 0 9px #ddd8ff, 0 15px #242642, 0 18px #ddd8ff; }
+.entryBook.second { left: 55%; width: 30%; background: #fffafa; transform: scaleX(-1) skewY(13deg); }
 @media (max-width: 760px) {
-  .roomEntry { grid-template-columns: 100%; background: linear-gradient(165deg,#ecfaf6,white 50%); border-top: 6px solid var(--sea); }
+  .roomEntry { grid-template-columns: 100%; background: linear-gradient(165deg,#f0edff,white 50%); border-top: 6px solid var(--sea); }
   .entryPanel { padding: max(28px,env(safe-area-inset-top)) 24px max(26px,env(safe-area-inset-bottom)); }
   .entryArt { display: none; }
 }
@@ -76,7 +76,7 @@
 .pscvUnifiedWorkspace .pscvSectionPrimary, .pscvUnifiedWorkspace .pscvInlineCreate {
   color: white; background: var(--sea); border-color: var(--sea); font-size: 14px;
 }
-.pscvUnifiedWorkspace .pscvSectionPrimary:hover, .pscvUnifiedWorkspace .pscvInlineCreate:hover { background: #005558; }
+.pscvUnifiedWorkspace .pscvSectionPrimary:hover, .pscvUnifiedWorkspace .pscvInlineCreate:hover { background: #393088; }
 .pscvUnifiedWorkspace .workbenchOverview .overviewMetric { box-shadow: none; }
 .pscvUnifiedWorkspace .workbenchOverview .overviewMetric:is(:hover,:focus-visible) { background: var(--foam); border-color: var(--sea); }
 .pscvUnifiedWorkspace .workbenchOverview .overviewMetric svg { color: var(--sea); }
@@ -89,15 +89,15 @@
   background: var(--sea); color: white; border-color: var(--sea);
 }
 .pscvUnifiedWorkspace .calendarMobileDayButton.isSelected .calendarMobileDayNumber { color: white; }
-.pscvUnifiedWorkspace .adaptiveCalendar .weekdays { background: #edf7f5; }
-.pscvUnifiedWorkspace .adaptiveCalendar .dayCell:hover { background: #f1fbf8; }
+.pscvUnifiedWorkspace .adaptiveCalendar .weekdays { background: #f1f0fc; }
+.pscvUnifiedWorkspace .adaptiveCalendar .dayCell:hover { background: #f6f5ff; }
 .pscvUnifiedWorkspace .pscvCalendarContext span { font-size: 13px; color: var(--pscv-muted); }
 .pscvUnifiedWorkspace .taskListWorkspace .rowMain strong { font-size: 15px; }
 .pscvUnifiedWorkspace .taskListWorkspace .rowMain span,
-.pscvUnifiedWorkspace .taskListWorkspace .rowDue { font-size: 13px; color: #4a6173; }
+.pscvUnifiedWorkspace .taskListWorkspace .rowDue { font-size: 13px; color: #555c77; }
 .pscvUnifiedWorkspace .bottomNav button { color: #465e73; }
 .pscvUnifiedWorkspace .bottomNav button[aria-current="page"] {
-  background: var(--foam); color: #005558; box-shadow: none; border-color: transparent;
+  background: var(--foam); color: #393088; box-shadow: none; border-color: transparent;
 }
 @media (min-width: 1101px) {
   .mobileApp.pscvUnifiedWorkspace {
@@ -110,17 +110,17 @@
   }
   .pscvUnifiedWorkspace .roomRail > * { flex-shrink: 0; }
   .roomRail .railBrand { padding: 2px 8px 28px; font-size: 18px; }
-  .roomRail .railBrand small, .roomRail .railProfile small { color: #b3d2df; font-size: 13px; }
-  .pscvUnifiedWorkspace .roomRail .drawerGroupLabel { color: #94baca; padding: 20px 12px 9px; font-size: 11px; letter-spacing: .09em; }
+  .roomRail .railBrand small, .roomRail .railProfile small { color: #c0c2df; font-size: 13px; }
+  .pscvUnifiedWorkspace .roomRail .drawerGroupLabel { color: #babddc; padding: 20px 12px 9px; font-size: 11px; letter-spacing: .09em; }
   .pscvUnifiedWorkspace .roomRail .drawerItem, .roomRail .railProfile button {
     display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 2px 0;
     padding: 10px 12px; font-size: 14px; font-weight: 550; color: #edf6fc; background: transparent;
     border: none; cursor: pointer; border-radius: 9px;
   }
   .pscvUnifiedWorkspace .roomRail .drawerItem span { width: 20px; display: grid; place-items: center; }
-  .pscvUnifiedWorkspace .roomRail .drawerItem:hover, .roomRail .railProfile button:hover { background: #204862; }
-  .pscvUnifiedWorkspace .roomRail .drawerItem.active { background: #a6ecda; color: #0a3740; font-weight: 750; }
-  .pscvUnifiedWorkspace .roomRail button:focus-visible { outline-color: #a6ecda; }
+  .pscvUnifiedWorkspace .roomRail .drawerItem:hover, .roomRail .railProfile button:hover { background: #373959; }
+  .pscvUnifiedWorkspace .roomRail .drawerItem.active { background: #dedaff; color: #29225f; font-weight: 750; }
+  .pscvUnifiedWorkspace .roomRail button:focus-visible { outline-color: #dedaff; }
   .roomRail .railProfile { margin-top: auto; padding-top: 32px; display: grid; gap: 4px; }
   .roomRail .railProfile strong { padding: 16px 12px 0; border-top: 1px solid #406076; font-size: 14px; overflow-wrap: anywhere; }
   .roomRail .railProfile small { padding-left: 12px; }

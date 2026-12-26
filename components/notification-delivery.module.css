@@ -86,7 +86,7 @@
 }
 
 .toggle input:checked + span {
-  background: #175cd3;
+  background: #5146bd;
 }
 
 .toggle input:checked + span::after {
@@ -278,3 +278,7 @@
 @media (max-height:500px) {
   .mobilePushPrompt { max-height:48dvh; padding:.625rem; }
 }
+
+.enableButton:not(.secondaryButton):not(:disabled), .toggle input:checked + span { background:#5146bd; color:white; border-color:#5146bd; }
+.setting strong, .mobilePushPrompt strong { color:#242642; }
+.message { background:#f1f0fc; color:#403971; }

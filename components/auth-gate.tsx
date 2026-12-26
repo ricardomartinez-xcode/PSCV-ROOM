@@ -31,10 +31,16 @@ export function AuthGate({ children }: { children: ReactNode }) {
               <p>{denied ? "Tu cuenta no tiene un perfil activo en PSCV Room. Solicita acceso a tu administrador o usa otra cuenta." :
                 unavailable ? "Revisa tu conexión e intenta de nuevo. Si el problema continúa, contacta a tu administrador." :
                 "Consulta tus próximas entregas, revisa tu horario y encuentra los materiales de cada materia."}</p>
-              <button className="entryPrimary" type="button" onClick={unavailable ? () => void refreshSession() : restartAccess}>
-                {unavailable ? "Reintentar" : denied ? "Volver a iniciar acceso" : "Iniciar sesión"}
-                <ArrowRight size={20} aria-hidden="true" />
-              </button>
+              {unavailable ? (
+                <button className="entryPrimary" type="button" onClick={() => void refreshSession()}>
+                  Reintentar <ArrowRight size={20} aria-hidden="true" />
+                </button>
+              ) : (
+                <a className="entryPrimary" href={ACCESS_LOGIN_PATH}>
+                  {denied ? "Volver a iniciar acceso" : "Iniciar sesión"}
+                  <ArrowRight size={20} aria-hidden="true" />
+                </a>
+              )}
               <button className="entrySecondary" type="button" onClick={unavailable ? restartAccess : () => void refreshSession()}>
                 <RefreshCw size={16} aria-hidden="true" /> {unavailable ? "Iniciar sesión" : "Verificar sesión de nuevo"}
               </button>

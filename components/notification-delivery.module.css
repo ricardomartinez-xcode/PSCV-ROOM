@@ -255,3 +255,26 @@
     justify-content: flex-end;
   }
 }
+
+.settingsPanel { min-width:0; container-type:inline-size; }
+.setting, .settingActions, .mobilePushActions { flex-wrap:wrap; }
+.setting > div:first-child { flex:1 1 13rem; }
+.settingActions, .mobilePushActions, .enableButton { max-width:100%; }
+.setting small, .message, .enableButton, .installHelp, .mobilePushDetails, .mobilePushPrompt p {
+  font-size:.9rem; line-height:1.45; overflow-wrap:anywhere; white-space:normal;
+}
+.setting strong, .mobilePushPrompt strong { font-size:1rem; }
+@container (max-width:26rem) {
+  .settingActions, .installHelp { flex:1 1 100%; justify-content:flex-start; }
+}
+.mobilePushPrompt {
+  box-sizing:border-box; max-height:55dvh; overflow:auto; overscroll-behavior:contain;
+  bottom:calc(max(78px,4.5rem) + env(safe-area-inset-bottom) + 12px);
+  margin-inline:auto; flex-wrap:wrap; padding:1rem; gap:.75rem;
+}
+.mobilePushPrompt > div:first-child { min-width:0; }
+.mobilePushActions { justify-content:flex-end; margin-left:auto; }
+.mobilePushDetails summary { min-height:44px; padding-block:.6rem; }
+@media (max-height:500px) {
+  .mobilePushPrompt { max-height:48dvh; padding:.625rem; }
+}

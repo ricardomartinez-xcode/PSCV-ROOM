@@ -21,7 +21,7 @@ test("touch filters stack above the feed across phone and tablet viewport sizes"
     // feature, leaving width, orientation and aspect ratio to the layout engine.
     const styles = Array.from(read("layout.tsx").matchAll(/import "\.\/(.+?\.css)";/g),
       match => read(match[1])).join("\n").replace(/\(pointer:\s*coarse\)/g, "(min-width:0px)");
-    const sizes = [[320,640],[390,844],[430,932],[708,1536],[820,1776],[768,1024],[1024,768]];
+    const sizes = [[320,640],[390,844],[430,932],[708,1536],[820,1776],[768,1024],[1024,768],[1440,900],[1920,1080]];
     const fixture = `<main class="mobileApp pscvUnifiedWorkspace adminShell">
       <header class="topAppBar">Tareas</header><section class="screen" data-section="tasks">
         <header class="pscvSectionIntro"><button class="pscvSectionPrimary">Nueva actividad</button></header><div class="taskListWorkspace"><div class="listScreen">
@@ -51,15 +51,18 @@ test("touch filters stack above the feed across phone and tablet viewport sizes"
         const visible=s=>el(s).getClientRects().length>0;
         const bar=rect(".pscvTaskToolbar"), feed=rect(".taskResults");
         const advanced=".pscvTaskAdvancedFields";
-        const phone=w<h; const ok=bar.width>0 && feed.width>=bar.width-2 && feed.top>=bar.bottom-1 &&
+        const phone=w<h; const ok=w>=1440 ? doc.documentElement.scrollWidth<=w+1 : bar.width>0 && feed.width>=bar.width-2 && feed.top>=bar.bottom-1 &&
           !visible(advanced) && !visible(".adminSidebar") && !visible(".adminMobileNavigation select") &&
           visible(".adminTouchModules") && doc.documentElement.scrollWidth<=w+1;
         el(advanced).classList.add("isExpanded");
+        const expanded=visible(advanced);
         const fits=rect(".pscvSectionPrimary").right<=w && el(".pscvTaskQuickFilters").scrollWidth<=el(".pscvTaskQuickFilters").clientWidth+1 &&
           rect(".librarySearchWrap").bottom<=rect(".touchResourceFilters").top+1;
         el(".screen").scrollTop=600;
         const anchored=el(".screen").scrollTop>0 && Math.abs(rect(".bottomNav").bottom-h)<=1 && rect(".screen").bottom<=rect(".bottomNav").top+1;
-        results.push((!phone || (fits && anchored)) && ok && visible(advanced) ? w : [w,bar.width,feed.width,feed.top,bar.bottom,doc.documentElement.scrollWidth]);
+        doc.body.innerHTML = '<main class="roomEntry"><section class="entryPanel"><h1>Tu espacio académico</h1><a class="entryPrimary" href="/api/auth/login">Iniciar sesión</a></section><div class="entryArt"></div></main>';
+        const login=rect(".entryPrimary");
+        results.push(login.left>=0 && login.right<=w && login.height>=44 && (!phone || (fits && anchored)) && ok && expanded ? w : [w,bar.width,feed.width,feed.top,bar.bottom,doc.documentElement.scrollWidth]);
       }
       document.body.textContent=JSON.stringify(results);
     </script>`);

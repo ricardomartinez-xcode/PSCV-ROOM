@@ -86,6 +86,8 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("pushsubscriptionchange", (event) => {
   event.waitUntil((async () => {
+    const prefs = await caches.open("pscv-push-preferences");
+    if (await prefs.match("/__push_paused")) return;
     const configResponse = await fetch(new URL("/api/push/config", self.location.origin), {
       mode: "same-origin",
       credentials: "include",
@@ -96,7 +98,8 @@ self.addEventListener("pushsubscriptionchange", (event) => {
     if (!configResponse.ok) return;
     const config = await configResponse.json();
     if (!config.enabled || !config.publicKey) return;
-    const subscription = await self.registration.pushManager.subscribe({
+    if (await prefs.match("/__push_paused")) return;
+    const subscription = event.newSubscription || await self.registration.pushManager.subscribe({
       userVisibleOnly: true,
       applicationServerKey: decodeApplicationServerKey(config.publicKey),
     });

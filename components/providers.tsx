@@ -339,7 +339,7 @@ function MobileNotificationPrompt() {
     && /android|iphone|ipad|ipod/i.test(navigator.userAgent);
 
   if (loading || !profile || !isMobile || !push || dismissed) return null;
-  if (push.state === "active" || push.state === "unsupported" || push.state === "server-unavailable" || push.state === "subscribing" || push.state === "loading") return null;
+  if (push.state === "paused" || push.state === "active" || push.state === "unsupported" || push.state === "server-unavailable" || push.state === "subscribing" || push.state === "loading") return null;
 
   const dismiss = () => {
     setDismissed(true);
@@ -397,6 +397,8 @@ function pushDescription(state: PushState) {
       return "Este navegador no admite notificaciones Web Push.";
     case "install-required":
       return "En iPhone o iPad, instala PSCV Room desde Safari antes de habilitar Web Push.";
+    case "paused":
+      return "Desactivadas en este dispositivo. Pulsa Activar para volver a recibir avisos.";
     case "prompt":
       return "Recibe recordatorios aunque PSCV Room esté cerrado.";
     case "subscribing":

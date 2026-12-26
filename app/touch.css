@@ -8,7 +8,7 @@
     --mobile-header-height: 60px;
     --mobile-nav-height: 72px;
     --touch-gutter: clamp(10px, 3vw, 24px);
-    --pscv-bg: #f2f6f7;
+    --pscv-bg: #F8FAFC;
     max-width: 100%; width: 100%; padding-inline: 0;
   }
   .mobileApp.pscvUnifiedWorkspace .roomRail { display: none; }
@@ -24,7 +24,7 @@
     width: 46px; min-width: 44px; height: 46px; min-height: 44px; background: transparent;
   }
   .pscvUnifiedWorkspace .topAppBar .barTitle { font-size: clamp(16px,4.7vw,21px); font-weight: 700; letter-spacing: -.02em; }
-  .pscvUnifiedWorkspace .topAppBar .iconButton:hover { background: #27536d; color: white; }
+  .pscvUnifiedWorkspace .topAppBar .iconButton:hover { background: #334155; color: white; }
   .pscvUnifiedWorkspace .topAppBar .barSearch { color: var(--ink); font-size: 16px; background: white; }
   .mobileApp.pscvUnifiedWorkspace .bottomNav {
     display: grid; background: white; border-radius: 0; border-width: 1px 0 0;
@@ -75,7 +75,7 @@
   }
   .pscvUnifiedWorkspace .adaptiveCalendar .viewTabs .pscvCalendarContext { display: none; }
   .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .viewTabs > button {
-    display: block; background: var(--foam); color: #005655; padding: 8px 11px;
+    display: block; background: var(--foam); color: #1D4ED8; padding: 8px 11px;
     border: 0; border-radius: 12px; font-size: 14px; min-height: 44px; width: auto;
   }
   .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .monthHead button,
@@ -90,7 +90,7 @@
   .pscvUnifiedWorkspace .calendarMobileMonthScroll :is(.calendarMobileMonthGrid,.calendarMobileWeekdays) {
     min-width: 0; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 2px;
   }
-  .pscvUnifiedWorkspace .calendarMobileWeekdays span { font-size: 13px; color: #516879; }
+  .pscvUnifiedWorkspace .calendarMobileWeekdays span { font-size: 13px; color: #475569; }
   .pscvUnifiedWorkspace .calendarMobileMonthGrid { grid-auto-rows: minmax(46px,auto); }
   .pscvUnifiedWorkspace .calendarMobileMonthGrid .calendarMobileDayButton {
     position: relative; min-width: 0; min-height: 46px; padding: 4px 0; gap: 2px;
@@ -99,8 +99,8 @@
   }
   .pscvUnifiedWorkspace .calendarMobileDayButton .calendarMobileDayNumber { font-size: 17px; font-weight: 600; }
   .pscvUnifiedWorkspace .calendarMobileMonthGrid .isToday { border-color: var(--sea); color: var(--sea); }
-  .pscvUnifiedWorkspace .calendarMobileMonthGrid .hasActivities { background: #eff8f6; }
-  .pscvUnifiedWorkspace .calendarMobileMonthGrid .hasEvents { background: #f4f0ff; }
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid .hasActivities { background: #EFF6FF; }
+  .pscvUnifiedWorkspace .calendarMobileMonthGrid .hasEvents { background: #EFF6FF; }
   .pscvUnifiedWorkspace .calendarMobileMonthGrid .calendarMobileDayButton.isSelected {
     background: var(--sea); border-color: var(--sea); color: white;
   }
@@ -108,7 +108,7 @@
     min-height: 13px; padding: 0 3px; line-height: 13px; font-size: 11px;
   }
   .pscvUnifiedWorkspace .calendarMobileDayButton.isSelected.hasActivities .calendarMobileDayCount {
-    background: white; color: #005558;
+    background: white; color: #1D4ED8;
   }
   .pscvUnifiedWorkspace .calendarMobileSelectedDay { border-radius: 18px; border-color: var(--pscv-border); align-self: start; }
   .pscvUnifiedWorkspace .touchDayHeading {
@@ -116,9 +116,9 @@
     background: var(--ink); color: white;
   }
   .pscvUnifiedWorkspace .touchDayHeading h3 { color: white; margin: 0; font-size: 17px; text-align: center; line-height: 1.2; }
-  .pscvUnifiedWorkspace .touchDayHeading button { color: #b5f6e3; }
+  .pscvUnifiedWorkspace .touchDayHeading button { color: #DBEAFE; }
   .pscvUnifiedWorkspace .calendarMobileSelectedDay .calendarMobileSelectedDayHead {
-    padding: 10px 13px; background: #f3f9f8; gap: 7px;
+    padding: 10px 13px; background: #F8FAFC; gap: 7px;
   }
   .pscvUnifiedWorkspace .calendarMobileSelectedDay .calendarMobileSelectedDayHead > div { flex: 1 1 98px; }
   .pscvUnifiedWorkspace .calendarMobileSelectedDay .calendarMobileSelectedDayHead > div > span {
@@ -236,9 +236,9 @@
     content: ""; display: block; background: url("/icon.svg") no-repeat center/44px; height: 56px;
   }
   .mobileApp.pscvUnifiedWorkspace .bottomNav button { color: #eef8ff; width: 100%; min-height: 68px; font-size: 12px; }
-  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] { color: #9aefdd; }
-  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] svg { background: #a6ecda; color: #113550; }
-  .mobileApp.pscvUnifiedWorkspace .bottomNav button:hover { background: #244d66; color: white; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] { color: #DBEAFE; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] svg { background: #DBEAFE; color: #20242D; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button:hover { background: #334155; color: white; }
   .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth {
     padding: var(--touch-gutter); margin: 0;
   }
@@ -307,8 +307,8 @@
   .mobileApp.pscvUnifiedWorkspace .bottomNav.adminBottomNav { grid-template-columns: none; }
   .mobileApp.pscvUnifiedWorkspace .bottomNav button { min-height: 62px; color: white; background: transparent; font-size: 1rem; }
   .mobileApp.pscvUnifiedWorkspace .bottomNav button svg { width: 28px; height: 28px; padding: 0; }
-  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] { color: #a6ecda; }
-  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] svg { background: transparent; color: #a6ecda; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] { color: #DBEAFE; }
+  .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] svg { background: transparent; color: #DBEAFE; }
   .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth { padding: 16px 12px 0; }
   .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar .calendarPane { grid-template-columns: minmax(0,1fr) auto; gap: 12px 4px; padding: 12px; border-radius: 18px; border: 1px solid var(--pscv-border); }
   .mobileApp.pscvUnifiedWorkspace .adaptiveCalendar.showMobileMonth .calendarMobileMonthBoard { display: grid; grid-column: 1/-1; grid-template-columns: minmax(0,1fr); gap: 16px; }
@@ -340,8 +340,8 @@
 .pscvUnifiedWorkspace .drawer:not(.open) { box-shadow: none; }
 .pscvUnifiedWorkspace .roomRail .drawerItem :is(span, svg),
 .pscvUnifiedWorkspace .drawerNav .drawerItem :is(span, svg) { color: inherit; opacity: 1; }
-.pscvUnifiedWorkspace .roomRail .drawerItem:not(.active) svg { color: #e4f4fa; }
-.pscvUnifiedWorkspace .roomRail .drawerItem.active svg { color: #0a3740; }
+.pscvUnifiedWorkspace .roomRail .drawerItem:not(.active) svg { color: #EFF6FF; }
+.pscvUnifiedWorkspace .roomRail .drawerItem.active svg { color: #20242D; }
 .pscvUnifiedWorkspace .topAppBar .logoToggle { margin-right: 6px; }
 
 /* Keep section names readable independently of the viewport width. */
@@ -368,7 +368,7 @@
 .mobileApp.pscvUnifiedWorkspace .drawerFooter :is(.drawerAccountEmail,.logoutButton) { font-size: 1rem; }
 .mobileApp.pscvUnifiedWorkspace .drawerNav .drawerGroupLabel {
   font-size: 1.125rem; line-height: 1.4; font-weight: 750;
-  text-transform: none; letter-spacing: normal; color: #36566b;
+  text-transform: none; letter-spacing: normal; color: #334155;
   padding: 20px 12px 6px;
 }
 .mobileApp.pscvUnifiedWorkspace .drawerGroupLabel:not(:first-child) {
@@ -383,7 +383,7 @@
   flex: 0 0 30px; width: 30px; height: 30px;
 }
 .mobileApp.pscvUnifiedWorkspace .drawerNav .drawerItem.active {
-  background: #cff4e9; color: #093f41; border-left-color: #107664;
+  background: #DBEAFE; color: #20242D; border-left-color: #2563EB;
 }
 @media (min-width:1101px) and (pointer:fine), (min-width:1367px) {
   .mobileApp.pscvUnifiedWorkspace:not(.railCollapsed) { --rail: 264px; }
@@ -392,7 +392,7 @@
   }
   .pscvUnifiedWorkspace .roomRail .drawerItem :is(span,svg) { width: 25px; height: 25px; }
   .pscvUnifiedWorkspace .roomRail .drawerGroupLabel {
-    font-size: 1rem; letter-spacing: normal; text-transform: none; color: #bbdce9;
+    font-size: 1rem; letter-spacing: normal; text-transform: none; color: #CBD5E1;
   }
   .pscvUnifiedWorkspace .roomRail .railProfile :is(strong,button,small) { font-size: 1rem; }
 }
@@ -404,7 +404,7 @@
     min-width: 0; height: auto; overflow-wrap: anywhere;
   }
   .mobileApp.pscvUnifiedWorkspace .bottomNav button[aria-current] {
-    color: #a6ecda; background: #204862; border-radius: 14px;
+    color: #DBEAFE; background: #334155; border-radius: 14px;
   }
   .pscvUnifiedWorkspace .touchDayHeading h3,
   .pscvUnifiedWorkspace .adaptiveCalendar .monthHead h2 { font-size: 1.25rem; }

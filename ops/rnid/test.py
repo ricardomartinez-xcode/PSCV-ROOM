@@ -1,6 +1,6 @@
 import sqlite3,re,pathlib
 db=sqlite3.connect(':memory:')
-db.executescript('CREATE TABLE app_profiles(id TEXT PRIMARY KEY,email TEXT,active INTEGER);'+pathlib.Path('schema.sql').read_text())
+db.executescript('CREATE TABLE app_profiles(id TEXT PRIMARY KEY,email TEXT,active INTEGER);'+pathlib.Path('../../migrations/0021_rnid_identity_bindings.sql').read_text())
 route=pathlib.Path('../../app/api/auth/relnets/route.ts').read_text()
 sqls=re.findall(r'prepare\("([^"]+)"\)',route)
 def run(prefix,*args):

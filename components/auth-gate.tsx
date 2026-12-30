@@ -41,6 +41,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
                   <ArrowRight size={20} aria-hidden="true" />
                 </a>
               )}
+              <a className="entrySecondary" href="/api/auth/pilot">Iniciar sesión con RelNets ID</a>
               <button className="entrySecondary" type="button" onClick={unavailable ? restartAccess : () => void refreshSession()}>
                 <RefreshCw size={16} aria-hidden="true" /> {unavailable ? "Iniciar sesión" : "Verificar sesión de nuevo"}
               </button>

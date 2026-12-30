@@ -12,7 +12,7 @@ export async function GET(request: Request) {
     const cookie = await createPersistentSession(db, profile.id, identity.subject);
     return new Response(null, {
       status: 303,
-      headers: { Location: new URL("/", request.url).toString(), "Set-Cookie": cookie, "Cache-Control": "no-store, private", "Referrer-Policy": "no-referrer" },
+      headers: { Location: new URL(new URL(request.url).searchParams.get("pilot") === "1" ? "/api/auth/pilot" : "/", request.url).toString(), "Set-Cookie": cookie, "Cache-Control": "no-store, private", "Referrer-Policy": "no-referrer" },
     });
   } catch (error) {
     const response = errorResponse(error);

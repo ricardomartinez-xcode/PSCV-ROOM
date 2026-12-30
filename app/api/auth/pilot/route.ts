@@ -24,8 +24,9 @@ export async function GET(request: Request) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PSCV-ROOM · RelNets ID</title>
 <style>body{font:1rem/1.6 system-ui;color:#163255;background:#f3f6fc;margin:0}main{max-width:28rem;margin:10vh auto;padding:2rem}button{font:inherit;background:#1847b6;color:white;border:0;border-radius:.7rem;padding:.8rem 1rem;cursor:pointer}a{display:inline-block;margin-top:1.5rem;color:#16449b}</style>
-<main><strong>PSCV-ROOM</strong><h1>${link?"Vincula tu cuenta":"Accede con RelNets ID"}</h1>
-<p>${link?"Usa la cuenta Microsoft que corresponde al correo de tu perfil escolar. Al continuar, autorizas vincularla con tu perfil actual.":linked?"Tu perfil ya está vinculado. Vuelve a entrar con Microsoft para comprobar el acceso directo.":"Si ya vinculaste tu cuenta, continúa con Microsoft. Si es tu primera vez, entra por el acceso habitual y vuelve a esta página."}</p>
-<form method="post" action="/api/auth/relnets?mode=${link?"link":"login"}"><button>${link?"Vincular con Microsoft":"Entrar con Microsoft"}</button></form>
+<main><strong>PSCV-ROOM</strong><h1>${link?"Vincula tu cuenta":linked?"Accede con RelNets ID":"Confirma tu perfil escolar"}</h1>
+<p>${link?"Usa la cuenta Microsoft que corresponde al correo de tu perfil escolar. Al continuar, autorizas vincularla con tu perfil actual.":linked?"Tu perfil ya está vinculado. Vuelve a entrar con Microsoft para comprobar el acceso directo.":"Para vincular tu cuenta por primera vez, entra con tu acceso habitual. Volverás aquí para confirmar tu cuenta Microsoft. Usa la misma ventana durante todo el proceso."}</p>
+ ${!session?'<a href="/api/auth/login?pilot=1">Iniciar sesión escolar y volver</a><p>¿Ya vinculaste tu cuenta?</p>':""}
+<form method="post" action="/api/auth/relnets?mode=${link?"link":"login"}"><button>${link?"Vincular con Microsoft":"Entrar con una cuenta ya vinculada"}</button></form>
 <a href="/api/auth/login">Usar el acceso habitual</a></main></html>`,{headers});
 }

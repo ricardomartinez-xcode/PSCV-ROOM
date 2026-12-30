@@ -2,7 +2,7 @@ const COOKIE_NAME = "__Host-pscv_session";
 // Browsers cap persistent cookies at 400 days. Renew on verified session checks.
 const COOKIE_MAX_AGE = 400 * 24 * 60 * 60;
 
-function tokenFromRequest(request: Request): string | null {
+export function tokenFromRequest(request: Request): string | null {
   const matches = (request.headers.get("cookie") ?? "").split(";")
     .map((part) => part.trim()).filter((part) => part.startsWith(`${COOKIE_NAME}=`));
   if (matches.length !== 1) return null;
@@ -10,11 +10,11 @@ function tokenFromRequest(request: Request): string | null {
   return /^[a-f0-9]{64}$/.test(token) ? token : null;
 }
 
-function sessionCookie(token: string, maxAge = COOKIE_MAX_AGE) {
+export function sessionCookie(token: string, maxAge = COOKIE_MAX_AGE) {
   return `${COOKIE_NAME}=${token}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 }
 
-async function digest(token: string) {
+export async function digest(token: string) {
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
   return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }

@@ -1,3 +1,4 @@
+import { grantOwner, sessionKey, choices, pair } from "@/lib/server/profile-switch";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { getCloudflareEnv, getD1 } from "@/lib/server/cloudflare";
 import { createPersistentSession, readPersistentIdentity, revokePersistentSession } from "@/lib/server/persistent-session";
@@ -36,10 +37,16 @@ async function handle(req: Request) {
   if (req.method==="POST") {
     if (req.headers.get("origin")!==origin) return reply(403,undefined,"","Solicitud de origen no válido. (R01)");
     const mode=url.searchParams.get("mode");
-    if (mode!=="link" && mode!=="login") return reply(400);
-    const profile=mode==="link"?await current():null;
+    const pairing=mode==="pair";
+    if (!pairing && mode!=="link" && mode!=="login") return reply(400);
+    const profile=mode==="link" || pairing ? await current():null;
+    if (pairing) {
+      const ctx=await choices(db,await sessionKey(req));
+      if (!ctx?.fresh || ctx.student || profile!==ctx.admin) return reply(403,undefined,"","Confirma primero tu cuenta administrativa. (P01)");
+    }
     if (mode==="link" && !profile) return reply(403,undefined,"","Inicia sesión en PSCV-ROOM antes de vincular tu cuenta. (R02)");
-    const state=random(), verifier=random(), challenge=await hash(verifier);
+    const verifier=random(), challenge=await hash(verifier);
+    const state=pairing?"pair."+await hash(verifier+":"+await sessionKey(req)):random();
     await db.batch([
       db.prepare("DELETE FROM rnid_attempts WHERE expires<=unixepoch()"),
       db.prepare("INSERT INTO rnid_attempts(state,challenge,profile_id,expires) VALUES(?,?,?,unixepoch()+300)").bind(state,challenge,profile)
@@ -55,6 +62,8 @@ async function handle(req: Request) {
   const attempt=await db.prepare("DELETE FROM rnid_attempts WHERE state=? AND challenge=? AND expires>unixepoch() RETURNING profile_id")
     .bind(q.get("state"),await hash(verifier)).first<{profile_id:string|null}>();
   if (!attempt || (attempt.profile_id && await current()!==attempt.profile_id)) return reply(403,undefined,"","El intento venció o cambió tu sesión escolar. Vuelve a empezar. (R04)");
+  const pairing=q.get("state")!.startsWith("pair.");
+  if (pairing && (!attempt.profile_id || q.get("state")!=="pair."+await hash(verifier+":"+await sessionKey(req)))) return reply(403);
   const result=await fetch(oidc+"/token",{method:"POST",redirect:"error",body:new URLSearchParams({
     grant_type:"authorization_code",client_id:client,redirect_uri:callback,code:q.get("code")!,code_verifier:verifier
   })});
@@ -65,6 +74,10 @@ async function handle(req: Request) {
       p.email_verified!==true || typeof p.email!=="string" || !p.sub || typeof p.sub!=="string") return reply(403,undefined,"","RelNets ID no confirmó el proveedor Microsoft o el correo verificado. (R06)");
   const email=p.email.trim().toLowerCase();
   if (!email) return reply(403,undefined,"","Falta el correo de Microsoft. (R07)");
+  if (pairing) {
+    const ok=await pair(db,await sessionKey(req),p.sub,email);
+    return ok ? reply(303,origin+"/api/auth/pilot") : reply(403,undefined,"","No se confirmó el perfil 28699. Selecciona la cuenta educativa de UNIVDEP. (P02)");
+  }
   if (attempt.profile_id) {
     const prior=await readPersistentIdentity(db,req);
     if (!prior || prior.email!==email) return reply(403,undefined,"","Comprueba que usas el correo Microsoft de tu sesión escolar. (R08)");
@@ -77,7 +90,9 @@ async function handle(req: Request) {
   await revokePersistentSession(db,req);
   const session=await createPersistentSession(db,match.id,match.legacy_subject);
   if (!attempt.profile_id) await db.prepare("UPDATE rnid_profiles SET login_at=unixepoch() WHERE profile_id=? AND subject=?").bind(match.id,p.sub).run();
-  const response=reply(303,origin+"/");
+  const owner=email==="ricardo_mtzh@outlook.com";
+  if (owner) await grantOwner(db,session);
+  const response=reply(303,origin+(owner?"/api/auth/pilot":"/"));
   response.headers.append("Set-Cookie",session);
   return response;
 }

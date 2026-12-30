@@ -26,7 +26,8 @@ async function handle(req: Request) {
   async function current() {
     const session = await readPersistentIdentity(db,req);
     if (!session || session.subject.startsWith("rnid:")) return null;
-    return db.prepare("SELECT id FROM app_profiles WHERE active=1 AND lower(trim(email))=? GROUP BY lower(trim(email)) HAVING count(*)=1").bind(session.email).first<string>("id");
+    const profile = await db.prepare("SELECT id FROM app_profiles WHERE active=1 AND lower(trim(email))=? GROUP BY lower(trim(email)) HAVING count(*)=1").bind(session.email).first<{id:string}>();
+    return profile?.id ?? null;
   }
   if (req.method==="POST") {
     if (req.headers.get("origin")!==origin) return reply(403);

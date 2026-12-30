@@ -21,6 +21,7 @@
     "crons": ["*/5 * * * *"]
   },
   "vars": {
+    "RNID_PILOT": "enabled",
     "APP_NAME": "PSCV Room 2.0",
     "AUTH_MODE": "cloudflare-access",
     "AUTH_IDENTITY_PROVIDER": "azureAD",

@@ -34,7 +34,19 @@ async function handle(req: Request) {
     return profile?.id ?? null;
   }
   if (req.method==="POST") {
-    if (req.headers.get("origin")!==origin) return reply(403,undefined,"","Solicitud de origen no válido. (R01)");
+    // Browsers normally send Origin on POST. If it is omitted, accept only
+    // an explicitly same-origin Fetch Metadata request to the canonical HTTPS host.
+    // Never accept cross-origin or merely same-site requests.
+    const requestOrigin = req.headers.get("origin");
+    const fetchSite = req.headers.get("sec-fetch-site");
+    const host = req.headers.get("host");
+    const sameOriginRequest =
+      requestOrigin === origin ||
+      (requestOrigin === null &&
+        fetchSite === "same-origin" &&
+        host === new URL(origin).host &&
+        url.protocol === "https:");
+    if (!sameOriginRequest) return reply(403,undefined,"","Solicitud de origen no válido. (R01)");
     const mode=url.searchParams.get("mode");
     if (mode!=="link" && mode!=="login") return reply(400);
     const profile=mode==="link"?await current():null;

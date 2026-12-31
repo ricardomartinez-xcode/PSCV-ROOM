@@ -6,9 +6,14 @@ const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
 const pilot = read("../app/api/auth/pilot/route.ts");
 const oidc = read("../app/api/auth/relnets/route.ts");
 
-test("the same-origin form retains Origin without exposing referrers externally", () => {
+test("same-origin POST accepts canonical Origin or strict Fetch Metadata fallback", () => {
   assert.match(pilot, /"Referrer-Policy": "same-origin"/);
-  assert.match(oidc, /req.headers.get\("origin"\)!==origin/);
+  assert.match(oidc, /requestOrigin === origin/);
+  assert.match(oidc, /requestOrigin === null/);
+  assert.match(oidc, /fetchSite === "same-origin"/);
+  assert.match(oidc, /host === new URL\(origin\)\.host/);
+  assert.match(oidc, /url\.protocol === "https:"/);
+  assert.match(oidc, /if \(!sameOriginRequest\)/);
 });
 test("no special owner/student pairing prompt or elevated switching path", () => {
   assert.doesNotMatch(pilot, /mode=pair|changeProfile|Confirmar cuenta educativa/);
